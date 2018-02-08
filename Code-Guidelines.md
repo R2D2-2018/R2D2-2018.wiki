@@ -21,7 +21,8 @@ The // style comments must be used.
 If a piece of code must be disabled for some temporary reason, use #ifdef with a meaningful name,
 like
 
-` #ifdef NOT_TESTED_YET`
+` #infdef NOT_TESTED_YET`
+` #define NOT_TESTED_YET`
 
  `. . .`
 
@@ -46,4 +47,4 @@ This requirement (and all others) do not apply to temporary code that is not par
 -
 
 ## Credits
-Ooien, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
+Ooijen, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
