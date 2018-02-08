@@ -9,7 +9,7 @@
 5. [Definition of Done]()
 6. [Code Guidelines]()
 7. [Scrum Guidelines]()
-8. [Writing a module]()
+8. [Writing a module](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-module)
 9. [Writing a backlog item]()
 10. [Scrum Teams]()
 11. [GIT Statistics](http://www.arnokamphuis.nl/r2d2-2018/statistics.html)
