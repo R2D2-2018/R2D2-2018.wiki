@@ -31,4 +31,5 @@ This requirement (and all others) do not apply to temporary code that is not par
 # Naming
 -
 
+# Credits
 Ooien, W. (2014, 30 september). TI C++ Software Rules. Geraadpleegd op 8 februari 2018, van https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
