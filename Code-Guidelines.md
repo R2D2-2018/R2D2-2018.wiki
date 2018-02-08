@@ -1,35 +1,40 @@
-# General rules
+## General rules
 -
 
-# Comment requirements
-English
+## Comment requirements
+### English
 All comments must be in English.
 
-File header
+### File header
 Each file must have a comment header that states at least the following:
 1. The author (names of people that have edited or written code in the file)
 2. The context (short description of file)
 
-No magic values
+### No magic values
 All values, other than 0 and 1 in standard cases, must be explained.
 
-Comment content
+### Comment content
 Comments must focus on why a piece of code does what it does, not how it does it.
 
-Use //
+### Use //
 The // style comments must be used.
 If a piece of code must be disabled for some temporary reason, use #ifdef with a meaningful name,
 like
-#ifdef NOT_TESTED_YET
-. . .
-#endif
+
+` #ifdef NOT_TESTED_YET`
+
+ `. . .`
+
+ `#endif`
+
+
 This requirement (and all others) do not apply to temporary code that is not part of a deliverable.
 
-# Layout
+## Layout
 -
 
-# Naming
+## Naming
 -
 
-# Credits
-Ooien, W. (2014, 30 september). TI C++ Software Rules. Geraadpleegd op 8 februari 2018, van https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
+## Credits
+Ooien, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
