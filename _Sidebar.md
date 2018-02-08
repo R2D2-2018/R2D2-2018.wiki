@@ -7,7 +7,7 @@
 3. [Git Workflow]()
 4. [Definition of Ready]()
 5. [Definition of Done]()
-6. [Code Guidelines]()
+6. [Code Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Code-Guidelines)
 7. [Scrum Guidelines]()
 8. [Writing a module](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-module)
 9. [Writing a backlog item](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-backlog-item)
