@@ -33,7 +33,16 @@ This requirement (and all others) do not apply to temporary code that is not par
 ## Layout
 -
 
+## Architecture
+-
+
 ## Naming
+-
+
+## Readability
+-
+
+## General Quality
 -
 
 ## Credits
