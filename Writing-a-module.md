@@ -1,8 +1,11 @@
 # Module definition
 > A module is a self contained, atomic instance on which operations can applied to provide information for actors, read information from actors or alter the real world mechanically.
+
+Modules have to be well defined they may be implemented. A definition of a module is merely a description of what it is going to do and not how it is going to do it.
 ### Module requirements <sub>Modules must be:</sub>
+
 - Well described<br>
-The description of a module should contain what the module does and preferably how it works. The input necessary for the module (for example a image for object recognition) should be described. The data or actions that the module outputs should be described.
+Modules must be described via the black box principle. Only the operations on a module and the results of these may be described.
 
 - Self contained<br>
 Modules may not rely on the existence of another module.
