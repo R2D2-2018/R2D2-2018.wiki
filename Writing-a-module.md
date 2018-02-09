@@ -11,7 +11,7 @@ Modules may not rely on the existence of another module.
 Modules must not be able to be split into two or more modules and still be able to conform to all module requirements.
 
 - Results wielding<br>
-All operations on a module's interface must wield an effective result. It must alter the state of the module,  the state of the real world or mutate information.
+All operations on a module's interface must alter the state of the module, the state of the real world or mutate information.
 <br><br><br><br>
 # Documenting a module
 
@@ -24,7 +24,7 @@ R2R2 builds products for consumers in a modular fashion. Every module has an int
 - TO BE DETERMINED
 <br><br>
 ## States
-> Many systems are nonlinear systems with which continuously provide the same behavior on inputs. These systems are described as stateful if it is designed to react differently on new interactions based on previous interactions.
+> Many systems are nonlinear systems which may provide varying outputs on the same inputs. These systems are described as stateful if it is designed to react differently on new interactions based on previous interactions.
 
 Some modules in R2D2 are stateful. In ultimate technical detail almost all devices have some sort of mechanical or electrical state. When documenting a module's interface these states have to be documented. All operations that can be applied on a module have preconditions and postconditions. 
 
