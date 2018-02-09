@@ -1,5 +1,5 @@
 # Module definition
-> A module is a self contained, atomic instance on which operations can applied to provide information for actors, read information from actors or alter the real world mechanically.
+> A module is a self contained, atomic instance on which operations can applied to provide information for actors, read information from actors, alter the real world mechanically or be altered mechanically.
 
 Modules have to be well defined before they may be implemented. A definition of a module is merely a description of what it is going to do and not how it is going to do it.
 ### Module requirements <sub>Modules must be:</sub>
