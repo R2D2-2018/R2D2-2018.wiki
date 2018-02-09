@@ -1,23 +1,32 @@
 # Module definition
 > A module is a self contained, atomic instance on which operations can applied to provide information for actors, read information from actors or alter the real world mechanically.
 
-Modules have to be well defined they may be implemented. A definition of a module is merely a description of what it is going to do and not how it is going to do it.
+Modules have to be well defined before they may be implemented. A definition of a module is merely a description of what it is going to do and not how it is going to do it.
 ### Module requirements <sub>Modules must be:</sub>
-
-- Well described<br>
-Modules must be described via the black box principle. Only the operations on a module and the results of these may be described.
+<sup>Modules that do not abide to these requirements may not be placed under the *Modules* and *Modules to be refined* lists</sup>
 
 - Self contained<br>
-Modules may not rely on the existence of another module.
+Modules may not rely on the existence of another module or external hardware.
 
 - Indivisible<br>
 Modules must not be able to be split into two or more modules and still be able to conform to all module requirements.
 
 - Results wielding<br>
 All operations on a module's interface must alter the state of the module, the state of the real world or mutate information.
-<br><br><br><br>
-# Documenting a module
 
+### Trello module description requirements <sub>Module descriptions must contain a:</sub>
+<sup>Modules that do not abide to these requirements may not be placed under the *Modules* list</sup>
+- Description<br>
+Modules must be briefly described. The description must tell something about it's applications and what it must and must not do.
+
+- Interface description<br>
+Interfaces must be described via the black box principle. Only the operations on a module and the results of these may be described. The implementation may not be described in this section.
+<br><br><br><br><br><br>
+# Module documentation
+The documentation of a module must be able to be found on the R2D2 wiki.
+### Module page requirements
+- TO BE DETERMINED
+<br><br>
 ## Interface
 > Within the software and hardware domain, an interface is a border between two or more components of a system. This border provides a manner of communicating between these components and allow collaboration between sub-systems. The communication can be between software components, hardware components, external devices and humans. 
 
@@ -39,6 +48,6 @@ Some modules in R2D2 are stateful. In ultimate technical detail almost all devic
 
 ### Documentation requirements
 - TO BE DETERMINED
-<br><br><br><br>
+<br><br><br><br><br><br>
 # Programming a module
 TODO
