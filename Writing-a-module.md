@@ -1,13 +1,3 @@
-# Writing a module
-## Table of contents
-- <b>Module definition</b>
-- <b>Defining and documenting a module</b> 
-	- <b>Exposed Interface</b>
-	- <b>Exposed States</b>
-	- <b>Internals</b>
-- <b>Programming a module</b>
-	- TODO
-<br><br><br><br>
 # Module definition
 > A module is a self contained, atomic instance on which operations can applied to provide information for actors, read information from actors or alter the real world mechanically.
 ### Module requirements <sub>Modules must be:</sub>
