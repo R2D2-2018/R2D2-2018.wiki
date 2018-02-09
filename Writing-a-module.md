@@ -18,7 +18,7 @@ All operations on a module's interface must alter the state of the module, the s
 ## Interface
 > Within the software and hardware domain, an interface is a border between two or more components of a system. This border provides a manner of communicating between these components and allow collaboration between sub-systems. The communication can be between software components, hardware components, external devices and humans. 
 
-R2R2 builds products for consumers in a modular fashion. Every module has an interface. Else there is no way to communicate with said module. This interface must be documented rigorously in order to prevent miscommunication on how the module works and how it expects it's I/O.
+R2R2 builds products for consumers in a modular fashion. Every module has an interface. Else there is no way to communicate with said module. This interface must be documented rigorously in order to prevent miscommunication on how the module works and how it expects its I/O.
 
 ### Documentation requirements
 - TO BE DETERMINED
