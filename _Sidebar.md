@@ -4,7 +4,7 @@
 1. [Main page](https://github.com/R2D2-2018/Wiki/wiki)
 2. [Project Workflow]()
 3. [Development Workflow]()
-3. [Git Workflow]()
+3. [Git Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Git-workflow)
 4. [Definition of Ready]()
 5. [Definition of Done]()
 6. [Code Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Code-Guidelines)
