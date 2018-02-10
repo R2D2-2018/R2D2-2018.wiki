@@ -6,7 +6,7 @@ The workflow is based of [this branching](http://nvie.com/posts/a-successful-git
 ## Git philosophy
 ### The master branch
 This branch will only contain a **working** version of the development branch from the end of every sprint.
-The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed that the version is working to an extend.
+The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed that the version is working to an extent.
 
 ### The development branch
 Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master. 
