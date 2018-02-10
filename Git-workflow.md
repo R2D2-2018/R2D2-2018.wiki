@@ -1,0 +1,61 @@
+# Git workflow
+The workflow is based of [this branching](http://nvie.com/posts/a-successful-git-branching-model/) model.
+
+## Git philosophy
+### The master branch
+This branch will only contain a **working** version of the development branch from the end of every sprint.
+The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed that the version is working to an extend.
+
+### The development branch
+Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master. 
+
+### Feature branches
+Every new feature will be developed from its own feature branch. This branch will be a fork of developement from the time of starting work on the new feature.
+
+### Commits
+Commiting is an important feature of Git. It is wise to commit often when part of the feature is working. 
+Commits require a commit message. It is mandatory to write a detailed commit message describing what has been done in a commit. That way it is easy to see what has been done at what point in time. 
+
+### Merging
+When a feature is in development the development branch is bound to update before the feature is ready.
+This will likely cause a merge conflict. This conflict needs to be resolved before a pull-request is made.
+Whenever a feature is ready the development branch needs to be fetched again into the feature branch to resolve these conflicts. 
+
+### Pull requests
+When a feature is fully finished and there are no more merge conflicts left, a pull request can be made.
+This is easy to do from the GitHub website. Be sure to check the version of the development branch hasn't been increased while resolving merge conflicts. While making a pull-request be sure to add a small description of the work that has been done, as to make it easier for the reviewers to review the important changes.
+
+### Tools
+The usage of the GitHub GUI will be forbidden as it disables people to follow this philosophy by doing for to much work in the background.
+
+## Git workflow cheat-sheet
+Here is a cheat-sheet that contains copy-pastable commands which enables use of this git workflow.
+
+### Starting work on a new feature
+`git checkout -b feature-* develop`
+(Change * to a short name of the feature that will be developed in the branch)
+
+### Commiting
+Add files to commit:
+`git add path/to/file.cpp` 
+
+**Don't** use:
+`git add .` or `git add -a`
+This could add unwanted files such as build files, or even worse, for example private keys to a server.
+
+Making a commit:
+`git commit -m "Commit Message"`
+
+### Resolving merge conflicts
+Pulling the development branch:
+`git merge --no-ff development`
+This will list all the conflicts, so it will be easy to find and resolve the conflicts that have appeared.
+
+### Before submitting a pull-request
+Check this list before submitting a pull-request:
+* Is my feature finished?
+* Does my feature work according to the list of requirements?
+* Have a fetched a copy of the most recent development version? 
+* Have I resolved all merge conflicts?
+
+After this it is easy to make a pull-request on the GitHub website, but make sure to specify that the pull-request is from the feature branch to the development branch.
