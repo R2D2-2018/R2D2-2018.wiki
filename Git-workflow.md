@@ -1,4 +1,6 @@
-# Git workflow
+#Warning the next part is written as proposal and does not mean anything until further notice.
+
+# Git workflow 
 The workflow is based of [this branching](http://nvie.com/posts/a-successful-git-branching-model/) model.
 
 ## Git philosophy
