@@ -27,9 +27,6 @@ Whenever a feature is ready the development branch needs to be fetched again int
 When a feature is fully finished and there are no more merge conflicts left, a pull request can be made.
 This is easy to do from the GitHub website. Be sure to check the version of the development branch hasn't been increased while resolving merge conflicts. While making a pull-request be sure to add a small description of the work that has been done, as to make it easier for the reviewers to review the important changes.
 
-### Tools
-The usage of the GitHub GUI will be forbidden as it causes people to not follow this philosophy because the GUI does too much work in the background.
-
 ## Git workflow cheat-sheet
 Here is a cheat-sheet that contains copy-pastable commands which enables use of this git workflow.
 
