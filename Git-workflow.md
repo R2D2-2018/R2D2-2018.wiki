@@ -15,7 +15,7 @@ Whenever a feature is finished, it will be merged into the development branch by
 Every new feature will be developed from its own feature branch. This branch will be a fork of developement from the time of starting work on the new feature.
 
 ### Commits
-Commiting is an important feature of Git. It is wise to commit often when part of the feature is working. 
+Committing is an important feature of Git. It is wise to commit often when part of the feature is working. 
 Commits require a commit message. It is mandatory to write a detailed commit message describing what has been done in a commit. That way it is easy to see what has been done at what point in time. 
 
 ### Merging
@@ -28,7 +28,7 @@ When a feature is fully finished and there are no more merge conflicts left, a p
 This is easy to do from the GitHub website. Be sure to check the version of the development branch hasn't been increased while resolving merge conflicts. While making a pull-request be sure to add a small description of the work that has been done, as to make it easier for the reviewers to review the important changes.
 
 ### Tools
-The usage of the GitHub GUI will be forbidden as it disables people to follow this philosophy by doing for to much work in the background.
+The usage of the GitHub GUI will be forbidden as it causes people to not follow this philosophy because the GUI does too much work in the background.
 
 ## Git workflow cheat-sheet
 Here is a cheat-sheet that contains copy-pastable commands which enables use of this git workflow.
