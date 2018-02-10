@@ -11,7 +11,7 @@ Each user story must contain:
 ### A discrete and short description what the user story will accomplish.
 Aim for less than 100 words. Ask yourself and another team member the question: "If I don't have any knowledge about my module, would I still completely understand the description?".
 
-Example: `As a user, I want to read the current ambient temperature sensor on the LCD display in celcius and Fahrenheit. The temperature will be updated every 500 milliseconds.`
+Example: `As a user, I want to read the current ambient temperature sensor on the LCD display in celcius and Fahrenheit. The temperature is displayed in one decimal precision. The temperature will be updated every 500 milliseconds.`
 
 ### The "why?"-question
 Why would you want to realise this user stories? What kind of extra functionality does it offer the module?
