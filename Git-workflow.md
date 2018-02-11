@@ -21,7 +21,7 @@ Commits require a commit message. It is mandatory to write a detailed commit mes
 ### Merging
 When a feature is in development the development branch is bound to update before the feature is ready.
 This will likely cause a merge conflict. This conflict needs to be resolved before a pull-request is made.
-Whenever a feature is ready the development branch needs to be fetched again into the feature branch to resolve these conflicts. 
+Whenever a feature is ready the development branch needs to be fetched again into the feature branch to resolve these conflicts. After resolving said conflicts, make sure to merge development into your feature branch again to make sure you are indeed working with the latest version of development.
 
 ### Pull requests
 When a feature is fully finished and there are no more merge conflicts left, a pull request can be made.
@@ -54,7 +54,7 @@ This will list all the conflicts, so it will be easy to find and resolve the con
 Check this list before submitting a pull-request:
 * Is my feature finished?
 * Does my feature work according to the list of requirements?
-* Have a fetched a copy of the most recent development version? 
+* Have I fetched a copy of the most recent development version? 
 * Have I resolved all merge conflicts?
 
-After this it is easy to make a pull-request on the GitHub website, but make sure to specify that the pull-request is from the feature branch to the development branch.
+After this it is easy to make a pull-request on the GitHub website, but make sure to specify that the pull-request is from the feature branch to the development branch and **not** to the master branch (this is what GitHub defaults to).
