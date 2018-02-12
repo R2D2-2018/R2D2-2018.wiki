@@ -33,7 +33,32 @@ like
 This requirement (and all others) do not apply to temporary code that is not part of a deliverable.
 
 ## Layout
--
+### Indentation
+For each indent 3 spaces should be used.
+
+### ASCII
+A source fill must contain only printable ASCII characters.
+
+### Line length
+The line lengths must be limited to 80 characters.
+
+### Full bracing
+The body of a loop (for, while, or do-while) and if statement must be enclosed in parenthesis, 
+except when an else clause contains only an if statement.
+```
+while (true){
+   do_something();
+}
+```
+```
+if( a > b ){
+ max = a;
+} else {
+ max = b;
+}
+```
+
+
 
 ## Architecture
 -
@@ -49,3 +74,5 @@ This requirement (and all others) do not apply to temporary code that is not par
 
 ## Credits
 Ooijen, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
+
+***
