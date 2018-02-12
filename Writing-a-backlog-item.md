@@ -8,25 +8,18 @@
 
 Each module that will be developed in scrum style. The Trello board for each module will consist out of various backlog items.
 An item on the backlog has the format of a user story. These user stories are placed on the Trello board under the `User Stories` list.
-
+<br><br><br><br>
 # User story
 >In software development and product management, a user story is an informal, natural language description of one or more features of a software system. User stories are often written from the perspective of an end user or user of a system. They are often recorded on index cards, on Post-it notes, or in project management software. Depending on the project, user stories may be written by various stakeholders including clients, users, managers or development team members.
 >
 >Source: [wikipedia](https://en.wikipedia.org/wiki/User_story)
 
-### User story requirements <sub>Each user story must have:</sub>
+### User story requirements <sub>Each user story must:</sub>
 <sup>A user story that does not follow these requirements may not be considered as a user story and may not be placed on the product backlog.<sup>
-- Discrete and short description<br>Aim for less than 100 words. Ask yourself and another team member the question: "If I don't have any knowledge about my module, would I still completely understand the description?".
+- Have a discrete and short description<br>The user story must be formulated as if the person who would do the request actually could have said it, formulated as:<br>_"As a (role) I want (something) so that (benefit)."_ This phrase must be shorter than 50 words.
+>Example: As a user, I want to be able to read the temperature in degrees Celcius and Fahrenheit in real time. So that I can control this unit more accurately.
 
-Example: `As a user, I want to read the current ambient temperature sensor on the LCD display in celcius and Fahrenheit. The temperature is displayed in one decimal precision. The temperature will be updated every 500 milliseconds.`
+- Have a definition of done<br>Each user story must contain a feature specific [Definition of Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) in the form of a checklist. This _DoD_ is merely an extension on the base _DoD_ desribed on the corresponding wiki page.
 
-- What this user story will accomplish<br>Why would you want to realise this user story? What kind of extra functionality does it offer the module?
-
-Example: `Provide the client more insight into the system operating conditions.`
-- Definition of done<br>Each user story must contain a [definition of done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) in the form of a checklist.
-
-- Be assigned to engineers<br>Each user story is assigned to one or multiple engineers within the scrum team.
-
-- Must contain a priority<br>Give your user story a priority in the form of a label. Base your decision on the expected time consumption to finish the user story.
-Use: Easy, Moderate, Hard
-
+- Contain a priority<br>Give your user story a priority in the form of a label. Base your decision on the expected time consumption to finish the user story.
+Use: _Easy_, _Moderate_ or _Hard_
