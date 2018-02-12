@@ -21,6 +21,9 @@ Example: `Provide the client more insight into the system operating conditions.`
 ### Definition of done
 Each user story must contain a [definition of done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) in the form of a checklist.
 
+### Assigned to engineer(s)
+Each user story is assigned to one or multiple engineers within the scrum team.
+
 ### A priority
 Give your user story a priority in the form of a label. Base your decision on the expected time consumption to finish the user story.
 
