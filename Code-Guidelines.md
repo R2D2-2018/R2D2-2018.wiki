@@ -34,7 +34,7 @@ This requirement (and all others) do not apply to temporary code that is not par
 
 ## Layout
 ### Indentation
-For each indent 3 spaces should be used.
+For each indent tabs should be used.
 
 ### ASCII
 A source fill must contain only printable ASCII characters.
