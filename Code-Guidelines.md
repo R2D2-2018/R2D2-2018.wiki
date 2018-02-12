@@ -21,9 +21,9 @@ The // style comments must be used.
 If a piece of code must be disabled for some temporary reason, use #ifdef with a meaningful name,
 like
 
-` #infdef NOT_TESTED_YET`
+` #infdef FOO_BAR`
 
-` #define NOT_TESTED_YET`
+` #define FOO_BAR`
 
  `. . .`
 
@@ -64,13 +64,15 @@ if( a > b ){
 -
 
 ## Naming
--
+- Files wil be named with underscore without capitals "foo_bar.cpp"
+- Classes wil be named with capitals "FooBar"
+- Objects wil be named with small leters "foobar" 
 
 ## Readability
--
+- 
 
 ## General Quality
--
+- Should not contain spelling errors in names of files, classes or objects
 
 ## Credits
 Ooijen, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
