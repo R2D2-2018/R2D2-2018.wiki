@@ -1,7 +1,4 @@
 ## General rules
--
-
-
 
 ### No magic values
 All values, other than 0 and 1 in standard cases, must be explained.
