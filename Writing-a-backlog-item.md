@@ -2,10 +2,20 @@
 
 # Backlog item definition
 
+Backlog:
+> The product backlog comprises an ordered list of requirements that a scrum team maintains for a product.[30] It consists of features, bug fixes, non-functional requirements, etc.—whatever must be done to successfully deliver a viable product. The product owner prioritizes those product backlog items (PBIs) based on considerations such as risk, business value, dependencies, size, and date needed.
+
+_Source: https://en.wikipedia.org/wiki/Scrum_(software_development)#Product_backlog_
+
 Each module that will be developed in scrum style. The Trello board for each module will consist out of various backlog items.
 An item on the backlog has the format of a user story. These user stories are placed on the Trello board under the `User Stories` list.
 
 ## User story
+
+>In software development and product management, a user story is an informal, natural language description of one or more features of a software system. User stories are often written from the perspective of an end user or user of a system. They are often recorded on index cards, on Post-it notes, or in project management software. Depending on the project, user stories may be written by various stakeholders including clients, users, managers or development team members.
+
+_Source: https://en.wikipedia.org/wiki/User_story_
+
 Each user story must contain:
 
 ### A discrete and short description what the user story will accomplish.
