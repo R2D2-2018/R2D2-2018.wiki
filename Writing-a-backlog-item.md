@@ -2,8 +2,7 @@
 
 # Backlog item definition
 
-Backlog:
-> The product backlog comprises an ordered list of requirements that a scrum team maintains for a product.[30] It consists of features, bug fixes, non-functional requirements, etc.—whatever must be done to successfully deliver a viable product. The product owner prioritizes those product backlog items (PBIs) based on considerations such as risk, business value, dependencies, size, and date needed.
+> The product backlog comprises an ordered list of requirements that a scrum team maintains for a product. It consists of features, bug fixes, non-functional requirements, etc.—whatever must be done to successfully deliver a viable product. The product owner prioritizes those product backlog items (PBIs) based on considerations such as risk, business value, dependencies, size, and date needed.
 
 _Source: https://en.wikipedia.org/wiki/Scrum_(software_development)#Product_backlog_
 
