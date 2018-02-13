@@ -5,6 +5,7 @@ Modules have to be well defined before they may be implemented. A definition of 
 ### Module requirements
 <sup>Modules that do not abide to these requirements may not be placed under the *Modules* and *Modules to be refined* lists</sup>
 
+**Modules must be:**
 - Self contained<br>
 Modules may not rely on the existence of another module or external hardware.
 
@@ -16,6 +17,8 @@ All operations on a module's interface must alter the state of the module, the s
 
 ### Trello module description requirements
 <sup>Modules that do not abide to these requirements may not be placed under the *Modules* list</sup>
+
+**Trello descriptions must have a:**
 - Description<br>
 Modules must be briefly described. The description must tell something about it's applications and what it must and must not do.
 
