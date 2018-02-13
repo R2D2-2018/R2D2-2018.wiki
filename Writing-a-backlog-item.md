@@ -14,8 +14,11 @@ An item on the backlog has the format of a user story. These user stories are pl
 >
 >Source: [wikipedia](https://en.wikipedia.org/wiki/User_story)
 
-### User story requirements <sub>Each user story must:</sub>
+### User story requirements
 <sup>A user story that does not follow these requirements may not be considered as a user story and may not be placed on the product backlog.<sup>
+
+
+**Each user story must:**
 - Have a discrete and short description<br>The user story must be written from the end-user's perspective, conform to the following structure:<br>_"As a (role) I want (something) so that (benefit)."_<br>This phrase must be shorter than 50 words.
 >Example: As a user, I want to be able to read the temperature in degrees Celcius and Fahrenheit in real time. So that I can control this unit more accurately.
 
