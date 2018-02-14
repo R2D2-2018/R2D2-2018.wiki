@@ -25,4 +25,4 @@ An item on the backlog has the format of a user story. These user stories are pl
 - Have a definition of done<br>Each user story must contain a feature specific [Definition of Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) in the form of a checklist. This _DoD_ is merely an extension on the base _DoD_ desribed on the corresponding wiki page.
 
 - Have a Story Point<br>Give your user story a Story Point in the form of a label. Base your decision on the expected time consumption and how complicated the user story will be to finish the user story (Ofcourse this is different for every one so story points will have to be discussed with the other project members).
-Use: _Easy_, _Moderate_ or _Hard_
+Use a scale form 1 to 5.
