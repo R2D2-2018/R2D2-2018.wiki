@@ -6,6 +6,7 @@ A module can be classified as done when the module:
 - is fully documented in doxygen and wiki
 - can be integrated in other modules
 - Is generally optimized 
-- is very stable
-- Contains no bugs
+- is very stable (no lines of code that should work by luck)
+- Contains no bugs or warnings
+- Fully tested at least 2 times en test log included
 - Is styled correctly
