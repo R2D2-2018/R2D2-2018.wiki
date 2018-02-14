@@ -44,14 +44,15 @@ if( a > b ){
 ```
 
 
-
 ## Architecture
 -
 
 ## Naming
-- Files wil be named with underscore without capitals "foo_bar.cpp"
-- Classes wil be named with capitals "FooBar"
-- Objects wil be named with small leters "foobar" 
+- Files will be named with dasheds without capitals "foo-bar.cpp"
+- Classes will be named with PascalCase "FooBar"
+- Objects will be named with 
+- Functions will be named with camelCase "fooBar" 
+- Variables will be named with camelCase "int fooBar" 
 
 ## Readability
 - 
@@ -65,14 +66,30 @@ All comments must be in English.
 
 ### File header
 Each file must have a comment header that states at least the following:
-1. The author (names of people that have edited or written code in the file)
-2. The context (short description of file)
+`/**`
+ `* \file`
+ `* \brief     INSERT A DESCRIPTION HERE`
+ `* \author    INSERT YOUR NAME HERE`
+ `* \copyright Copyright (c) 2018, The R2D2 Team`
+ `* \license   See LICENSE`
+ `*/`
 
 ### Comment content
 Comments must focus on why a piece of code does what it does, not how it does it.
 
 ### Use // or ///
-The // style comments must be used or /// for a doxygen comment.
+The // style comments must be used or /// for a doxygen comment if the comment is one line.
+
+For functions use this documentation in the header
+`/**`
+ `* \brief Short description of foo`
+ `* [BLANK]`
+ `* description of foo`
+ `* [BLANK]`
+ `* \param[in]     a    What is the input for the function`
+ `* \return What will the function return`
+ `*/`
+`int foo(int a);`
 
 ## Credits
 Ooijen, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
