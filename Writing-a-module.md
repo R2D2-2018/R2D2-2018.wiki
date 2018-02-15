@@ -7,7 +7,7 @@ Modules have to be well defined before they may be implemented. A definition of 
 
 **Modules must be:**
 - Self contained<br>
-Modules may not rely on the existence of another module or external hardware.
+Modules may not rely on the existence of another module or external hardware.<br>Id est, a module must not have composite relations with other modules.
 
 - Indivisible<br>
 Modules must not be able to be split into two or more modules and still be able to conform to all module requirements.
