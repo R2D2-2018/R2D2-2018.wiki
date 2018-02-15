@@ -11,6 +11,6 @@
 7. [Scrum Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-Guidelines)
 8. [Writing a module](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-module)
 9. [Writing a backlog item](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-backlog-item)
-10. [Scrum Teams](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-Teams)
+10. [Scrum Teams](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-teams,-Product-Owners-en-Research-Teams)
 11. [GIT Statistics](http://www.arnokamphuis.nl/r2d2-2018/statistics.html)
 12. [Wiki Statistics](http://www.arnokamphuis.nl/r2d2-2018/wikistatistics.html)
