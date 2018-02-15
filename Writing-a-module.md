@@ -25,10 +25,10 @@ A bullet list has to be used to list the input and output.
 Modules must be briefly described. The description must tell something about it's applications and what it must and must not do.
 
 - Interface description<br>
-Interfaces must be described via the black box principle. Only the operations on a module and the results of these may be described. The implementation may not be described in this section. The interface is divided in two parts:<br>
-**Input** <br> The input description contains all data that is necessary for the module to work.
+Interfaces must be described via the black box principle. Only the operations on a module and the results of these may be described. The implementation may not be described in this section. The interface is divided in two parts:<br><br>**Input**<br> The input description contains all data that is necessary for the module to work.
 This includes the input it can get from other modules, e.g. The turn speed the motor controller should use.
-But it also includes input like timers or temperature. <br>**Output**<br> The output description contains all data that the module outputs. This includes the data a camera outputs, the LEDs that turn on, the input on the screens, etc.
+But it also includes input like timers or temperature.
+<br><br>**Output**<br> The output description contains all data that the module outputs. This includes the data a camera outputs, the LEDs that turn on, the input on the screens, etc.<br><br><sup>All interfaces must have inputs _and_ outputs</sup>
 <br><br><br><br><br><br>
 # Module documentation
 The documentation of a module must be able to be found on the R2D2 wiki.
