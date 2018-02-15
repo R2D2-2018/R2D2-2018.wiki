@@ -3,6 +3,7 @@
 - Nick B
 - Julian
 - Niels
+- Gregory
 
 # Scrum Masters
 
