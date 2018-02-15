@@ -21,6 +21,7 @@ All operations on a module's interface must alter the state of the module, the s
 **Trello descriptions must have a:**
 - Description<br>
 Modules must be briefly described. The description must tell something about it's applications and what it must and must not do.
+### The use of checklist is NOT allowed
 
 - Interface description<br>
 Interfaces must be described via the black box principle. Only the operations on a module and the results of these may be described. The implementation may not be described in this section.
