@@ -1,0 +1,39 @@
+# Leads
+
+- Nick B
+- Julian
+- Niels
+
+# Scrum Masters
+
+- Michel
+- Henrike
+- Nick G
+- Kiet
+- Sam
+- Esmee
+
+
+# Teams
+**Team 1**: Wouter, Arsalan, Maarten, Daniel, Renske, *Esmee*
+
+**Team 2**: Eelke, Roxanne, Joost, Quinten, Urwien, Niels, *Michel*
+
+**Team 3**: Stein, Laurens, Bendegúz, Gregory, Olivier, *Nick G*
+
+**Team 4**: Jasper, Max, Timo, Diego, Nick S, Nick B, *Henrike*
+
+**Team 5**: Jeroen, Ruben, Jari, Amrit, Jeffrey, *Kiet*
+
+**Team 6**: Bart, Willem, Wiebe, Dylan, Julian, *Sam*
+
+# Research teams and product owner
+| | R.T. 1 | R.T. 2 | R.T. 3 | R.T. 4 | R.T. 5 | R.T. 6 | 
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **P.O. 1** | - |   | pressure / obs. det. | | path finding | live video feed |
+| **P.O. 2** |   | - | temperature | | navigation | data comm |
+| **P.O. 3** | moving platform | | - | | mapping | bluetooth |
+| **P.O. 4** | motor controller | 3d obj. pos. pred. | time | - | | |
+| **P.O. 5** | | camera | distance | robot arm | - | |
+| **P.O. 6** | | obj. recognition | strain | robot hand | | |
+
