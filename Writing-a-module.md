@@ -25,7 +25,7 @@ Modules must be briefly described. The description must tell something about it'
 - Interface description<br>
 Interfaces must be described via the black box principle. Only the operations on a module and the results of these may be described. The implementation may not be described in this section.
 
-The module description and interface descriptions both need to be placed in the module card description on Trello without the use of checklists, a bullet list is recommended for use instead.
+The module description and interface descriptions both need to be placed in the module card description on Trello without the use of checklists, instead a bullet list has to be used instead.
 <br><br><br><br><br><br>
 # Module documentation
 The documentation of a module must be able to be found on the R2D2 wiki.
