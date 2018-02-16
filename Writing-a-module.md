@@ -35,9 +35,6 @@ But it also includes input like timers or temperature.
 ## Description
 {Brief description}
 
-## Interface Description
-{Brief description}
-
 ## Input
 - {Input0}
 - {Input1}
