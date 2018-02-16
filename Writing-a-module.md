@@ -14,7 +14,7 @@ Modules must not be able to be split into two or more modules and still be able 
 
 - Results wielding<br>
 All operations on a module's interface must alter the state of the module, the state of the real world or mutate information.
-
+<br><br>
 ### Trello module description requirements
 <sup>Modules that do not abide to these requirements may not be placed under the *Modules* list</sup>
 
@@ -29,6 +29,26 @@ Interfaces must be described via the black box principle. Only the operations on
 This includes the input it can get from other modules, e.g. The turn speed the motor controller should use.
 But it also includes input like timers or temperature.
 <br><br>**Output**<br> The output description contains all data or actions that the module outputs. This includes the data a camera outputs, the LEDs that turn on, the input on the screens, etc.<br><br><sup>All interfaces must have inputs _and_ outputs</sup>
+
+#### Trello module description template
+```
+## Description
+{Brief description}
+
+## Interface Description
+{Brief description}
+
+## Input
+- {Input0}
+- {Input1}
+- {InputN}
+
+## Output
+- {Input0}
+- {Input1}
+- {InputN}
+```
+
 <br><br><br><br><br><br>
 # Module documentation
 The documentation of a module must be able to be found on the R2D2 wiki.
