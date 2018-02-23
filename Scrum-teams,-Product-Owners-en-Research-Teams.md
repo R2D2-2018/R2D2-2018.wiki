@@ -36,5 +36,5 @@
 | **P.O. 3** | moving platform | | - | | mapping | bluetooth |
 | **P.O. 4** | motor controller | 3d obj. pos. pred. | time | - | | |
 | **P.O. 5** | | camera | distance | robot arm | - | |
-| **P.O. 6** | | obj. recognition | strain | robot hand | | - |
+| **P.O. 6** | | obj. recognition | strain | robot claw | | - |
 
