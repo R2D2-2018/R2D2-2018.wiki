@@ -4,7 +4,7 @@ This page is based on [The Scrum Guide 2017](http://www.scrumguides.org/docs/scr
 >  A framework within which people can address complex adaptive problems, while productively and creatively delivering products of the highest possible value.
 
 # The Sprint
-During a Sprint a Done, Usable and potentially releasable Product Increment is created. Every Sprint has a consistent duration of one month or less. Immediately after the conclusion of a sprint the next sprint is started.
+During a Sprint a 'Done', 'Usable' and potentially releasable product Increment is created. Every Sprint has a consistent duration of one month or less. Immediately after the conclusion of a sprint the next sprint is started.
 Each Sprint has a goal, a design and  a flexible plan. The Sprint Goal describes what is to be build and the plan will guide building it.
 
 Sprints contain and consist of:
