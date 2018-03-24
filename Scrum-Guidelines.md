@@ -18,12 +18,12 @@ Sprints contain and consist of:
 The Sprint Plan is created by the entire Scrum Team. Sprint Planning may take no longer than eight hours (for a one-month Sprint). The Scrum Master ensures that this event takes place. This meeting requires at least a Product Backlog and the latest product Increment (if applicable).
 Sprint Planning creates a Sprint Goal by answering the following questions:
 * What can be done the Sprint?
-* * The Development Team forecasts the functionality that will be developed during the Sprint
-* * The entire Scrum Team works together on understanding what needs to be done
+    * The Development Team forecasts the functionality that will be developed during the Sprint
+    * The entire Scrum Team works together on understanding what needs to be done
 * How will the chosen work get done?
-* * The Development Team decides on how to build the chosen functionality into a 'Done' product Increment
-* * The Development Team decides on how to decompose the work into units of one day or less and divides these for the first few days
-* * * Not all tasks need to be divided at once, tasks can be picked up at a later time during the Sprint
+    * The Development Team decides on how to build the chosen functionality into a 'Done' product Increment
+    * The Development Team decides on how to decompose the work into units of one day or less and divides these for the first few days
+        * Not all tasks need to be divided at once, tasks can be picked up at a later time during the Sprint
 
 By the end of the Sprint Planning, the Development Team should be able to clearly express how the team intends to operate during the Sprint to accomplish the Sprint Goal.
 
