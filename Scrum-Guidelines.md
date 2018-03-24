@@ -3,8 +3,7 @@ This page is based on [The Scrum Guide 2017](http://www.scrumguides.org/docs/scr
 # Definition of scrum
 >  A framework within which people can address complex adaptive problems, while productively and creatively delivering products of the highest possible value.
 
-# Scrum events
-## The Sprint
+# The Sprint
 During a Sprint a Done, Usable and potentially releasable Product Increment is created. Every Sprint has a consistent duration of one month or less. Immediately after the conclusion of a sprint the next sprint is started.
 Each Sprint has a goal, a design and  a flexible plan. The Sprint Goal describes what is to be build and the plan will guide building it.
 
@@ -15,7 +14,7 @@ Sprints contain and consist of:
 * Sprint Review
 * Sprint Retrospective
 
-### Sprint Planning
+## Sprint Planning
 The Sprint Plan is created by the entire Scrum Team. Sprint Planning may take no longer than eight hours (for a one-month Sprint). The Scrum Master ensures that this event takes place. This meeting requires at least a Product Backlog and the latest product Increment (if applicable).
 Sprint Planning creates a Sprint Goal by answering the following questions:
 * What can be done the Sprint?
@@ -28,7 +27,7 @@ Sprint Planning creates a Sprint Goal by answering the following questions:
 
 By the end of the Sprint Planning, the Development Team should be able to clearly express how the team intends to operate during the Sprint to accomplish the Sprint Goal.
 
-### Stand-up / Daily Scrum
+## Stand-up / Daily Scrum
 The Daily Scrum is a 15-minute event that the entire Development Team needs to be present for. It is, as the name suggests, held every day of the Sprint. During the Daily Scrum the following topics may be discussed, but specifics can differ based on what works best for the Scrum Team:
 * What did each member of the Development Team do yesterday to help meet the Sprint Goal?
 * What will each member do today to help meet the Sprint Goal?
@@ -38,7 +37,7 @@ After the Daily Scrum, the team may meet immediately again to reevaluate and ada
 
 The Scrum Master ensures that the meeting is held, but the Development Team as a whole is responsible for conducting the Daily Scrum.
 
-### Sprint Review
+## Sprint Review
 A Sprint Review is held at the end of the sprint to inspect the Increment and adapt the Product Backlog if needed. During the Sprint Review, the Scrum Team and stakeholders discuss the work conducted during the Sprint. All attendees are allowed to pitch in on what could be done to optimize value for the following Sprint.
 This meeting is informal, intended to elicit feedback.
 
@@ -55,5 +54,5 @@ The Sprint Review includes the following elements:
 
 This meeting will result in a revised Product Backlog that defines potential Backlog items for the next Sprint. If, in the last step of the Sprint Review, it was discussed that use of the product has changed the Product Backlog may also be adjusted completely to meet the new use.
 
-### Sprint Retrospective
+## Sprint Retrospective
 To to
