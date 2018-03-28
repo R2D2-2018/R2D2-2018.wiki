@@ -6,7 +6,7 @@ All values, other than 0 and 1 in standard cases, must be explained.
 If a piece of code must be disabled for some temporary reason, use #ifdef with a meaningful name,
 like
 
-` #infdef FOO_BAR`
+` #ifndef FOO_BAR`
 
 ` #define FOO_BAR`
 
