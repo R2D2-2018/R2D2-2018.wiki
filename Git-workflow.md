@@ -6,17 +6,17 @@ The workflow is based of [this branching](http://nvie.com/posts/a-successful-git
 ## Git philosophy
 ### The master branch
 This branch will only contain a **working** version of the development branch from the end of every sprint.
-The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed that the version is working to an extent.
+The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed to work to an extent.
 
 ### The development branch
-Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master. 
+Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master.
 
 ### Feature branches
-Every new feature will be developed from its own feature branch. This branch will be a fork of developement from the time of starting work on the new feature.
+Every new feature will be developed on its own feature branch. This branch will be forked from the development branch and initiated the moment that work on a new feature is started.
 
 ### Commits
 Committing is an important feature of Git. It is wise to commit often when part of the feature is working. 
-Commits require a commit message. It is mandatory to write a detailed commit message describing what has been done in a commit. That way it is easy to see what has been done at what point in time. 
+Commits require a commit message. It is mandatory to write a detailed commit message describing what has been done in a commit. That way it will be easy to see what has been done at what point in time.
 
 ### Merging
 When a feature is in development the development branch is bound to update before the feature is ready.
