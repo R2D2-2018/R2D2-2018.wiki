@@ -3,7 +3,7 @@ Todo:
 ## Tools for developing modules  
 ### BMPTK++
 This is a build environment originally made by Chris Smeele and Robert Bezem as an alternative to BMPTK. BMPTK++ enables you to develop and build projects on Linux machines using cmake. Cmake is cross platform so it should also work on Windows machines ( not verified ). BMPTK++ is compatible with Wouter van Ooijen's hwlib.
-Setting up the BMPTK build environment is relatively simple: simply decompress the ZIP file and you will have everything you need.
+Setting up the BMPTK build environment is relatively simple: simply decompress the ZIP file and you will have everything you need to get started.
 
 **Creating a new project**
 1. Inside the Build_environment directory you will find a Python script called `bmptk++.py`
