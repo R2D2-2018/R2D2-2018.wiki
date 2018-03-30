@@ -35,6 +35,8 @@ These segments are required for the research paper:
     * The build-in Google Docs tool for table of contents will be used.
 - The sources section will be build using the APA style
 
+***
+
 ## Quick guide on the APA Style reference format to cite online sources
 When it comes to citing online sources in the APA Style for your reference list there are 4 fields you need to fill out:
 1. Author
@@ -52,7 +54,7 @@ When it comes to citing online sources in the APA Style for your reference list 
 Using this information, the APA Style reference citation would look like this on your reference list:
 * `Aap, N. (2015, June). Narwhals and Memes [Blog post]. Retrieved from http://narwhals.net/blog/narwhals.html`
 
-### What to do when information is missing for your reference list citation?
+### What to do when information is missing for your reference list citation
 * Missing author
    * The article title at the place the author would normally be.
    * `Narwhals and memes. (2015, June). Retrieved from http://narwhals.net/blog/narwhals.html`
@@ -81,7 +83,7 @@ In-text citations are shorter versions of their reference list counter parts, on
 * Example 2 ( as part of the narrative ):
    * `According to Aap (2015) the frequency of narwhals appearing in memes is rising rapidly.`
 
-**What to do when information is missing for your in-text citation?**
+### What to do when information is missing for your in-text citation
 * Missing author
    * The article title at the place the author would normally be.
    * `(Narwhals and Memes, 2015)`
