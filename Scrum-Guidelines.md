@@ -55,4 +55,17 @@ The Sprint Review includes the following elements:
 This meeting will result in a revised Product Backlog that defines potential Backlog items for the next Sprint. If, in the last step of the Sprint Review, it was discussed that use of the product has changed the Product Backlog may also be adjusted completely to meet the new use.
 
 ## Sprint Retrospective
-To to
+The Sprint Retrospective exists for the Scrum Team to inspect itself and create a plan
+for improvements to be enforced during the following Sprint. This event takes place after the Sprint Review and before the Sprint Planning.
+This event may take, at most, 3 hours for a one-month Sprint. The Scrum Master ensures that the event takes place and that attendants understand its purpose. 
+
+The purpose of the Retrospective is:
+* Review how the last Sprint dealt with people, relationships, process(es), and tools
+* Determine what went well and what potentially needs improvement
+* Compose a plan to implement improvements to the Scrum Process
+
+During each Sprint Retrospective, the Scrum Team plans ways to increase
+product quality by improving work processes or adapting the definition of “Done”, if appropriate
+and not in conflict with product or organizational standards.
+
+Improvements to the process may be implemented at any time, but the Retrospective is the formal opportunity to do so.
