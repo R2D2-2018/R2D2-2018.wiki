@@ -1,4 +1,4 @@
-This page is based on [The Scrum Guide 2017](http://www.scrumguides.org/docs/scrumguide/v2017/2017-Scrum-Guide-US.pdf#zoom=100)
+This page is based on [The Scrum Guide 2017](http://www.scrumguides.org/docs/scrumguide/v2017/2017-Scrum-Guide-US.pdf#zoom=100) and will contain quotes and paraphrasing based on that document.
 
 # Definition of scrum
 >  A framework within which people can address complex adaptive problems, while productively and creatively delivering products of the highest possible value.
