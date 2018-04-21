@@ -72,8 +72,8 @@ Using this information, the APA Style reference citation would look like this on
    * The article title at the place the author would normally be.
    * `Narwhals and memes. (n.d.). Retrieved from http://narwhals.net/blog/narwhals.html`
 * Missing date and article title
-   * (`n.d.`) (no date) for the date.
    * A description of the article in between square brackets at the place the title would normally be.
+   * (`n.d.`) (no date) for the date.
    * `Aap, N. (n.d.). [Blog post about Narwhal memes]. Retrieved from http://narwhals.net/blog/narwhals.html`
 * Author, date and article title are all missing
    * A description of the article in between square brackets at the place the author would normally be.
