@@ -22,7 +22,7 @@
 
 **Team 3**: Stein, Laurens, Bendegúz, Gregory, Olivier, *Nick G*
 
-**Team 4**: Jasper, Max, Timo, Diego, Nick S, Nick B, *Henrike*
+**Team 4**: Jasper, Max, ~~Timo~~, Diego, Nick S, Nick B, *Henrike*
 
 **Team 5**: Jeroen, Ruben, Jari, Amrit, Jeffrey, *Kiet*
 
