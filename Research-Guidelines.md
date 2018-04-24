@@ -1,5 +1,3 @@
-# Research guidelines
-
 ## Language
 All documents regarding the research must be in English.
 This makes the research language conform to company standards.
