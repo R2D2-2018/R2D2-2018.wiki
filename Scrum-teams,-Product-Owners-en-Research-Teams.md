@@ -18,7 +18,7 @@
 # Teams
 **Team 1**: Wouter, Arsalan, Maarten, Daniel, Renske, *Esmee*
 
-**Team 2**: Eelke, Roxanne, Joost, Quinten, Urwien, Niels, *Michel*
+**Team 2**: ~~Eelke~~, Roxanne, Joost, Quinten, ~~Urwien~~, Niels, *Michel*
 
 **Team 3**: Stein, Laurens, Bendegúz, Gregory, Olivier, *Nick G*
 
