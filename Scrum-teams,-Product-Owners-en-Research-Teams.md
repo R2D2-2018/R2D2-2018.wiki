@@ -26,7 +26,7 @@
 
 **Team 5**: Jeroen, Ruben, Jari, Amrit, Jeffrey, *Kiet*
 
-**Team 6**: Bart, Willem, Wiebe, Dylan, Julian, *Sam*
+**Team 6**: ~~Bart~~, Willem, Wiebe, Dylan, Julian, *Sam*
 
 # Research teams and product owner
 | | R.T. 1 | R.T. 2 | R.T. 3 | R.T. 4 | R.T. 5 | R.T. 6 | 
