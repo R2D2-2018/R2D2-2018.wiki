@@ -18,8 +18,8 @@
 
 *Modules*
 1. [Pathfinding](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding)
-2. [Pressure/Obstacle Detection)[(https://github.com/R2D2-2018/R2D2-2018/wiki/Pressure-Obstacle-Detection)
-3. [Live Video Feed Transmitter & Receiver]((https://github.com/R2D2-2018/R2D2-2018/wiki/Live-video-feed-transmitter-receiver)
+2. [Pressure/Obstacle Detection](https://github.com/R2D2-2018/R2D2-2018/wiki/Pressure-Obstacle-Detection)
+3. [Live Video Feed Transmitter & Receiver](https://github.com/R2D2-2018/R2D2-2018/wiki/Live-video-feed-transmitter-receiver)
 4. [Temperature](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature)
 5. [Navigation](https://github.com/R2D2-2018/R2D2-2018/wiki/Navigation)
 6. [Data Communications](https://github.com/R2D2-2018/R2D2-2018/wiki/Data-communications)
