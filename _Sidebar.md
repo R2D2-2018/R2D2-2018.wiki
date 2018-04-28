@@ -15,3 +15,25 @@
 11. [Scrum Teams](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-teams,-Product-Owners-en-Research-Teams)
 12. [GIT Statistics](http://www.arnokamphuis.nl/r2d2-2018/statistics.html)
 13. [Wiki Statistics](http://www.arnokamphuis.nl/r2d2-2018/wikistatistics.html)
+
+*Modules*
+1. [Pathfinding](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding)
+2. [Pressure/Obstacle Detection)[(https://github.com/R2D2-2018/R2D2-2018/wiki/Pressure-Obstacle-Detection)
+3. [Live Video Feed Transmitter & Receiver]((https://github.com/R2D2-2018/R2D2-2018/wiki/Live-video-feed-transmitter-receiver)
+4. [Temperature](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature)
+5. [Navigation](https://github.com/R2D2-2018/R2D2-2018/wiki/Navigation)
+6. [Data Communications](https://github.com/R2D2-2018/R2D2-2018/wiki/Data-communications)
+7. [Moving Platform](https://github.com/R2D2-2018/R2D2-2018/wiki/Moving-Platform)
+8. [Mapping](https://github.com/R2D2-2018/R2D2-2018/wiki/Mapping)
+9. [Bluetooth](https://github.com/R2D2-2018/R2D2-2018/wiki/Bluetooth)
+10. [Motor Controller]((https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller)
+11. [3D Object Positional Prediction](https://github.com/R2D2-2018/R2D2-2018/wiki/3D-Object-Prediction)
+12. [Time Measurement]((https://github.com/R2D2-2018/R2D2-2018/wiki/Time-Measurement)
+13. [Camera](https://github.com/R2D2-2018/R2D2-2018/wiki/Camera)
+14. [Robot Arm](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-arm)
+15. [Distance](https://github.com/R2D2-2018/R2D2-2018/wiki/Distance)
+16. [Object Recognition](https://github.com/R2D2-2018/R2D2-2018/wiki/Object-Recognition)
+17. [Strain Gauge](https://github.com/R2D2-2018/R2D2-2018/wiki/strain-gauge)
+18. [Robot Claw]((https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw)
+
+
