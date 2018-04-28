@@ -7,4 +7,6 @@ Trello link:
 
 ## Required Hardware
 
-# Current State
+# Development Log
+
+# Research Summary
