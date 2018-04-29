@@ -15,9 +15,9 @@ This module requests a general map of the environment and it's own current posit
 # Research Summary
 In our research we found that the best way for locating a robot on a map in a larger room, is using triangulation with leds. You should use triangulation combined with the time difference of arrival method to calculate the location of the robot. Because triangulation has a high accuracy of an accuracy below 15 centimeters, it would be sufficient enough to determine the destination. Odometry is also a viable choice but gets less accurate the longer you use it so this method is only advised in smaller areas.
 
-The ANN method can be used to generate the right angels the robot needs to drive. This method can’t be used if the area can change. If changes to the area can occoure ANFIS or MANFIS can be used. 
+The ANN method can be used to generate the angels the robot needs to drive. This method can’t be used if the area can change. If changes to the area can occoure ANFIS or MANFIS can be used. 
 
-We can’t be sure about the reliability of the choice of ANN because the person who wrote it has been removed from the R2D2 project by now.
+We can’t be sure about the reliability of the choice of ANN because the person who wrote it has been removed from the R2D2 project at the end of the research fase.
 
 ## Advice Software:
 - Use triangulation.
