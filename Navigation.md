@@ -2,9 +2,9 @@ Trello link: https://trello.com/c/vDK4pbjP/95-navigation
 
 # Navigation
 ## Description
-This module primarily asks for coordinates and data about it's environment and determines whether it should be moving, reached its destination or is in an idle state.
+This module primarily asks for it's own posission and data about it's environment and determines whether it should be moving, reached its destination or is in an idle state.
 
-This module requests a general map of the environment and coordinates of it's own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination.
+This module requests a general map of the environment and it's own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination and will generate the commands for the robot to move.
 
 ## Functionalities
 
