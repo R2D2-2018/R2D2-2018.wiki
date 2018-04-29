@@ -1,4 +1,4 @@
-Trello link: 
+Trello link: https://trello.com/c/McHxLivF/67-object-recognition
 
 # Module
 ## Description
