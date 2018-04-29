@@ -10,3 +10,16 @@ Trello link: https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detection
 # Development Log
 
 # Research Summary
+For the Pressure/Obstacle Detection module we researched what the most common methods of application were for electronic/robotic solutions. From that research we conclude the following advice:
+
+Obstacle detection is best done using a combination of vision based and range based methods. Vision based methods use one or more cameras and image processing techniques to recognize shapes and objects from the frames. Range based simply put send out and reflect a signal off the surrounding area and upon receiving that signal back an obstacle has been detected. By using a combination of these methods obstacles can more completely and accurately be detected while potentially offering additional information such as object recognition and tracking, mapping and distance measurement. Below advice for each method is given.
+
+Vision based: For this project, considering the scope and budget, a monocular camera setup is advised. While stereo vision is more accurate, capable of providing more information about obstacles and the environment, it is also much more resource intensive, processing and money wise. As such while a monocular camera only offers 2d image drawing of the environment, using image processing techniques and smart algorithms to detect and track feature points it should more than suffice to be able to detect most obstacles.
+
+Range based: For the range based method two solutions deserve due consideration. Infrared and ultrasonic obstacle detection methods. Of the two infrared is the cheapest and offers the ability to detect even the smallest of obstacles. However it has limited range, suffers from daylight and other infrared sources interference and not all available sensors offer distance measurements. Ultrasonic is another fairly cheap solution with more range than the infrared methods and suffers less from background interference. Its drawback however is that due to sound having much higher wavelengths than light, oddly shaped or small obstacles might be missed.
+
+In addition, the product owner requested research on obstacle detection through pressure detection. It should be noted that obstacle detection through pressure detection is always slower to detect obstacles than obstacle detection through vision or rangefinding methods. If, however, it is still deemed necessary, it is advised to use electromechanical pressure sensors, specifically Force Sensitive Resistors or Flex sensors. These sensors can be adhered to the surfaces where pressure needs to be detected and can detect pressure at low impact speeds. Other electromechanical pressure sensors, such as load cells, are still interesting, but not for this purpose.
+
+Conclusion: Both a combination of a monocular camera and an infrared sensor or a monocular camera and ultrasonic sensors are advisable. The choice between the two depends on choices made for resource allocations, size of obstacles that wish to be detected and confidence in programming the camera module. In addition, if obstacle detection through pressure detection is still required, it is advised to use either Force Sensitive Resistors or Flex Sensors. 
+
+More information can be found at: https://docs.google.com/document/d/13k0kE_yh__Vn90LT3I58n4K5GSMPq61SdYCr6KeKTC0/edit#
