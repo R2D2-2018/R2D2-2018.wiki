@@ -2,7 +2,9 @@ Trello link: https://trello.com/c/e1gj2jSa/72-strain-gauge
 
 # Module
 ## Description
-
+This module measures strain gauge pressure and reads the value for potential further processing.
+This module could be used to detect if an object is placed on or taken off the robot or for example measuring the amount of strain.
+The module should be calibrated. The module needs a calibration function to set its null point. 
 ## Functionalities
 
 ## Required Hardware
@@ -10,3 +12,4 @@ Trello link: https://trello.com/c/e1gj2jSa/72-strain-gauge
 # Development Log
 
 # Research Summary
+By default, a Strain Gauge with a temperature sensor in the very near distance from it for the best results. If the measurement needs to calculate very light strain or an Analog to digital converter is not available, the Vibrating wire is the good alternative. For long distances measurement or if there’s too much electromagnetic influences. The Fiber Bragg Grating will be the best pick. Only in strange applications Mercury-in-rubber. In general a Strain Gauge without a temperature sensor will be fine for fast changes. A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project.  
