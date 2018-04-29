@@ -2,11 +2,24 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
 # Module
 ## Description
+A module that is able to communicate to a 3rd party bluetooth device.
 
+It is capable of sending and receiving data through a bluetooth protocol.
+
+Input:
+	Received data
+	Data to be sent
+Output:
+	Received data
+	Data to be sent
+
+Source: Trello
 ## Functionalities
-
 ## Required Hardware
-
+ESP32 microcontroller (integrates both Wi-Fi and Bluetooth)
 # Development Log
-
 # Research Summary
+This module allows for Bluetooth connectivity with third party devices. A developer utilising this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
+Bluetooth has a measured practical transfer rate of 30.50 kbps. 
+Furthermore, It has a practical range of 5 meters before losing signal. 
+One other conclusion we made, however, is that Bluetooth may use less power than Wi-Fi when used sporadically. The HC-05 ZS-040 Bluetooth module uses up to 40 mA, around 20 mA when in use and 3 mA when idle, which translates to 200 mW, 100 mW and 15 mW respectively, while the ESP-12S Wi-Fi module uses around 60 mA (200 mW) and approximately 20 mA (60 mW) when connected to an AP. Bluetooth Low-Energy mode, as the name implies, may use even less power so. 
