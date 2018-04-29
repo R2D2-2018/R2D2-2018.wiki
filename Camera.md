@@ -22,5 +22,6 @@ To answer this question we researched a variety of camera sensors to find out wh
 The biggest difference would be CSI and CPI, but there were no CPI modules within our selection of camera sensors. What did stand out was the flexibility of the cameras. Flexibility turned out to be quite important for certain applications and uses of said camera, thus the advice is based around this.
 
 ##Advice
+
 Following the advice, a newer CSI camera sensor would be recommended. the OV5640 sensor in our case. It is highly flexible in terms of quality control and framerate. A cheaper alternative would be the OV7670 which has a set frame rate and quality output that would suffice for most standard applications. It is also recommended to start within the default parameters of video, which is 30fps or 60fps and a decent quality (720p for 30fps, VGA for 60fps) and to build around the subject/context you're trying to record.
 There were unfortunately no specific day/night functionality based on the research.
