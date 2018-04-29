@@ -19,9 +19,9 @@ The ANN method can be used to generate the right angels the robot needs to drive
 
 We can’t be sure about the reliability of the choice of ANN because the person who wrote it has been removed from the R2D2 project by now.
 
-##Advice Software:
-Use triangulation.
-Use time difference on arrival for the triangulation.
-Use ANN.
-##Advice Hardware:
-Use Led signals for the triangulation method. (If this is not possible because of light obstruction other kinds of signals can be used like wifi.)
+## Advice Software:
+- Use triangulation.
+- Use time difference on arrival for the triangulation.
+- Use ANN.
+## Advice Hardware:
+- Use Led signals for the triangulation method. (If this is not possible because of light obstruction other kinds of signals can be used like wifi.)
