@@ -5,7 +5,7 @@ Trello link: https://trello.com/c/ckiZElea/65-pathfinding-module
 This module will find a path from a start position to a destination position.
 Given a starting position, the destination and the roadmap, it will find a path from A to B.
 An extra parameter can be passed to determine whether the safest path or the fastest path should be chosen.
-This module should be able to recognize unaccessable spots on the roadmap and take this concept into consideration when calculating a path
+This module should be able to recognize unaccessable spots on the roadmap and take this concept into consideration when calculating a path.
 
 ## Functionalities
 
