@@ -1,7 +1,10 @@
 Trello link: https://trello.com/c/vDK4pbjP/95-navigation
 
-# Module
+# Navigation
 ## Description
+This module primarily asks for coordinates and data about it's environment and determines whether it should be moving, reached its destination or is in an idle state.
+
+This module requests a general map of the environment and coordinates of it's own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination.
 
 ## Functionalities
 
@@ -10,3 +13,15 @@ Trello link: https://trello.com/c/vDK4pbjP/95-navigation
 # Development Log
 
 # Research Summary
+In our research we found that the best way for locating a robot on a map in a larger room, is using triangulation with leds. You should use triangulation combined with the time difference of arrival method to calculate the location of the robot. Because triangulation has a high accuracy of an accuracy below 15 centimeters, it would be sufficient enough to determine the destination. Odometry is also a viable choice but gets less accurate the longer you use it so this method is only advised in smaller areas.
+
+The ANN method can be used to generate the right angels the robot needs to drive. This method can’t be used if the area can change. If changes to the area can occoure ANFIS or MANFIS can be used. 
+
+We can’t be sure about the reliability of the choice of ANN because the person who wrote it has been removed from the R2D2 project by now.
+
+##Advice Software:
+Use triangulation.
+Use time difference on arrival for the triangulation.
+Use ANN.
+##Advice Hardware:
+Use Led signals for the triangulation method. (If this is not possible because of light obstruction other kinds of signals can be used like wifi.)
