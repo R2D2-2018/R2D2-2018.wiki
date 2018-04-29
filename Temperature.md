@@ -22,7 +22,7 @@ There were four sensor candidates.
 
 These four sensors all have their pros and cons. While thermocouples are cheap, easy to use and have a great temperature range. They are a dying breed. They are inaccurate and there is a great alternative, the Resistance temperature detector (RTD). The RTD is a sensor which also has a great temperature range. This sensor however has a much better accuracy. This is why they are slowly replacing the previously mentioned thermocouples. Then there are thermistors. These sensors have an even higher accuracy than RTDs. Unfortunately the temperature range is very limited. Last but not least, the radiation thermometer. With a radiation thermometer it's possible to measure a temperature at a remote location. It has a super great temperature range since the sensor doesn't have to be at the heat source. Unfortunately this sensor isn't very accurate.
 
-To summerize:
+To summarize:
 1. Resistance Temperature Detector (RTD): Use this sensor when a high temperature range is important.
 
 2. Thermistor: Use this sensor when high precision is important, and temperature range won’t have to be that big.
