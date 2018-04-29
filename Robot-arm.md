@@ -1,12 +1,29 @@
-Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm
+Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm 
 
 # Module
 ## Description
+This module is a robot arm which is able to move in 3 dimensions.  
+It should be able to move the arm to a certain 3D coordinate location with a 3D coordinate rotation at a custom speed.  
+It also needs an emergency stop for safety reasons.
+
 
 ## Functionalities
+- Move in 3 dimensions
+- Move to a 3D coordinate location
+- Move at a custom speed
+- Emergency stop
 
 ## Required Hardware
+- uArm Swift Pro
 
 # Development Log
 
 # Research Summary
+Referenced chapters can be found in [this research paper.]()
+
+For this module we recommend the usage of the uArm swift pro, the smaller size of the arm gives it the freedom to be used in a more diverse use case. The arm is currently available in our company. Our CTO should know the location. The uArm swift pro can be controlled with G-Codes. The research includes a table in chapter 6 (references), with an overview of the G-Codes usage. As the table shows the arm can be given an xyz position in millimeters and will move to that given position, but can also be controlled by setting the angle of the joints. When the latter option is chosen the angle of the joints can be determined using inverse kinematics. For the inverse kinematics we recommend the FABRIK option (chapter 4.1 of the research plan). Using inverse kinematics can be more difficult to implement than just giving the xyz position, but it creates more room for abstraction and thus is easier to implement in a way that supports multiple kinds of robot arms including a self made version.
+
+
+In the research paper multiple methods of obstruction detection are discussed in chapter 4.8. The sensitive skin method with capacitive sensors is recommended due to its robustness. The use of capacitive sensors reduces the complexity of this system, making it more reliable.
+
+Another important thing about the uArm is that the servos are able to give feedback about their current position. And our recommended method for detecting immovable objects uses this feedback from the servos. More on this can be found in chapter 4.8.2.
