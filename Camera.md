@@ -19,7 +19,7 @@ and its output should be as followed:
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 
-To answer this question we researched a variety of camera sensors to find out what characteristics one should watch out for before working on the camera module, as it's closer towards hardware interfacing than software.
+To answer these questions we researched a variety of camera sensors to find out what characteristics one should watch out for before working on the camera module, as it's closer towards hardware interfacing than software. Along with researching what is required from the hardware output when it is used as input for future usage in object recognition.
 The biggest difference would be CSI and CPI, but there were no CPI modules within our selection of camera sensors. What did stand out was the flexibility of the cameras. Flexibility turned out to be quite important for certain applications and uses of said camera, thus the advice is based around this.
 
 All of the camera modules researched in our scope returned bit arrays back and all of them were capable of RGB or YUV(an older PAL format, which can be converted to RGB) color modes.
