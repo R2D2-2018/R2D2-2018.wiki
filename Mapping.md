@@ -15,11 +15,11 @@ In our research we found that the best best way for scanning with a camera, is t
 
 After that a 2d coloured map will be generated were you only put in the objects or areas the robot can’t drive. Using SLAM to map would be faster but because we will probably work on an embedded platform the computer power of SLAM will be to much.
 
-##Advice software:
+## Advice software:
 - Triangulation calculations to process the data form the distance measuring sensor and the camera.
 - Use the 2d coloured mapping method 
 
-##Advice hardware:
+## Advice hardware:
 - Use a lidar sensor
 - Camera with a resolution sufficient to do edge detection with the formula.
 Right solution = Smallest detail / constant analysing method, so the distance from measurement impact the resolution.
