@@ -13,7 +13,7 @@ Using a camera and computer vision to map a indoor space. The robot will detect 
 # Research Summary
 In our research we found that the best best way for scanning with a camera, is the combination of a distance measuring sensor like a lidair with a camera. What the right camera to use is, depends on distance of the area because for the fastest and most accurate results the minimal resolution is needed. With a triangulation calculation using the lidar data and the edge detection of the angle the dimensions of the area can be calculated. 
 
-After that a 2d coloured map will be generated were you only put in the objects or areas the robot can’t drive. Using SLAM to map would be faster but because we will probably work on an embedded platform the computer power of SLAM will be to much.
+After that a 2d coloured map will be generated were you only put in the objects or areas the robot can’t drive. Using SLAM to map would be faster but because we will probably work on an embedded platform that does not have the computer power to use a SLAM algorithm.
 
 ## Advice software:
 - Triangulation calculations to process the data form the distance measuring sensor and the camera.
