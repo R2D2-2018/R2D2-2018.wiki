@@ -10,3 +10,31 @@ Trello link: https://trello.com/c/oA6qrFln/61-motor-controller
 # Development Log
 
 # Research Summary
+
+## Types of Electric motors
+There are 3 types of useful electric DC motors:
+Brushed and Brushless DC motors, brushed DC motors are usable for a good constant torque and are relatively easy to control. A disadvantage is that brushed dc motors is that the brushes wear of by resistance. Brushless DC motors don't have this problem but are expensive.
+Servo motors, are very useful when precision is needed to control a angular or linear position. However these motors are not useful when a strong torque is required.
+Stepper motors, are very precise and give a relatively good torque compared to servo motors. However are not relatively as strong as brushed of brushless DC motors. These motors work with steps.
+
+## Hardware electric motors
+To control the speed of DC based motors its most effective to adjust the voltage. With a method called closed loop control the torque and speed is measured which is then calculated into a right voltage output value which can be used by the DC based motor. By far the most common configuration for sequentially applying current to both brushless and brushed DC motors, is to use pairs of power MOSFETs arranged in a bridge structure. In other words, the use of H-bridges drivers is acquired. 
+
+For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825. 
+
+## Software electric motors
+In regards to a stepper motor, I would recommend two methods. Both half-stepping and microstepping serve their specific purpose. If this purpose is the highest resolution possible; the best method is microstepping. If the purpose is the highest amount of torque; the best method is half-stepping (and increasing the flow of current when just a single phase is energised). For a servo motor, I would recommend using the very simple method; pulse width modulation.
+
+I would suggest using an abstract class, this allows for basic functionalities to be implemented in the abstract class which can be used in all deriving classes without having to create that same function over and over in different classes that derive from the abstract class. An interface is useful for when you want a class to use multiple interfaces (multiple inheritance), but in this context this isn’t necessary. 
+
+## Encoders
+In order to control a motor with precision positioning feedback is required to achieve the goal accurately. Feedback can be delivered with different types of hardware.
+Rotary encoders can be used for many applications, as there are many types available. 
+The encoders come with absolute or incremental outputs. Absolute encoders return the current absolute position, incremental encoders output pulses as the motor rotates.
+Magnetic encoders are recommended in rough environments due to their resistance to shock, vibrations and higher temperatures while remaining compact. 
+Optical encoders offer a higher resolution and are recommended in stable environments.
+
+Stepper motors without external hardware can suffice, when a microcontroller counts the steps taken to determine its position and control it accurately.
+
+In servo motors the potentiometer is often used for positioning feedback. The range of the potentiometer is not infinite and cannot be used on motors transporting a moving platform.
+Resolvers are accurate, durable and can withstand extreme environments. But they are big and heavy which makes them not suitable for most moving platforms.
