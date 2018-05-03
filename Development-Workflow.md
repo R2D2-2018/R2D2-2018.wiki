@@ -33,6 +33,13 @@ Setting up the BMPTK build environment is relatively simple: simply decompress t
 2. Type in: `make clean`.
 
 ## Open serial port
-Prerequisite: putty is installed and the executable is accessible via PATH<br>
-Windows: ```putty -serial /dev/ttyACM0 -sercfg 8,1,19200```<br>
-Linux: ```sudo putty -serial /dev/ttyACM0 -sercfg 8,1,19200```
+Prerequisite: putty is installed and the executable is accessible via PATH
+
+Windows:
+```bash
+putty -serial /dev/ttyACM0 -sercfg 8,1,19200
+```
+Linux:
+```bash
+sudo putty -serial /dev/ttyACM0 -sercfg 8,1,19200
+```
