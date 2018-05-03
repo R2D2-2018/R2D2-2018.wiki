@@ -61,7 +61,7 @@ Short funcions
 Acronyms should be documented (inline comment)
 
 ## General Quality
-- Should not contain spelling errors in names of files, classes or objects
+There will be no spelling errors in names of files, classes or objects
 
 # Comment requirements
 ### English
