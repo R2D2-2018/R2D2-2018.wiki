@@ -1,12 +1,13 @@
+
 The people working on this project are organized as follows:
 
-Management Team
-- Chief Executive Officer
-- Chief Technology Officer
-- Chief Operations Officer
-Scrum Masters
-Leads
-Engineers
+- Management Team
+	- Chief Executive Officer
+	- Chief Technology Officer
+	- Chief Operations Officer
+- Scrum Masters
+- Leads
+- Engineers
 
 Scrum masters and leads are engineers as well. Every engineer keeps track of their own progress and work on the People board on Trello.
 
