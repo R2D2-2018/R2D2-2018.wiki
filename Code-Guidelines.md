@@ -43,6 +43,9 @@ if( a > b ){
 }
 ```
 
+## Using and namespaces
+All modules will be placed in their own namespace.
+```using namespace``` is forbidden. ```Using``` is only used instead of ```typedef```.
 
 ## Architecture
 Clean main
