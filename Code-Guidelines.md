@@ -19,7 +19,7 @@ This requirement (and all others) do not apply to temporary code that is not par
 
 ## Layout
 ### Indentation
-For each indent tabs should be used.
+For each indent 4 spaces will be used.
 
 ### ASCII
 A source fill must contain only printable ASCII characters.
@@ -45,17 +45,20 @@ if( a > b ){
 
 
 ## Architecture
--
+Clean main
+Accesibilty (private if possible)
 
 ## Naming
 - Files will be named with dasheds without capitals "foo-bar.cpp"
 - Classes will be named with PascalCase "FooBar"
-- Objects will be named with 
+- Objects will be named with PascalCase "FooBar"
 - Functions will be named with camelCase "fooBar" 
 - Variables will be named with camelCase "int fooBar" 
 
 ## Readability
-- 
+desciptive names
+Short funcions
+Acronyms should be documented (inline comment)
 
 ## General Quality
 - Should not contain spelling errors in names of files, classes or objects
@@ -68,32 +71,28 @@ All comments must be in English.
 Each file must have a comment header that states at least the following:  
 ```
 /**
- * \file
- * \brief     INSERT A DESCRIPTION HERE
- * \author    INSERT YOUR NAME HERE
- * \copyright Copyright (c) 2018, The R2D2 Team 
- * \license   See LICENSE
+ * @file
+ * @brief     INSERT A DESCRIPTION HERE
+ * @author    INSERT YOUR NAME HERE
+ * @license   See LICENSE
  */
 ```
 
 ### Comment content
 Comments must focus on why a piece of code does what it does, not how it does it.
 
-### Use // or ///
-The // style comments must be used or /// for a doxygen comment if the comment is one line.
+### Use ///<
+All doxygen inline comments will be ///<
 
 For functions use this documentation in the header  
 ```
 /**
- * \brief Short description of foo
+ * @brief Short description of foo
  * [BLANK]
  * description of foo
  * [BLANK]
- * \param[in]     a    What is the input for the function
- * \return What will the function return
+ * @param[in]     a    What is the input for the function
+ * @return What will the function return
  */
 int foo(int a);
 ```
-
-## Credits
-Ooijen, W. (2014, 30 september). TI C++ Software Rules. Refered to on 8 februari 2018, from https://cursussen.sharepoint.hu.nl/fnt/36/TCTI-V2THDE-16/Studiemateriaal/2015-2016-TI-C++-software-rules-1-0.pdf
