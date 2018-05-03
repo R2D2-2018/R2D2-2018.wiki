@@ -1,11 +1,9 @@
-# Warning the next part is written as proposal and does not mean anything until further notice.
-
 # Git workflow 
 The workflow is based of [this branching](http://nvie.com/posts/a-successful-git-branching-model/) model.
 
 ## Git philosophy
 ### The master branch
-This branch will only contain a **working** version of the development branch from the end of every sprint.
+This branch will only contain a **working** version of the development branch at the end of every sprint.
 The master branch will only be controlled by the leads. The reason for this is to always have a version of the project that is deliverable to a customer, and is guaranteed to work to an extent.
 
 ### The development branch
@@ -26,6 +24,9 @@ Whenever a feature is ready the development branch needs to be fetched again int
 ### Pull requests
 When a feature is fully finished and there are no more merge conflicts left, a pull request can be made.
 This is easy to do from the GitHub website. Be sure to check the version of the development branch hasn't been increased while resolving merge conflicts. While making a pull-request be sure to add a small description of the work that has been done, as to make it easier for the reviewers to review the important changes.
+
+### Tools
+The usage of the GitHub GUI will be forbidden as it disables people to follow this philosophy by doing for to much work in the background.
 
 ## Git workflow cheat-sheet
 Here is a cheat-sheet that contains copy-pastable commands which enables use of this git workflow.
