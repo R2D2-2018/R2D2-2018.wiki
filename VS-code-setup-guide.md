@@ -1,5 +1,5 @@
 # Setup
-1. Go to https://code.visualstudio.com/ and download and install the stable version for vs code ( the default options should be ok d;) )
+1. Go to https://code.visualstudio.com/ and download and install the stable version for vs code. ( The default options should be ok )
 
 2. When launching the application you should see something like <br> [[img/vs_code/image5.png]]
 
