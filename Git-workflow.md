@@ -10,7 +10,7 @@ The master branch will only be controlled by the leads. The reason for this is t
 Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master.
 
 ### Feature branches
-Every new feature will be developed on its own feature branch. This branch will be forked from the development branch and initiated the moment that work on a new feature is started.
+Every new feature will be developed on its own feature branch. This branch will be forked from the development branch and initiated the moment that work on a new feature is started. All feature branches will follow the same naming guidelines. These names must be in the form ```feat-{name of trello card}```.
 
 ### Commits
 Committing is an important feature of Git. It is wise to commit often when part of the feature is working. 
