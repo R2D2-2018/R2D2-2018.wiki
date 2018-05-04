@@ -48,8 +48,7 @@ All modules will be placed in their own namespace.
 ```using namespace``` is forbidden. ```Using``` is only used instead of ```typedef```.
 
 ## Architecture
-Clean main
-Accesibilty (private if possible)
+The main function will be made as clean as is possible. The accesibility of functions and variables in classes will be private by default.
 
 ## Naming
 - Files will be named with dasheds without capitals "foo-bar.cpp"
@@ -59,9 +58,9 @@ Accesibilty (private if possible)
 - Variables will be named with camelCase "int fooBar" 
 
 ## Readability
-desciptive names
-Short funcions
-Acronyms should be documented (inline comment)
+All names will be made as descriptive as possible.
+All functions should be as short as possible, no function will be longer than 40 rows.
+Whenever an acronym is used for e.g a variable, this should be documented with a doxygen inline comment.
 
 ## General Quality
 There will be no spelling errors in names of files, classes or objects
@@ -86,6 +85,10 @@ Comments must focus on why a piece of code does what it does, not how it does it
 
 ### Use ///<
 All doxygen inline comments will be ///<
+
+```
+///< Comment explaining an acronym
+```
 
 For functions use this documentation in the header  
 ```
