@@ -37,4 +37,8 @@
 17. [Strain Gauge](https://github.com/R2D2-2018/R2D2-2018/wiki/strain-gauge)
 18. [Robot Claw](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw)
 
-
+*vs code*
+1. [Vs code setup guide](https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide)
+2. [task.json](https://github.com/R2D2-2018/R2D2-2018/wiki/task.json)
+3. [keybindings.json](https://github.com/R2D2-2018/R2D2-2018/wiki/keybindings.json)
+4. [User settings](https://github.com/R2D2-2018/R2D2-2018/wiki/User-settings)
