@@ -15,6 +15,7 @@
 11. [Scrum Teams](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-teams,-Product-Owners-en-Research-Teams)
 12. [GIT Statistics](http://www.arnokamphuis.nl/r2d2-2018/statistics.html)
 13. [Wiki Statistics](http://www.arnokamphuis.nl/r2d2-2018/wikistatistics.html)
+14. [Common issues](https://github.com/R2D2-2018/R2D2-2018/wiki/Common-issues)
 
 *Modules*
 1. [Pathfinding](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding)
