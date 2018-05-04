@@ -3,6 +3,9 @@
 For this project you are allowed to use any Makefile-based IDE/Editor (e.g., CodeLite, VS code, Vim) that can be used with the development workflow, but there will only be official support (and tech-support) for VS code.
 See the [vs code setup guide](enter link here).
 
+## Programming Language
+For this project, only C++ will be used.
+
 ## BMPTK++
 This is a build environment originally made by Chris Smeele and Robert Bezem as an alternative to BMPTK. BMPTK++ enables you to develop and build projects on Linux machines using cmake. Cmake is cross platform so it should also work on Windows machines. BMPTK++ is compatible with Wouter van Ooijen's hwlib.
 Setting up the BMPTK++ build environment is relatively simple: simply clone the [Build-environment](https://github.com/R2D2-2018/Build-environment) repository. BMPTK++ requires the following software:
