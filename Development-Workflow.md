@@ -37,7 +37,7 @@ Prerequisite: putty is installed and the executable is accessible via PATH
 
 Windows:
 ```bash
-putty -serial /dev/ttyACM0 -sercfg 8,1,19200
+putty -serial COM8 -sercfg 8,1,19200
 ```
 Linux:
 ```bash
