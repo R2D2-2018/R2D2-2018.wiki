@@ -59,3 +59,31 @@ Check this list before submitting a pull-request:
 * Have I resolved all merge conflicts?
 
 After this it is easy to make a pull-request on the GitHub website, but make sure to specify that the pull-request is from the feature branch to the development branch and **not** to the master branch (this is what GitHub defaults to).
+
+## Step-by-step guides
+
+### Engineers
+
+All engineers will need to adhere to this git workflow when developing features for their respective modules. First off, starting work on a new feature:
+
+1.	git checkout development
+2.	git pull
+3.	git checkout -b feat-FEATURENAME
+
+Now work can be done on the new feature. Committing this work is done as following:
+
+4.	git add path/to/file.cpp
+5.	git commit -m “Commit message”
+6.	git push
+When the feature is done and quality up to par it is time to merge into the development branch.
+7.	git fetch
+8.	git merge origin/development
+
+Repeat above process until feature is complete and satisfies the set code quality standards.
+Now it’s time to create a pull request on Github. Describe the feature accurately in the body and another engineer review the pull request before merging the feature. If anything seems awry, contact your scrum-master or a lead for review! If everything is as it should be, it is time to delete the feature branch.
+
+9.	Git branch -d feat-FEATURENAME; git push origin :feat-FEATURENAME
+
+### Leads
+
+TBD
