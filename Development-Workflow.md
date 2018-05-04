@@ -1,7 +1,7 @@
 # Tools for developing modules
 ## IDE/Editor
 For this project you are allowed to use any Makefile-based IDE/Editor (e.g., CodeLite, VS code, Vim) that can be used with the development workflow, but there will only be official support (and tech-support) for VS code.
-See the [vs code setup guide](enter link here).
+See the [vs code setup guide](https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide).
 
 ## Programming Language
 For this project, only C++ will be used.
