@@ -46,6 +46,9 @@ This could add unwanted files such as build files, or even worse, for example pr
 Making a commit:
 `git commit -m "Commit Message"`
 
+### Force push
+The usage of the force push command is banned.
+
 ### Resolving merge conflicts
 Pulling the development branch:
 `git merge --no-ff development`
