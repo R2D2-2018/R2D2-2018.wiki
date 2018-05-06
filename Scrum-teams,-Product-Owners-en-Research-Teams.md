@@ -16,11 +16,11 @@
 
 
 # Teams
-**Team 1**: Wouter, Arsalan, Maarten, Daniel, Renske, *Esmee*
+**Team 1**: Wouter, Arsalan, Daniel, Renske, *Esmee*
 
 **Team 2**: ~~Eelke~~, Roxanne, Joost, Quinten, ~~Urwien~~, Niels, *Michel*
 
-**Team 3**: Stein, Laurens, Bendegúz, Gregory, Olivier, *Nick G*
+**Team 3**: Stein, Laurens, Maarten, Bendegúz, Gregory, Olivier, *Nick G*
 
 **Team 4**: Jasper, Max, ~~Timo~~, Diego, Nick S, Nick B, *Henrike*
 
