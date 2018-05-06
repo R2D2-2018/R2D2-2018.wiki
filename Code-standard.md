@@ -21,6 +21,15 @@ This requirement (and all others) do not apply to temporary code that is not par
 ### Indentation
 For each indent 4 spaces will be used.
 
+### Headers
+All headers wil start with the following header guards:
+```
+#ifndef HEADER_HPP
+#define HEADER_HPP
+[CODE]
+#endif // HEADER_HPP
+```
+
 ### ASCII
 A source fill must contain only printable ASCII characters.
 
