@@ -53,7 +53,7 @@ The main function will be made as clean as is possible. The accesibility of func
 ## Naming
 - Files will be named with dasheds without capitals "foo-bar.cpp"
 - Classes will be named with PascalCase "FooBar"
-- Objects will be named with PascalCase "FooBar"
+- Objects will be named with camelCase  "fooBar"
 - Functions will be named with camelCase "fooBar" 
 - Variables will be named with camelCase "int fooBar" 
 
