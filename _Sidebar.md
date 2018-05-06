@@ -8,7 +8,7 @@
 4. [Definition of Ready](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Ready)
 5. [Definition of Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done)
 6. [Research Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Research-Guidelines)
-7. [Code Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Code-Guidelines)
+7. [Code standard](https://github.com/R2D2-2018/R2D2-2018/wiki/Code-standard)
 8. [Scrum Guidelines](https://github.com/R2D2-2018/R2D2-2018/wiki/Scrum-Guidelines)
 9. [Writing a module](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-module)
 10. [Writing a backlog item](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-backlog-item)
