@@ -42,3 +42,4 @@
 2. [task.json](https://github.com/R2D2-2018/R2D2-2018/wiki/task.json)
 3. [keybindings.json](https://github.com/R2D2-2018/R2D2-2018/wiki/keybindings.json)
 4. [User settings](https://github.com/R2D2-2018/R2D2-2018/wiki/User-settings)
+5. [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_cpp_properties.json)
