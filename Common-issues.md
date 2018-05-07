@@ -31,6 +31,15 @@ When adding a common issue please follow the following template:
 <br>**Solution**: Hotfix: Rename mingw32-make.exe to make.exe. Make sure to back up original file
 ***
 
+<br>**Platform**: Windows
+<br>**Category**: BMPTK++ build for arduino
+<br>**Error message**: Detecting CXX compiler ABI info - failed
+<br>**Description**: Trying to perform the `create` or `generate` command in bmptk++
+<br>**Solution**: Remove all files located in the build folder. Then execute the following command in cmd (not in a mingw32/mingw64 environment):
+
+`cmake .. -G"MinGW Makefiles"`
+***
+
 # CMake
 <br>**Platform**: Windows
 <br>**Category**: BMPTK++ build for arduino
