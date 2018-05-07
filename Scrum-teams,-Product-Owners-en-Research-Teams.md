@@ -12,7 +12,7 @@
 - Nick G
 - Kiet
 - Sam
-- Esmee
+- ~~Esmee~~
 
 
 # Teams
