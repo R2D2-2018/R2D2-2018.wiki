@@ -40,6 +40,14 @@ When adding a common issue please follow the following template:
 `cmake .. -G"MinGW Makefiles"`
 ***
 
+<br>**Platform**: Windows
+<br>**Category**: BMPTK++ create
+<br>**Error message**: failed to detect the gcc(not precise error)
+<br>**Description**: Failing to detect compiler when trying to create a module 
+<br>**Solution**: Add MinGW/msys/1.0/bin to enviroment variables
+***
+
+
 # CMake
 <br>**Platform**: Windows
 <br>**Category**: BMPTK++ build for arduino
