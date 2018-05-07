@@ -16,7 +16,7 @@
 
 
 # Teams
-**Team 1**: Wouter, Arsalan, Daniel, Renske, *Esmee*
+**Team 1**: Wouter, Daniel, Renske, *Esmee*
 
 **Team 2**: ~~Eelke~~, Roxanne, Joost, Quinten, ~~Urwien~~, Niels, *Michel*
 
@@ -26,7 +26,7 @@
 
 **Team 5**: Jeroen, Ruben, Jari, Amrit, Jeffrey, *Kiet*
 
-**Team 6**: ~~Bart~~, Willem, Wiebe, Dylan, Julian, *Sam*
+**Team 6**: ~~Bart~~, Arsalan, Willem, Wiebe, Dylan, Julian, *Sam*
 
 # Research teams and product owner
 | | R.T. 1 | R.T. 2 | R.T. 3 | R.T. 4 | R.T. 5 | R.T. 6 | 
