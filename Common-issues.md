@@ -36,7 +36,7 @@ When adding a common issue please follow the following template:
 <br>**Category**: BMPTK++ build for arduino
 <br>**Error message**: cmake_check_build_system error 1
 <br>**Description**: Trying to perform the `make` command in the build folder of a module
-<br>**Solution**: Remove all files located in the build folder. Then execute the following command in cmd (not in a mingw32/mingw64):
+<br>**Solution**: Remove all files located in the build folder. Then execute the following command in cmd (not in a mingw32/mingw64 environment):
 
 `cmake .. -G"MinGW Makefiles"`
 
