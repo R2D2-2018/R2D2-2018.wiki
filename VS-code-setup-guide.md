@@ -42,7 +42,7 @@ Go to the [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_
 ## Snippets
 1. Visual code supports code snippets, go to `File -> Preferences -> User` Snippets and select cpp <br> [[img/vs_code/image2.png]]
 
-2. Add your snipped, e.g.:
+2. Add your snippet, e.g.:
 ```
 “hwlib cout": {
     "prefix": "hwlib cout",
@@ -53,6 +53,6 @@ Go to the [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_
 
 3. Reload your window (`ctrl + shift + p`)
 
-4. Go to a cpp file and type hwlib select your snipped and press enter <br> [[img/vs_code/image13.png]]
+4. Go to a cpp file and type hwlib select your snippet and press enter <br> [[img/vs_code/image13.png]]
 
 5. Save a lot of time d;) <br> [[img/vs_code/image4.png]]
