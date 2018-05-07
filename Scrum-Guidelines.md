@@ -14,6 +14,13 @@ Sprints contain and consist of:
 * Sprint Review
 * Sprint Retrospective
 
+## The use of Trello
+To monitor the progress of the sprints we will use Trello. For each module there is a individual Trello board. Within each board there is a list of cards what is done. For every sprint a new list of done is created. 
+All the backlog items are marked with a label of priority.   
+* must = red
+* should = yellow
+* could = green 
+
 ## Sprint Planning
 The Sprint Plan is created by the entire Scrum Team. Sprint Planning may take no longer than eight hours (for a one-month Sprint). The Scrum Master ensures that this event takes place. This meeting requires at least a Product Backlog and the latest product Increment (if applicable).
 Sprint Planning creates a Sprint Goal by answering the following questions:
