@@ -24,4 +24,11 @@ When adding a common issue please follow the following template:
 <br>**Solution**: Make sure BOSSA 1.7 is installed.
 ***
 
+<br>**Platform**: Windows
+<br>**Category** BMPTK++ generate
+<br>**Error message**: make not found
+<br>**Description**: MINGW is in path but not recognised if called by make
+<br>**Solution**: Hotfix: Rename mingw32-make.exe to make.exe. Make sure to back up original file
+***
+
 # C++
