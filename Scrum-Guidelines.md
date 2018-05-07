@@ -14,7 +14,7 @@ Sprints contain and consist of:
 * Sprint Review
 * Sprint Retrospective
 
-## The use of Trello
+## Trello Usage
 To monitor the progress of the sprints we will use Trello. For each module there is a individual Trello board. Within each board there is a list of cards what is done. For every sprint a new list of done is created. 
 All the backlog items are marked with a label of priority.   
 * must = red
