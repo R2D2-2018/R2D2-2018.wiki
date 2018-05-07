@@ -56,6 +56,9 @@ if( a > b ){
 All modules will be placed in their own namespace.
 ```using namespace``` is forbidden. ```Using``` is only used instead of ```typedef```.
 
+### No ```#define```
+The usage of defines is not allowed.
+
 ## Architecture
 The main function will be made as clean as is possible. The accesibility of functions and variables in classes will be private by default.
 
