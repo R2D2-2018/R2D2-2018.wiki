@@ -31,4 +31,16 @@ When adding a common issue please follow the following template:
 <br>**Solution**: Hotfix: Rename mingw32-make.exe to make.exe. Make sure to back up original file
 ***
 
+# CMake
+<br>**Platform**: Windows
+<br>**Category**: BMPTK++ build for arduino
+<br>**Error message**: cmake_check_build_system error 1
+<br>**Description**: Trying to perform the `make` command in the build folder of a module
+<br>**Solution**: Remove all files located in the build folder. Then execute the following command in cmd (not in a mingw32/mingw64):
+
+`cmake .. -G"MinGW Makefiles"`
+
+After executing this command, try to run the `make` command again.
+***
+
 # C++
