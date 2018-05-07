@@ -1,7 +1,27 @@
-# Common issues
+This page is meant for those errors that took way to long to solve.
+When adding a common issue please follow the following template:
 
-### fatal error: stdint.h: No such file or directory
-Make sure arm-none-eabi-newlib is installed.
+<br>**Platform**: Linux / Windows
+<br>**Category**: C++ / BMPTK++ installation (or any other category)
+<br>**Error message**: The error message you got
+<br>**Description**: When did the error occur / what where you trying to do.
+<br>**Solution**: The solution to the problem
+***
 
-### bossac: extra arguments found
-Make sure BOSSA 1.7 is installed.
+
+# BMPTK++
+<br>**Platform**: Linux
+<br>**Category**: BMPTK++ build for arduino
+<br>**Error message**: fatal error: stdint.h: No such file or directory
+<br>**Description**: Trying to build with BMPTK++
+<br>**Solution**: Make sure arm-none-eabi-newlib is installed
+***
+
+<br>**Platform**: Linux
+<br>**Category**: BMPTK++ flash to arduino
+<br>**Error message**: bossac: extra arguments found
+<br>**Description**: Trying to flash written code to an arduino
+<br>**Solution**: Make sure BOSSA 1.7 is installed.
+***
+
+# C++
