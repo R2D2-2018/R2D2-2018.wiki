@@ -14,6 +14,7 @@ This module should be able to recognize unaccessable spots on the roadmap and ta
 # Research Summary
 In our research we found that the best way of changing from 2d map without edges and waypoints to a map usable for a pathfinding algorithm. Is a polygonal map combined with edge movement. The best pathfinding algorithm to go from a single start waypoint to a single destination waypoint is the A* algorithm, because it finds the shortest path the quickest. If you want to go from a single starting waypoint to multiple destination waypoints Dijkstra should be used. Because it is faster for finding multiple paths to destinations.
 
+Full research: https://drive.google.com/open?id=1OyJS0S9BCHFEy3T-DO8l6Lx9GXlpzbkKvEKSrfv_P2Y
 ## Software Advice
 The A* algorithm works the fastest when looking for the fastest path.
 Make a polygon map with the object as the polygons.
