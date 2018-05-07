@@ -10,7 +10,7 @@
     * __cppcheck__ <br> [[img/vs_code/image11.png]]
 
 4.  We use the __c/c++__ extension for code highlighting and simple autocomplete, __clang-format__ is used to help with following our code standard and __cppcheck__ prevents us from using bad practices in c++.
-When the extensions are installed we need to reload vs code, this can be doe by pressing `ctrl + shift + p` and typing in `reload` to reload vs code. <br> [[img/vs_code/image10.png]]
+When the extensions are installed we need to reload vs code, this can be done by pressing `ctrl + shift + p` and typing in `reload` to reload vs code. <br> [[img/vs_code/image10.png]]
 
 5. Click on `File -> Open folder...` and open the folder with your module, you should see something like this: <br> [[img/vs_code/image18.png]]
 
