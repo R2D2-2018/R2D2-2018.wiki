@@ -35,11 +35,12 @@ See [this handy java page](https://www.java.com/en/download/help/path.xml) for i
 
 ### Creating a new project
 1. Inside the Build_environment directory you will find a Python script called `bmptk++.py`
-2. Open a terminal and type in: `python3 bmptk++.py`. An interface with command line will appear.
-3. Type in: `create`. It will prompt for a module name.
-4. Type in the name of the module you would like to create. Using the module name "test" is reserved.
-5. BMPTK++ will ask you for which platform you will be developing your module: `arduino`, `pi`, or `pc`. Type in the name of the platform you want to develop for.
-6. type in: `generate` to generate the build directory for your module.
+2. Change directory to the Build_environment folder
+3 Open a terminal and type in: `python3 bmptk++.py`. An interface with command line will appear.
+4. Type in: `create`. It will prompt for a module name.
+5. Type in the name of the module you would like to create. Using the module name "test" is reserved.
+6. BMPTK++ will ask you for which platform you will be developing your module: `arduino`, `pi`, or `pc`. Type in the name of the platform you want to develop for.
+7. type in: `generate` to generate the build directory for your module.
 
 ### Editing code
 1. When inside the Build_environment directory: `cd modules/<NAME_OF_MODULE>/src`. You will find your .cpp and .hpp files there.
