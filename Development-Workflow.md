@@ -64,7 +64,7 @@ See [this handy java page](https://www.java.com/en/download/help/path.xml) for i
 ### Open serial port
 Windows:
 ```bash
-putty -serial COM8 -sercfg 8,1,19200
+putty -serial COM3 -sercfg 8,1,19200
 ```
 Linux:
 ```bash
