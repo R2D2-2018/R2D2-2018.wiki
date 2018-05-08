@@ -58,7 +58,6 @@ All modules will be placed in their own namespace.
 
 ### No ```#define```
 The usage of defines outside of header guards is not allowed. Anything that would use a ```#define``` should be using ```constexpr``` or be made into an ```enum``` class.
-```#define``` is only allowed for the header guards.
 
 ## Architecture
 The main function will be made as clean as is possible. The accesibility of functions and variables in classes will be private by default.
