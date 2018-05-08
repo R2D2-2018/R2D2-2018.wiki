@@ -13,6 +13,10 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 - uArm metallic gripper accessory
 
 # Development Log
+## Current State
+Created the initial class architecture
+
+![](https://i.imgur.com/LDu41Lt.png)
 
 # Research Summary
 Referenced chapters can be found in [this research paper.](https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
