@@ -10,7 +10,7 @@ The master branch will only be controlled by the leads. The reason for this is t
 Whenever a feature is finished, it will be merged into the development branch by a selected reviewer. This makes the development branch the bleeding edge version of the master.
 
 ### Feature branches
-Every new feature will be developed on its own feature branch. This branch will be forked from the development branch and initiated the moment that work on a new feature is started. All feature branches will follow the same naming guidelines. These names must be in the form ```feat-{name of trello card}```.
+Every new feature will be developed on its own feature branch. This branch will be forked from the development branch and initiated the moment that work on a new feature is started. All feature branches will follow the same naming guidelines. These names must be in the form ```feature-{name of trello card}```.
 
 ### Commits
 Committing is an important feature of Git. It is wise to commit often when part of the feature is working. 
@@ -71,7 +71,7 @@ All engineers will need to adhere to this git workflow when developing features 
 
 1.	git checkout development
 2.	git pull
-3.	git checkout -b feat-FEATURENAME
+3.	git checkout -b feature-FEATURENAME
 
 Now work can be done on the new feature. Committing this work is done as following:
 
@@ -85,7 +85,7 @@ When the feature is done and quality up to par it is time to merge into the deve
 Repeat above process until feature is complete and satisfies the set code quality standards.
 Now it’s time to create a pull request on Github. Describe the feature accurately in the body and another engineer review the pull request before merging the feature. If anything seems awry, contact your scrum-master or a lead for review! If everything is as it should be, it is time to delete the feature branch.
 
-9.	Git branch -d feat-FEATURENAME; git push origin :feat-FEATURENAME
+9.	Git branch -d feature-FEATURENAME; git push origin :feature-FEATURENAME
 
 ### Leads
 
