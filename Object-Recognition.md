@@ -1,15 +1,17 @@
 Trello link: https://trello.com/c/McHxLivF/67-object-recognition
 
 # Module
-## Description
-This module detects and recognizes objects in a 2D image using an 'object description'. An object description is basically a description on how certain objects can be recognized. The object descriptions have to be created by user of the module. How can this module find your object. It will then determine the size, color, type and location of the object(s) in the image.
+##Description
+This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation the object might have, in respect to the orientation given in the sample image.
+
+
 
 ## Functionalities
-The modules is able to detect an object inside an image.
-It will return a list with object conforming to the specifications given by a descriptor.
-This list will contain at least size and location.
+The modules is able to detect a given object inside an image.
+It will return the position of said object, as well as its orientation whenever possible.
 
 ## Required Hardware
+NVidia Jetson TX2
 
 # Development Log
 
