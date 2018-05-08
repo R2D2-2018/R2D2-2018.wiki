@@ -59,5 +59,15 @@ When adding a common issue please follow the following template:
 
 After executing this command, try to run the `make` command again.
 ***
+<br>**Platform**: Windows
+<br>**Category**: BMPTK++ build for arduino
+<br>**Error message**: sh.exe can not be in path
+<br>**Description**: MinGW installation interferes with CMake file generation.
+<br>**Solution**:
+1. Replace {build-environment}\toolchain\targets\arm32\cm3\atmel\sam3x\sam3x8e\flashscripts\arduino_due.cmake with [arduino_due.cmake](https://pastebin.com/HA5w2tj1)
+2. Clean the build/ directory in your module (remove all files, not make clean)
+3. Run `cmake .. -G"Unix Makefiles"` in build/
+4. Replace .vscode/tasks.json with [tasks.json](https://pastebin.com/tbsXUcNd)
+***
 
 # C++
