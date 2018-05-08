@@ -63,6 +63,7 @@ The usage of defines outside of header guards is not allowed. Anything that woul
 The main function will be made as clean as is possible. The accesibility of functions and variables in classes will be private by default.
 
 ## Naming
+- Header defines will be named with underscores all uppercase with _HPP postfix "FOO_BAR_HPP"
 - Files will be named with dasheds without capitals "foo-bar.cpp"
 - Classes will be named with PascalCase "FooBar"
 - Objects will be named with camelCase  "fooBar"
