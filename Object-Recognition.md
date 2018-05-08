@@ -11,7 +11,6 @@ The modules is able to detect a given object inside an image.
 It will return the position of said object, as well as its orientation whenever possible.
 
 ## Required Hardware
-NVidia Jetson TX2
 
 # Development Log
 
