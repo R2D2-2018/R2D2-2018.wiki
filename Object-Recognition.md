@@ -1,7 +1,7 @@
 Trello link: https://trello.com/c/McHxLivF/67-object-recognition
 
 # Module
-##Description
+## Description
 This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation the object might have, in respect to the orientation given in the sample image.
 
 
