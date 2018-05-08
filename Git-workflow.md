@@ -32,7 +32,7 @@ The usage of the GitHub GUI will be forbidden as it disables people to follow th
 Here is a cheat-sheet that contains copy-pastable commands which enables use of this git workflow.
 
 ### Starting work on a new feature
-`git checkout -b feature-* develop`
+`git checkout -b feature-* development`
 (Change * to a short name of the feature that will be developed in the branch)
 
 ### Commiting
