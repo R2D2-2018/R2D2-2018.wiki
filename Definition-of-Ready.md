@@ -1,10 +1,7 @@
-(Not approved yet)
+A backlog item can only be classified as ready when it adheres to the following criteria:
+- All described functionality is implemented
+- It passes all tests, as set by the leads
+- The class diagram is made/updated to include the described functionality
+- The code is documented, according to the guidelines on this Wiki
 
-A module can be classified as ready when the module:
-- meet all of its intended features
-- features are working without interference so new features can be added later
-- there is an general documentation of what a class does
-- can be integrated in other modules
-And the log contains:
-- a test result containing a least 2 positive tests
-- a list of things that needs to be done before the module is [Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done)
+A list of things that needs to be done before the module is [Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) can be found here. 
