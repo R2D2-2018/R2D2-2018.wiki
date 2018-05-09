@@ -64,7 +64,7 @@ The main function will be made as clean as is possible. The accesibility of func
 
 ## Naming
 - Header defines will be named with underscores all uppercase with _HPP postfix "FOO_BAR_HPP"
-- Files will be named with dasheds without capitals "foo-bar.cpp"
+- Files will be named with underscores without capitals "foo_bar.cpp"
 - Classes will be named with PascalCase "FooBar"
 - Objects will be named with camelCase  "fooBar"
 - Functions will be named with camelCase "fooBar" 
