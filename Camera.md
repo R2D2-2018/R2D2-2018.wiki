@@ -1,5 +1,7 @@
 Trello link: https://trello.com/c/oz1JZAKU/68-camera
 
+Drive link:  https://drive.google.com/open?id=1TplZiOqZuZE6w5JjpI51hNo5luRDwqzc
+
 # Module
 ## Description
 The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: quality, size and the amount of pictures taken per second. The camera has to have different modes for night and day.
