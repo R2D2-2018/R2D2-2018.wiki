@@ -80,3 +80,11 @@ After executing this command, try to run the `make` command again.
 
 ***
 # C++
+
+<br>**Platform**: Windows
+<br>**Category**: C++
+<br>**Error message**: WDT is undifined
+<br>**Description**: When did the error occur / what where you trying to do.
+<br>**Solution**: in ".vscode/c_cpp_properties.json" staat meerdere keren "defines": []
+als je dat vervangt met "defines": [ "BMPTK_TARGET_arduino_due",            "BMPTK_TARGET=arduino_due"],
+***
