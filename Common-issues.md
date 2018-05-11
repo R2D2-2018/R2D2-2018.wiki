@@ -83,7 +83,7 @@ After executing this command, try to run the `make` command again.
 
 <br>**Platform**: Linux / Windows
 <br>**Category**: vs code intellisense
-<br>**Error message**: WDT is undifined / name followed by '::' must be a class or namespace name
+<br>**Error message**: WDT is undefined / name followed by '::' must be a class or namespace name
 <br>**Description**: c_cpp extension gives errors on WDT and hwlib::target, but building is still possible.
 <br>**Solution**: Update the defines for your platform in [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_cpp_properties.json) (located in your .vscode folder in the module). *Note*: if you are missing the defines it could be that you are missing other settings.
 ***
