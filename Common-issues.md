@@ -76,7 +76,7 @@ After executing this command, try to run the `make` command again.
   Syntax error in cmake code when parsing string
     C:\ti-software\R2D2\Build-environment/toolchain/targets/arm32/cm3/atmel/sam3x/sam3x8e/deps/startup_sam3xa.c
 <br>**Description**: Error while running `cmake .. -G"Unix Makefiles"` in build/
-<br>**Solution**:
+<br>**Solution**: Edit the file an replace all `${toolchain}` stings to direct path
 ***
 
 # vs code
