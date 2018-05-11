@@ -10,7 +10,8 @@
            ],
            "defines": [
                 "BMPTK_TARGET_arduino_due",
-                "BMPTK_TARGET=arduino_due"
+                "BMPTK_TARGET=arduino_due",
+                "__SAM3X8E__"
            ],
            "intelliSenseMode": "clang-x64",
            "browse": {
@@ -36,7 +37,8 @@
            ],
            "defines": [
                 "BMPTK_TARGET_arduino_due",
-                "BMPTK_TARGET=arduino_due"
+                "BMPTK_TARGET=arduino_due",
+                "__SAM3X8E__"
            ],
            "intelliSenseMode": "clang-x64",
            "browse": {
@@ -64,7 +66,8 @@
             ],
            "defines": [
                 "BMPTK_TARGET_arduino_due",
-                "BMPTK_TARGET=arduino_due"
+                "BMPTK_TARGET=arduino_due",
+                "__SAM3X8E__"
            ],
            "intelliSenseMode": "msvc-x64",
            "browse": {
