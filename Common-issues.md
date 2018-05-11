@@ -70,4 +70,13 @@ After executing this command, try to run the `make` command again.
 4. Replace .vscode/tasks.json with [tasks.json](https://pastebin.com/tbsXUcNd)
 ***
 
+<br>**Platform**: Windows
+<br>**Category**: CMake
+<br>**Error message**: CMake Error at C:/ti-software/R2D2/Build-environment/toolchain/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake:28 (add_executable):
+  Syntax error in cmake code when parsing string
+    C:\ti-software\R2D2\Build-environment/toolchain/targets/arm32/cm3/atmel/sam3x/sam3x8e/deps/startup_sam3xa.c
+<br>**Description**: Error while running `cmake .. -G"Unix Makefiles"` in build/
+<br>**Solution**:
+
+***
 # C++
