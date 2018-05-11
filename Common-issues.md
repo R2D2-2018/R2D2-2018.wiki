@@ -77,14 +77,16 @@ After executing this command, try to run the `make` command again.
     C:\ti-software\R2D2\Build-environment/toolchain/targets/arm32/cm3/atmel/sam3x/sam3x8e/deps/startup_sam3xa.c
 <br>**Description**: Error while running `cmake .. -G"Unix Makefiles"` in build/
 <br>**Solution**:
-
 ***
+
+# vs code
+
+<br>**Platform**: Linux / Windows
+<br>**Category**: vs code intellisense
+<br>**Error message**: WDT is undifined / name followed by '::' must be a class or namespace name
+<br>**Description**: c_cpp extension gives errors on WDT and hwlib::target, but building is still possible.
+<br>**Solution**: Update the defines for your platform in [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_cpp_properties.json) (located in your .vscode folder in the module). *Note*: if you are missing the defines it could be that you are missing other settings.
+***
+
 # C++
 
-<br>**Platform**: Windows
-<br>**Category**: C++
-<br>**Error message**: WDT is undifined
-<br>**Description**: When did the error occur / what where you trying to do.
-<br>**Solution**: in ".vscode/c_cpp_properties.json" staat meerdere keren "defines": []
-als je dat vervangt met "defines": [ "BMPTK_TARGET_arduino_due",            "BMPTK_TARGET=arduino_due"],
-***
