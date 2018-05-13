@@ -26,6 +26,10 @@ First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself.
 Later, I got parts of the GPIO working, including the LED.
 The only real progress of this sprint is the LED class.
 
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/76vcxW5.png)
+
 # Research Summary
 
 Wireless communication in general is not the most reliable way of communicating; however, it does allow for much more mobile applications when compared to wired communication. Using an experiment we determined the fastest way for performing wireless data communication, while maintaining full data integrity. We tested Wi-Fi and Bluetooth. We had originally planned to test Zigbee, which proved to be impossible given our circumstances. (refer to section 5.4 of the research document for more information.)
