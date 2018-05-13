@@ -12,8 +12,14 @@ This module measures distance to an object. Using a sender to send a signal and 
 
 ## Required Hardware
 -TF Mini LiDAR
+-Arduino
 
 # Development Log
+We worked on the class layout which concluded in making three classes: UARTprotocol, LiDAR and Filter. The UART class functionality is to work with the UART protocol. The class containse code for the startbyte, the wanted data and class also has a start for the peritybyte and the stopbyte functions. The LiDAR class has a function that uses the UART protocol to retun the distance in cm but this function is not fully functional yet. In the future we would like to see more mesurement scals like inches. The filter class right now only has a simple medain function but we would like to implement more complex filters like the kiman filter in the future.
+
+## Usefull links
+http://www.circuitbasics.com/basics-uart-communication/
+https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8
 
 # Research Summary
 
