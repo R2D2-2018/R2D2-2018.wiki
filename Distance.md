@@ -1,28 +1,32 @@
-Trello link: https://trello.com/c/imESW3Tx/83-distance
+* [Module details (Trello)](https://trello.com/c/imESW3Tx/83-distance)
+* [SCRUM-board (Trello)](https://trello.com/b/8AmqBBgd/distance)
+* [Documents (Google Drive)](https://drive.google.com/open?id=15Hq-cBu5QKjwJ1aAEYhN4dhJd7eS9TYm)
 
-Scrumboard link: https://trello.com/b/8AmqBBgd/distance
-
-Drive link:  https://drive.google.com/open?id=15Hq-cBu5QKjwJ1aAEYhN4dhJd7eS9TYm
-
-# Distance
+# Module: Distance
 ## Description
 This module measures distance to an object. Using a sender to send a signal and a receiver to pickup the signal to measure the distance
 
 ## Functionalities
-- returns distance
-- filters the raw data
+* Returns distance
+* Filters the raw data
 
 ## Required Hardware
--TF Mini LiDAR
--Arduino
+* TF Mini LiDAR
+* Arduino Due
 
 # Development Log
-We worked on the class layout which concluded in making three classes: UARTprotocol, LiDAR and Filter. The UART class functionality is to work with the UART protocol. The class containse code for the startbyte, the wanted data and class also has a start for the peritybyte and the stopbyte functions. The LiDAR class has a function that uses the UART protocol to retun the distance in cm but this function is not fully functional yet. In the future we would like to see more mesurement scals like inches. The filter class right now only has a simple medain function but we would like to implement more complex filters like the kiman filter in the future.
+We have worked on the structure and layout of our classes, this resulted in three seperate classes (UARTprotocol, LiDAR and Filter). Which functionality each class provides, has been defined below.
 
-## Usefull links
-http://www.circuitbasics.com/basics-uart-communication/
+## UARTprotocol
+The UARTprotocol class has functionalities to work with the UART protocol. The class contains functions to recognize the startbyte, the data containing the distance to the object, a paritybyte and a stopbyte.
+## LiDAR
+The LiDAR class has functions that uses the UARTprotocol class to return the distance in centimers. This is not functional yet. In following sprints we would like to see more measurement scales like inches.
+## Filter
+The Filter class has only one function at the moment. This function will take the median value of a couple of measurements to filter out any wrong measurements. In following sprints we would like to implement more complex filters like the Kalman algorithm.
 
-https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8
+## Useful links
+* http://www.circuitbasics.com/basics-uart-communication/
+* https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8
 
 # Research Summary
 
