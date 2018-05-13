@@ -19,6 +19,7 @@ We worked on the class layout which concluded in making three classes: UARTproto
 
 ## Usefull links
 http://www.circuitbasics.com/basics-uart-communication/
+
 https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8
 
 # Research Summary
