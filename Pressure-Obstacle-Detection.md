@@ -5,10 +5,10 @@ Trello card (project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-
 # Module
 ## Description
 This module enables detecting objects in the near range of the system. Objects should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are not parts of this module.
-### Input
+**Input**
 * Sensors
 * Range of checking
-### Output
+**Output**
 * Warning (hit, detection)
 * (optional) coordinate of impact
 
