@@ -24,7 +24,7 @@
 
 **Team 4**: Daniel, Jasper, Max, ~~Timo~~, Diego, Nick S, Nick B, *Henrike*
 
-**Team 5**: Jeroen, Ruben, Jari, Amrit, Jeffrey, *Kiet*
+**Team 5**: Jeroen, Ruben, Jari, ~~Amrit~~, Jeffrey, Wouter, *Kiet*
 
 **Team 6**: ~~Bart~~, Arsalan, Willem, Wiebe, Dylan, Julian, *Sam*
 
