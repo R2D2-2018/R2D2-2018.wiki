@@ -1,4 +1,5 @@
 Trello board: https://trello.com/b/Rv8wbg2Z/obstacle-detection
+
 Trello card (project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detection
 
 # Module
