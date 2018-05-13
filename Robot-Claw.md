@@ -13,7 +13,9 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 - uArm metallic gripper accessory
 
 # Development Log
-## Current State
+## Sprint 1, team 6 (7-5-18 to 13-5-18)
+In the first sprint we build a class architecture. We build three classes, The Claw class, The ClawSensing class and the UARTCommunication class. We are using the uArm Swift Pro, on the uArm it is possible to attach a gripper. The gripper works with UART therefore we implemented the UART class. For now in this first sprint it's just a Mock class with a text output. The Claw sensing is a zero version of the code. The Claw class constants the first couple of functions. These functions a mock functions but can be worked on. For the dedicated UART controller there must be software written tho achieve a baudrate of 112500. This is required for the uArm.
+
 Created the initial class architecture
 
 ![](https://i.imgur.com/LDu41Lt.png)
