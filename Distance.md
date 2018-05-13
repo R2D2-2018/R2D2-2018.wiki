@@ -2,12 +2,16 @@ Trello link: https://trello.com/c/imESW3Tx/83-distance
 
 Drive link:  https://drive.google.com/open?id=15Hq-cBu5QKjwJ1aAEYhN4dhJd7eS9TYm
 
-# Module
+# Distance
 ## Description
+This module measures distance to an object. Using a sender to send a signal and a receiver to pickup the signal to measure the distance
 
 ## Functionalities
+- returns distance
+- filters the raw data
 
 ## Required Hardware
+-TF Mini LiDAR
 
 # Development Log
 
