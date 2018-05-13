@@ -9,9 +9,9 @@ Trello link: https://trello.com/c/Yd1kgHsg/73-time-measurement
 
 # Development Log
 ## Sprint 1:
-For the RTC module to test with the _DS3231_ has been chosen, this is the bit more advanced version of the widely used __DS1307__ RTC module.  
-Made the basis for communication between the RTC module and the arduino which happens via the __TimeManager__ class.  
-A struct has been made called __RTCTime__ which for now is just a container for a single timestamp.  
+For the RTC module to test with the _DS3231_ has been chosen, this is the bit more advanced version of the widely used _DS1307_ RTC module.  
+Made the basis for communication between the RTC module and the arduino which happens via the _TimeManager_ class.  
+A struct has been made called _RTCTime_ which for now is just a container for a single timestamp.  
 And also functions that are needed for converting between decimal and [decimal coded binary](https://en.wikipedia.org/wiki/Binary-coded_decimal) has been made.  
 The names of the struct/class/functions are not the greatest and could use a better, more descriptive name.
 
