@@ -15,7 +15,7 @@ Sprint 1 was a shorter sprint. Two classes have been made (Calculations and Obje
 * A Vector3D data struct
 * Getable position
 * Calculable speed between two vector points
-* Calculable position in 3D
+* Calculable position in 3D(linear) using xyz location of object
 
 
 
