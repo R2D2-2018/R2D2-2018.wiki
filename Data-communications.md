@@ -20,7 +20,11 @@ To be filled in.
 
 # Development Log
 
-To be filled in.
+## Scrum sprint 1:
+The first sprint has been very short. This means that not a lot has been done in reality.
+First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself. 
+Later, I got parts of the GPIO working, including the LED.
+The only real progress of this sprint is the LED class.
 
 # Research Summary
 
