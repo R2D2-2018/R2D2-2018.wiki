@@ -8,6 +8,9 @@ Trello link: https://trello.com/c/oA6qrFln/61-motor-controller
 ## Required Hardware
 
 # Development Log
+## Sprint 1
+The module can switch between stepper and DC interfaces, but the actual controllers of those interfaces are not implemented yet. Currently the interface can only be switched once via console. After selecting the interface it will be displayed via the console.
+The [development](https://github.com/R2D2-2018/MOTOR_CONTROLLER/tree/development) branch is the most up-to-date branch.
 
 # Research Summary
 
