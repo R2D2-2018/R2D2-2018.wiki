@@ -19,6 +19,14 @@ It also needs an emergency stop for safety reasons.
 - uArm Swift Pro
 
 # Development Log
+## Sprint 1:
+We made a setup for the code. Created a RobotArm class, a Settings class and a Functions class. We wrote some code for the user stories and to ensure that HWLIB is working in the Development Environment. Aside from that, we also made a class diagram of the current code.
+
+The following user stories were planned for this sprint:
+- Configuring the motor speed.
+- Pass coordinates.
+- Print coordinates.
+We succesfully implemented all 3 of these features.
 
 # Research Summary
 Referenced chapters can be found in [this research paper.](https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
