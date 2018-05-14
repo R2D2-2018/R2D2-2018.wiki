@@ -36,6 +36,7 @@
 16. [Object Recognition](https://github.com/R2D2-2018/R2D2-2018/wiki/Object-Recognition)
 17. [Strain Gauge](https://github.com/R2D2-2018/R2D2-2018/wiki/strain-gauge)
 18. [Robot Claw](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw)
+19. [Link Module](https://github.com/R2D2-2018/R2D2-2018/wiki/Link-Module)
 
 *vs code*
 1. [Vs code setup guide](https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide)

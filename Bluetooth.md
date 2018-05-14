@@ -18,6 +18,14 @@ Source: Trello
 ## Required Hardware
 ESP32 microcontroller (integrates both Wi-Fi and Bluetooth)
 # Development Log
+Completed cards:
+
+Sprint 1:
+* [Stub class](https://trello.com/c/9wHZOajP/9-stub-version-of-the-classes)
+* [Initial class diagram](https://trello.com/c/e3lS2kv6/10-initial-class-diagram)
+* [Documentation](https://trello.com/c/Rp0fRRNS/12-doxygen-documentation)
+
+Sprint 2:
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilising this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
 Bluetooth has a measured practical transfer rate of 30.50 kbps. 

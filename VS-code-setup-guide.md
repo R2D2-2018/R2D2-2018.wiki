@@ -39,6 +39,11 @@ Go to the [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_
 16. **Now everything is setup and you are ready to write c++** (This can be tested by running the build and run Tasks)
 
 # Tips and tricks (not required)
+
+##Doxygen
+Doxygen Documentation Generator for VS code
+By Christoph Schlosser
+
 ## Snippets
 1. Visual code supports code snippets, go to `File -> Preferences -> User` Snippets and select cpp <br> [[img/vs_code/image2.png]]
 

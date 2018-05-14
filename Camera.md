@@ -15,8 +15,16 @@ and its output should be as followed:
 - Digital image from the current view
 
 ## Required Hardware
+* ov5670 
 
 # Development Log
+### Sprint 1
+We have chosen for the ov5670 camera to use in this project because it was recommended in the research paper and it was available. there is also a class diagram made. the class diagram give is still really basic.
+The camera class is an interface class. for testing there has been made a mock class.
+The camera class will make an image. the image is an abstract data type. there are two types of images witch are gray scale and color. the colorImage and grayscale containing color and grayscale pixels.
+
+Clas diagram:
+https://drive.google.com/file/d/13pGeTbq63rpR53Yi0toKnh9oDpiKbDjs/view?usp=sharing
 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 

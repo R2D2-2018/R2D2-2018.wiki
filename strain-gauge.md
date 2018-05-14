@@ -14,7 +14,8 @@ The module should be calibrated. The module needs a calibration function to set 
 ## Sprint 1
 A strain gauge class has been set up, containing five functions: readSensor(), filterReadings(), convertVoltagetoResistance(int voltage), convertResistanceToX(int resistance).
 These functions currently do little to nothing, but they contain a general description of their supposed workings. The convert functions also currently take a parameter, but these will most likely become member variables. Functions like readSensor() and filterReadings also may become private, they would only be run internally.
-One other note is that the COM port is set to COM9, so if a different port is used, this needs to be changed in several places, namely: /.vscode/tasks.json under run and in /build/CMakeCache.txt on line 218. This last one may also be changed by rerunning cmake (cmake .. -G"MinGW Makefiles" or -G"Unix Makefiles").
+This is the current class diagram:
+![Strain gauge class diagram](https://i.imgur.com/mJrNkzN.png)
 
 # Research Summary
 By default, a Strain Gauge with a temperature sensor in the very near distance from it for the best results. If the measurement needs to calculate very light strain or an Analog to digital converter is not available, the Vibrating wire is the good alternative. For long distances measurement or if there’s too much electromagnetic influences. The Fiber Bragg Grating will be the best pick. Only in strange applications Mercury-in-rubber. In general a Strain Gauge without a temperature sensor will be fine for fast changes. A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project.  

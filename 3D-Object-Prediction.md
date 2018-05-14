@@ -10,6 +10,14 @@ The module is able to predict the position of an object traversing a nonlinear p
 ## Required Hardware
 
 # Development Log
+### Sprint 1
+Sprint 1 was a shorter sprint. Two classes have been made (Calculations and ObjectTrajectoryPredictor), due to different branches. They serve the same purpose and should be merged into a single object in a future sprint. The following functionalities have been added:
+* A Vector3D data struct
+* Getable position
+* Calculable speed between two vector points
+* Calculable position in 3D(linear) using xyz location of object
+
+
 
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
