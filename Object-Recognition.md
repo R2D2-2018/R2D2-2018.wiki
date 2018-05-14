@@ -28,4 +28,4 @@ First is the algorithmic method. For this we recommend the SURF algorithm, as it
 When a model is trained enough it could detect objects under most lightning conditions with high speed, but when a model is insufficiently trained, it won't find it at all.
 
 ### Hardware
-For maximum speed while still maintaining a certain level of accuracy, a device with a dedicated GPU is highly advised. For example, a Raspberry Pi 3B is able to fulfill this requirement, as it contains both a CPU and GPU. If the budget is sufficient, an Nvidia Tegra platform is also very useful, given that is has support for CUDA.
+For maximum speed while still maintaining a certain level of accuracy, a device with a dedicated GPU is highly advised. For example, a Raspberry Pi 3B is able to fulfill this requirement, as it contains both a CPU and GPU. If the budget is sufficient, an Nvidia Jetson platform is also very useful, given that is has support for CUDA.
