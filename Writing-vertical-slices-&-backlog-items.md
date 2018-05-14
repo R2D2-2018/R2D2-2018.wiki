@@ -30,6 +30,7 @@ Backlog items should be defined as followed:
 VS*-FeatureName[story points]
 - Description in form of an user story
 - Definition of Ready checklist according to wiki guidelines
+- Checklist of what this feature contains in terms of functionality
 - Definition of Done checklist according to wiki guidelines
 
  *= number of vertical slice
