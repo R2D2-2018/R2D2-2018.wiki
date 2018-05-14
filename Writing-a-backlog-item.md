@@ -34,3 +34,14 @@ VS*-FeatureName[story points]
 
  *= number of vertical slice
 
+# Vertical slice template
+Vertical slices contain the various amount of backlog items that define the vertical slice.
+When all of the backlog items are done, the slice is done as well. After the review (if the slice has been accepted by the board), a pull request is made by the scrum master towards the master.
+
+Vertical Slices should be defined as followed:
+
+VS*-Vertical Slice
+- Description of slice
+- Checklist of backlog items required to complete slice
+
+ *= number of vertical slice
