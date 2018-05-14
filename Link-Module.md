@@ -1,4 +1,20 @@
-## Introductie
+# Link Module
+## Description
+This module will be the brains of the robot, it will take multiple other modules and create a specialiced robot for a specifiek job. 
+
+## Functionalities
+* Can perform pre-programmed tasks by utilizing other modules
+
+
+## Required Hardware
+* Raspberry Pi v3
+
+# Development Log
+
+## Sprint 1
+In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
+
+# Research Summary
 
 Het doel van de Link module is om het mogelijk te maken om de andere modules, die binnen het R2D2 vallen, op een ‘Plug ‘N Play’ manier aan elkaar te kunnen koppelen zodat er een ‘complete’ robot ontstaat die voor een bepaald doel ingezet kan worden. Dit maakt het mogelijk om geheel modulair een robot op te stellen.  
 
