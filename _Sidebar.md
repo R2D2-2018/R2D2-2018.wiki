@@ -39,7 +39,7 @@
 19. [Link Module](https://github.com/R2D2-2018/R2D2-2018/wiki/Link-Module)
 
 *libraries*
-1. Hardware UART lib
+1. [Hardware UART lib](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib)
 
 *vs code*
 1. [Vs code setup guide](https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide)
