@@ -24,7 +24,8 @@ The workflow of the vertical slices and backlog items is as followed:
 6. Someone within the team reviews said item and accepts the pull request towards the development branch.
 7. Once all backlog items are done according to the definition of done, the slice is moved to done.
 8. The slice is reviewed during the sprint review. after the review and the board is happy with the product, a pull request is done towards the master.
-- image of workflow diagram here -
+
+![Trello workflow](img/trello-workflow.png)
 
 ## Wiki
 Nothing on the wiki is set in stone and can be changed. Although this can only happen once it has been consulted with the leads. When anyone wants to make a change to the wiki, please ask for permission via your scrum master. The scrum master will discuss the change with the leads.
