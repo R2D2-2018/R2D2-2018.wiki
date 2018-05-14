@@ -16,7 +16,7 @@ The project is organized as an agile project, working according to the Scrum Met
 Trello link: https://trello.com/b/BBaaWqyo/r2d2-people-board
 ## Workflow Vertical Slices
 The workflow of the vertical slices and backlog items is as followed:
-1. Vertical slices are created based on the template specified on the trello wiki page.
+1. Vertical slices are created based on the template specified on the [Writing vertical slices](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-vertical-slices-&-backlog-items) wiki page.
 2. Backlog items are created based on the vertical slice, based on user stories.
 3. Once the Definition of Ready, specified on the Definition of Ready wiki page, criteria have been met, the backlog item is moved to Ready for Sprint.
 4. Once the backlog item is being worked on, it is moved to **in progress** and a  feature branch is made from the development branch.
