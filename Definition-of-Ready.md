@@ -1,4 +1,4 @@
-A backlog item can only be classified as ready when it adheres to the following criteria:
+If the following requirements are met, this item may be included in the next sprint, and is seen as ready:
 
 - A clear description and story points.
 - Tests to conclude the item must be described
@@ -7,5 +7,3 @@ A backlog item can only be classified as ready when it adheres to the following 
 - Is the hardware available?
 - Is the code on which the item relies available?
 - Are the vertical slices approved by board.
-
-If the backlog item does **NOT** adhere to these criteria, it is not allowed to be made within sprints.
