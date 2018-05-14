@@ -6,6 +6,9 @@
 ## Description
 This module measures distance to an object. Using a sender to send a signal and a receiver to pickup the signal to measure the distance
 
+## Class diagram
+
+
 ## Functionalities
 * Returns distance
 * Filters the raw data
