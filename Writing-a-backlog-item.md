@@ -1,6 +1,3 @@
-
-# Warning: the next part is written as a proposal and does not mean anything until further notice.
-
 # Product backlog
 >  The product backlog comprises an ordered list of requirements that a scrum team maintains for a product. It consists of features, bug fixes, non-functional requirements, etc.—whatever must be done to successfully deliver a viable product. The product owner prioritizes those product backlog items (PBIs) based on considerations such as risk, business value, dependencies, size, and date needed.
 >
@@ -17,14 +14,23 @@ An item on the backlog items list has the format of a user story. These user sto
 ### User story requirements
 <sup>A user story that does not follow these requirements may not be considered a user story and may not be placed on the product backlog.<sup>
 
-
-**Each user story must:**
-- Have a discrete and short description<br>The user story must be written from the end-user's perspective, conforming to the following structure:<br>_"As a (role) I want (something)[optional: so that (benefit)]."_<br>This phrase must be shorter than 50 words. Any user story longer than 50 words should be reevaluated to see if it can be split up in several smaller user stories.
+Each user story must have a discrete and short description<br>The user story must be written from the end-user's perspective, conforming to the following structure:<br>_"As a (role) I want (something)[optional: so that (benefit)]."_<br>This phrase must be shorter than 50 words. Any user story longer than 50 words should be reevaluated to see if it can be split up in several smaller user stories.
 >Example: As a user, I want to be able to read the environmental temperature in degrees Celcius and Fahrenheit in real time, so that I can control this unit more accurately.
 
-- Have a definition of done<br>Each user story must contain a feature specific [Definition of Done](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done) in the form of a checklist. This _DoD_ is merely an extension on the base _DoD_ desribed on the corresponding wiki page.
+# Story Points
+Every backlog item should have a story points.<br>Give your user story a Story Point in the form of a label. Base your decision on [the expected time consumption and] the assumed complexity of the user story (although this point will differ for different engineers so story points will be discussed by the appropriate Scrum team).
+The decision to use which scale is left to the teams themselves.
 
-- Have a definition of ready<br>Each user story must contain a feature specific [Definition of Ready](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Ready) in the form of a checklist. This _DoR_ is merely an extension on the base _DoR_ desribed on the corresponding wiki page.
+# Backlog item template
+Backlog items are features that together define a vertical slice.
+They are based on User Stories and should be developed on a feature branch (as specified in the Development Workflow).
 
-- Have a Story Point<br>Give your user story a Story Point in the form of a label. Base your decision on [the expected time consumption and] the assumed complexity of the user story (although this point will differ for different engineers so story points will be discussed by the appropriate Scrum team).
-Use a scale from 1 to 5.
+Backlog items should be defined as followed:
+
+VS*-FeatureName[story points]
+- Description in form of an user story
+- Definition of Ready checklist according to wiki guidelines
+- Definition of Done checklist according to wiki guidelines
+
+ *= number of vertical slice
+
