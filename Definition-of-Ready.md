@@ -6,4 +6,4 @@ If the following requirements are met, this item may be included in the next spr
 - A good title that will be shared by feature branches
 - Is the hardware available?
 - Is the code on which the item relies available?
-- Are the vertical slices approved by board.
+- Are the vertical slices approved by board?
