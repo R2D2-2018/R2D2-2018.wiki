@@ -38,6 +38,9 @@
 18. [Robot Claw](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw)
 19. [Link Module](https://github.com/R2D2-2018/R2D2-2018/wiki/Link-Module)
 
+*libraries*
+1. Hardware UART lib
+
 *vs code*
 1. [Vs code setup guide](https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide)
 2. [task.json](https://github.com/R2D2-2018/R2D2-2018/wiki/task.json)
