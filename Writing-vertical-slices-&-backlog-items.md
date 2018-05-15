@@ -69,4 +69,10 @@ Output:
 What and how output is given from the module. communication to the module. Use precise and complete terms. Descibe the format/nature in which the output is given.
 Example: The speed of the car is printed in the serial port every 5 seconds as an interger.
 
+Backlog Items:
+----
+A list of backlog items that are part of this vertical slice in a checklist. The items in the checklist are direct links to said backlog items.
+
+![](https://imgur.com/a/YlTps3V)
+
 *= number of vertical slice
