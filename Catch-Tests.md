@@ -1,5 +1,5 @@
-#Unit Tests
-##Catch2 unit testing framework
+#Unit Tests#
+##Catch2 unit testing framework##
 
 ##Een unit has to:
 - Test one method
