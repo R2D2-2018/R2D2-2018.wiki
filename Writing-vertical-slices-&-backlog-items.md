@@ -51,11 +51,11 @@ The different task that need to be done to finish this backlog item.
 
 Definition of Ready checklist
 ----
-Can be Coppied from the wiki guidedline page of DoR.
+Can be Coppied from the wiki information page of [DoR](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Ready)..
 
 Definition of Done checklist
 ----
-Can be Coppied from the wiki guidedline page of DoD.
+Can be Coppied from the wiki information page of [DoD](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Done).
 
  *= number of vertical slice
 **= the features will be branched as feature-{feature-name}. More info on this on the development workflow page.
