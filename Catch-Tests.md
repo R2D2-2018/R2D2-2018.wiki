@@ -1,13 +1,13 @@
-#Unit Tests#
+# Unit Tests
 
-##Catch2 unit testing framework##
+## Catch2 unit testing framework##
 
-##Een unit has to:
+## Een unit has to:
 - Test one method
 - Deliver specific arguments to the method
 - Test the expected results
 
-#Example
+# Example
 ```define CATCH_CONFIG_MAIN  // This tells Catch to provide a main() - only do this in one cpp file
 include "catch.hpp"
 
@@ -20,4 +20,4 @@ TEST_CASE( "Factorials are computed", "[factorial]" ) {
     REQUIRE( Factorial(2) == 2 );
     REQUIRE( Factorial(3) == 6 );
     REQUIRE( Factorial(10) == 3628800 );
-}```
+}
