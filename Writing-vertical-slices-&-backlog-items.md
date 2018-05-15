@@ -42,7 +42,8 @@ When all of the backlog items are done, the slice is done as well. After the rev
 
 Vertical Slices should be defined as followed:
 
-vs*-Vertical Slice             /// *= number of vertical slice
+vs*-Vertical Slice            
+----
 
 Description:
 ----
@@ -67,3 +68,5 @@ Output:
 ----
 What and how output is given from the module. communication to the module. Use precise and complete terms. Descibe the format/nature in which the output is given.
 Example: The speed of the car is printed in the serial port every 5 seconds as an interger.
+
+*= number of vertical slice
