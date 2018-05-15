@@ -27,13 +27,14 @@ They are based on User Stories and should be developed on a feature branch (as s
 
 Backlog items should be defined as followed:
 
-VS*-FeatureName[story points]
+VS*-{feature-name**}[story points]
 - Description in form of an user story
 - Definition of Ready checklist according to wiki guidelines
 - Checklist of what this feature contains in terms of functionality
 - Definition of Done checklist according to wiki guidelines
 
  *= number of vertical slice
+**= the features will be branched as feature-{feature-name}. More info on this on the development workflow page.
 
 # Vertical slice template
 Vertical slices contain the various amount of backlog items that define the vertical slice.
