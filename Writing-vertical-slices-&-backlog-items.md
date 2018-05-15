@@ -51,7 +51,7 @@ The different task that need to be done to finish this backlog item.
 
 Definition of Ready checklist
 ----
-Can be Coppied from the wiki information page of [DoR](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Ready)..
+Can be Coppied from the wiki information page of [DoR](https://github.com/R2D2-2018/R2D2-2018/wiki/Definition-of-Ready).
 
 Definition of Done checklist
 ----
