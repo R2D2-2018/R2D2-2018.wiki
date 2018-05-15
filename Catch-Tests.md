@@ -1,6 +1,6 @@
 # Unit Tests
 
-## Catch2 unit testing framework##
+## Catch2 unit testing framework
 
 ## Een unit has to:
 - Test one method
