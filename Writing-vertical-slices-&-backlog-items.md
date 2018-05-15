@@ -49,6 +49,7 @@ Description:
 What are you going to deliver? This is what I made, this is what I put into it, this is what I get.
 Example: I made a gun that sends byte signals through a infrared LED and is able to recieve it through a infrared reciever.
 Describe what will be delivered at the sprint review.
+
 Features:
 ----
 List of features this slice will contain
