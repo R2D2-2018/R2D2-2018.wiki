@@ -27,7 +27,7 @@ They are based on User Stories and should be developed on a feature branch (as s
 
 Backlog items should be defined as followed:
 
-VS*-{feature-name**}[story points]
+vs*-{feature-name**}[story points]             
 - Description in form of an user story
 - Definition of Ready checklist according to wiki guidelines
 - Checklist of what this feature contains in terms of functionality
@@ -42,8 +42,27 @@ When all of the backlog items are done, the slice is done as well. After the rev
 
 Vertical Slices should be defined as followed:
 
-VS*-Vertical Slice
-- Description of slice
-- Checklist of backlog items required to complete slice
+vs*-Vertical Slice             /// *= number of vertical slice
 
- *= number of vertical slice
+Description:
+----
+What are you going to deliver? This is what I made, this is what I put into it, this is what I get.
+Example: I made a gun that sends byte signals through a infrared LED and is able to recieve it through a infrared reciever.
+Describe what will be delivered at the sprint review.
+Features:
+----
+List of features this slice will contain
+
+- feature 1 and its limitations
+- feature 2 and its limitations
+- feature 3 and its limitations
+
+Input:
+----
+What and how input is requested from the module. communication to the module. Use precise and complete terms. Describe what and how input is given to the module.
+Example: The abstract car class will be driven through the following serial port commands: Typing "left" in the serial port turns the wheels by 45 degrees, typing "right" in the serial port turns the wheels by -45 degrees.
+
+Output:
+----
+What and how output is given from the module. communication to the module. Use precise and complete terms. Descibe the format/nature in which the output is given.
+Example: The speed of the car is printed in the serial port every 5 seconds as an interger.
