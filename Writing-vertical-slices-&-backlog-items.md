@@ -27,11 +27,35 @@ They are based on User Stories and should be developed on a feature branch (as s
 
 Backlog items should be defined as followed:
 
-vs*-{feature-name**}[story points]             
-- Description in form of an user story
-- Definition of Ready checklist according to wiki guidelines
-- Checklist of what this feature contains in terms of functionality
-- Definition of Done checklist according to wiki guidelines
+vs*-{feature-name**}[story points]   
+----
+          
+Description:
+----
+Describe the backlog item in User story from "as an user I want this so I can do that".
+Example: As an user I want the sensor data to be seen through the serial port to see the current temperature of the room.
+
+Reasoning:
+----
+The reason why this backlog item is made and the hight of the story points.
+Example: This backlog item is to make a start on the temperature sensor class which will later contain outputs for multiple temperature units.
+
+Implementation
+----
+Description on how the item will be implemented detailing classes and functions.
+Example: In the class TempSensor the function getTemprature(hwlib::target::pin_in inpin) will be made which will get the data using the SpiProtocol class for the function getRegister(int register).
+
+Task Checklist
+----
+The different task that need to be done to finish this backlog item.
+
+Definition of Ready checklist
+----
+Can be Coppied from the wiki guidedline page of DoR.
+
+Definition of Done checklist
+----
+Can be Coppied from the wiki guidedline page of DoD.
 
  *= number of vertical slice
 **= the features will be branched as feature-{feature-name}. More info on this on the development workflow page.
@@ -49,7 +73,6 @@ Description:
 ----
 What are you going to deliver? This is what I made, this is what I put into it, this is what I get.
 Example: I made a gun that sends byte signals through a infrared LED and is able to recieve it through a infrared reciever.
-Describe what will be delivered at the sprint review.
 
 Features:
 ----
