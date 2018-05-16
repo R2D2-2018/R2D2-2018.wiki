@@ -40,11 +40,6 @@ Reasoning:
 The reason why this backlog item is made and the hight of the story points.
 Example: This backlog item is to make a start on the temperature sensor class which will later contain outputs for multiple temperature units.
 
-Implementation
-----
-Description on how the item will be implemented detailing classes and functions.
-Example: In the class TempSensor the function getTemprature(hwlib::target::pin_in inpin) will be made which will get the data using the SpiProtocol class for the function getRegister(int register).
-
 Task Checklist
 ----
 The different task that need to be done to finish this backlog item.
