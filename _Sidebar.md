@@ -16,7 +16,7 @@
 12. [GIT Statistics](http://www.arnokamphuis.nl/r2d2-2018/statistics.html)
 13. [Wiki Statistics](http://www.arnokamphuis.nl/r2d2-2018/wikistatistics.html)
 14. [Common Issues](https://github.com/R2D2-2018/R2D2-2018/wiki/Common-issues)
-15. [Catch Tests](https://github.com/R2D2-2018/R2D2-2018/wiki/Catch-Tests)
+15. [Writing Tests](https://github.com/R2D2-2018/R2D2-2018/wiki/Catch-Tests)
 
 *Modules*
 1. [Pathfinding](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding)
