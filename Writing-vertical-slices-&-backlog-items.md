@@ -18,8 +18,8 @@ Each user story must have a discrete and short description<br>The user story mus
 >Example: As a user, I want to be able to read the environmental temperature in degrees Celcius and Fahrenheit in real time, so that I can control this unit more accurately.
 
 # Story Points
-Every backlog item should have a story points.<br>Give your user story a Story Point in the form of a label. Base your decision on [the expected time consumption and] the assumed complexity of the user story (although this point will differ for different engineers so story points will be discussed by the appropriate Scrum team).
-The decision to use which scale is left to the teams themselves.
+Every backlog item should have a story points.<br>Give your user story a Story Point from 1 to 10. The story point will be between square brackets behind the title of the backlog item. Base your decision on the expected time consumption and the assumed complexity of the user story. 
+*The amound of point will differ for different engineers so the amound of story points you burn can't be taken as a mesurement of how good you function as an engineer.*
 
 # Backlog item template
 Backlog items are features that together define a vertical slice.
