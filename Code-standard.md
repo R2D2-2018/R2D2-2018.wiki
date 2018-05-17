@@ -34,7 +34,7 @@ All headers wil start with the following header guards:
 A source fill must contain only printable ASCII characters.
 
 ### Line length
-The line lengths must be limited to 80 characters.
+The line lengths must be limited to 132 characters.
 
 ### Full bracing
 The body of a loop (for, while, or do-while) and if statement must be enclosed in parenthesis, 
