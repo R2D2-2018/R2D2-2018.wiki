@@ -2,10 +2,18 @@ Trello link: https://trello.com/c/Yd1kgHsg/73-time-measurement
 
 # Time measurement
 ## Description
+The time is tracked using a RTC module, for now this is only tested with the DS3231.  
+The time will automatically start when power is applied, so you don't have to worry about that.  
+The RTCTime struct can be used to get and/or set the time.  
+This struct contains a value for each time measurement the RTC module can hold, so seconds, minutes, hours, day of the week, day of the month, month and year.  
+Each of these values can have their own getter and setter.  
 
 ## Functionalities
+- Get current time on RTC module.
+- Set time on RTC module to desired time.
 
 ## Required Hardware
+- DS3231
 
 # Development Log
 ## Sprint 1:
