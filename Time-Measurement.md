@@ -16,7 +16,7 @@ Each of these values can have their own getter and setter.
 - DS3231
 
 # Development Log
-## Sprint 1:
+## Sprint 1 - Team 4:
 For the RTC module to test with the _DS3231_ has been chosen, this is the bit more advanced version of the widely used _DS1307_ RTC module.  
 Made the basis for communication between the RTC module and the arduino which happens via the _TimeManager_ class.  
 A struct has been made called _RTCTime_ which for now is just a container for a single timestamp.  
