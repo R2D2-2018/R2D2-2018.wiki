@@ -18,6 +18,8 @@ Sprint 1 was a shorter sprint. Two classes have been made (Calculations and Obje
 * Calculable position in 3D(linear) using xyz location of object
 
 ### Sprint 2
+This is the current class diagram:
+
 ![](https://lh6.googleusercontent.com/tgqtu95RXYoQsF5D1fXpc1OT7yE9a8-EsJy5XD9hD9XQG4d6HBCQzrFxBImppDxxGPU98jYhzY4B0bT9LvsD=w1920-h925)
 
 # Research Summary
