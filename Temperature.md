@@ -7,10 +7,21 @@ This module will be able to measure the environmental temperature in Celsius. It
 The module measures the current environmental temperature at a given interval. The sensors are polled for their temperature values. A temperature threshold can also be set and once the threshold is passed the module sends out a warning.
 
 ## Functionalities
+Returns the environmental temperature at set intervals.
 
 ## Required Hardware
+The following hardware is required/used for this module:
+- An Arduino DUE, used as microcontroller.
+- A DHT22 Temperature(and Humidity) Sensor, for environmental temperature sensing.
 
 # Development Log
+
+## Sprint 1/2
+Base build environment has been set up, along with the first vertical slice of the module.
+
+### Slice 1
+https://trello.com/c/1358suJk/3-vs1-setup-environment
+The module contains a DHT22 sensor class that can be initialized with a data pin.
 
 # Research Summary
 There were four sensor candidates.
