@@ -16,7 +16,7 @@ This module detects and recognizes objects in a 2D image using a sample image. A
     - position, orientation, etc
  
 ## Required Hardware
-- PC with minimum requirements OpenCV (see: http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html)
+- PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
 - Nvidea Jetson Tx2 (only if realtime performance is required)
 
 ## Class Diagram 
