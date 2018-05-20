@@ -7,10 +7,21 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 
 
 ## Functionalities
-The modules is able to detect a given object inside an image.
-It will return the position of said object, as well as its orientation whenever possible.
-
+- Loading in Image or Image feed with (user input) image path
+- Displaying Image results in a GUI (OpenCV High GUi)
+- Detecting FeatureList of Image
+- Computing DescriptorList of Image
+- Comparing DescriptorLists to find a match
+- Provide meta data belonging to a match
+    - position, orientation, etc
+ 
 ## Required Hardware
+- PC with minimum requirements OpenCV (see: http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html)
+- Nvidea Jetson Tx2 (only if realtime performance is required)
+
+## Class Diagram 
+This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
+![](https://drive.google.com/open?id=12x_PvZTAMi1gQs2_efIsccAxAAlVeR5p)
 
 # Development Log
 
@@ -21,11 +32,29 @@ After rewriting the module description, we started working on our backlog Trello
 
 Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
 
+## Sprint 2, team 6 (14-5-18 to 20-5-18)
+We found a problem with implementing OpenCv4Tegra with our current code layout. The nonfree module of normal OpenCV which contains the SURF and SIFT algorithm has is pattended and is for this reason not available in OpenCV4Tegra. We did not some research and came across this [webpage](https://elinux.org/Jetson/Installing_OpenCV) which went into more dept to find a solution for this problem.
+
+This fix ensured that we did not have to adjust our code layout to be to run OpenCv4Tegra with our existing code. We added a new [feature](https://github.com/R2D2-2018/OBJECT_RECOGNITION/commit/5a8424d688faf5541ffcad4a058fb164c62c0d70) which enables the user to load in an image from a file path and give this input from a command prompt. 
+
+We also ensured that the next team could get up and running with setting up OpenCV on their computer by providing an install guide which can be found in the folder: "external/libraries/open_cv_install_guide.txt".
+
+The extended and reformatted class diagrams can be found [here](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
+
+###Sneak peak:
+The current commit in the feature branch contains the basic code which enables the user to detect and compute descriptors and match them into a list. This match list however cannot be visualized (yet).    
+
+
 # Research Summary
 ### Method
 The object recognition could be done with 2 different methods. 
 First is the algorithmic method. For this we recommend the SURF algorithm, as it can accurately recognize an object while still being high speed. The other option is to use machine learning. This method could deliver even more accuracy, but that depends entirely on trained model. A model can be trained with images that have already been classified, either by a human or by another model.
 When a model is trained enough it could detect objects under most lightning conditions with high speed, but when a model is insufficiently trained, it won't find it at all.
 
+Full research: [link](https://drive.google.com/open?id=12p6QPxUbTrzQYzzVN6vqTBdBXSvQSkHi)
+
 ### Hardware
 For maximum speed while still maintaining a certain level of accuracy, a device with a dedicated GPU is highly advised. For example, a Raspberry Pi 3B is able to fulfill this requirement, as it contains both a CPU and GPU. If the budget is sufficient, an Nvidia Jetson platform is also very useful, given that is has support for CUDA.
+
+### Software 
+We require that you to install OpenCV 3.4.1 and any version of OpenCV4Tegra.
