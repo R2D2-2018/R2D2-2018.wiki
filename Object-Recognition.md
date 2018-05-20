@@ -21,7 +21,7 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 
 ## Class Diagram 
 This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
-![](https://drive.google.com/open?id=12x_PvZTAMi1gQs2_efIsccAxAAlVeR5p)
+![](/home/arsalan/Documents/SCHOOL/R2D2/Sprint2/Models/initial_class_diagram.png)
 
 # Development Log
 
