@@ -17,6 +17,9 @@ With the use of this library, users are able to:
 - select multiple (high-speed) baudrates for different applications.
 - use all three dedicated UART controllers available on the Arduino Due.
 
+## Class design
+![](https://i.imgur.com/6NkXOtK.png)
+
 ## Contact
 
 The UART library is developed by Wiebe. If you have any questions concerning the library, feel free to ask him.
