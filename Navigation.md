@@ -12,8 +12,12 @@ This module requests a general map of the environment and it's own current posit
 
 # Development Log
 
-## Sprint 1
-- Created Repository
+## Sprint 1/2
+- Base repository has been created.
+
+###Slice 1
+An abstract interface according to the UML beneath has been created.
+![](https://drive.google.com/file/d/11pJzI0sD5ZA8jqJJmHC07nZFnHtTiau9/view?usp=sharing)
 
 # Research Summary
 In our research we found that the best way for locating a robot on a map in a larger room, is using triangulation with leds. You should use triangulation combined with the time difference of arrival method to calculate the location of the robot. Because triangulation has a high accuracy of an accuracy below 15 centimeters, it would be sufficient enough to determine the destination. Odometry is also a viable choice but gets less accurate the longer you use it so this method is only advised in smaller areas.
