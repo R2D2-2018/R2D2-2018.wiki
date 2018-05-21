@@ -13,6 +13,11 @@ datasheet: https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/D
 ## Sprint 1
 A lidar class has been added, that is able to read from an arduino pin according to the UART protocol, and construct and return the distance and signal strength data. At its current state however there is no controlled delay between the readings of the pin. This needs to be implemented to match with the sensor's baud rate (see datasheet). This can be done in the function Lidar::getPin().
 There is a limit to the number of attempts to find the frame header (start byte). If there is no such byte found within the specified number of pin readings, an exception should be thrown. In the current implementation, the function Lidar::waitForStart() checks this number, and returns normally when the limit is reached. This results into undefined behavior. To avoid that, an exception should be thrown at line 96 in file src/Lidar/lidar.cpp. The exception class is not implemented yet.
+**This sprint is not merged, because it contains a (bad) implementation of the UART protocol. This slice needs to be redone using the UART library provided by R2D2.**
+## Sprint 2
+The map class and its helper classes are added. The map class can be used to save the layout of the location (obstacles and walls). This is done by giving it the measured distance, the position and the rotation of the sensor.
+Here is the class diagram of all the classes involved:
+![img](https://image.ibb.co/g2BrmT/Classdiagram1.png)
 # Research Summary
 In our research we found that the best best way for scanning with a camera, is the combination of a distance measuring sensor like a lidair with a camera. What the right camera to use is, depends on distance of the area because for the fastest and most accurate results the minimal resolution is needed. With a triangulation calculation using the lidar data and the edge detection of the angle the dimensions of the area can be calculated. 
 
