@@ -26,9 +26,9 @@ This is only the initial class diagram. See link for full diagrams [class diagra
 # Development Log
 
 ## Sprint 1, team 6 (7-5-18 to 13-5-18)
-First of all, in order for the module to better fit in line with current vision techniques as described in the object recognition research paper, we decided to rewrite the module description. The reasoning for which can be found in the comment section below: https://trello.com/c/McHxLivF/67-object-recognition#comment-5af1a8ed69fe586901ecc989
+First of all, in order for the module to better fit in line with current vision techniques as described in the object recognition research paper, we decided to rewrite the module description. The reasoning for which can be found in the [comment section below](https://trello.com/c/McHxLivF/67-object-recognition#comment-5af1a8ed69fe586901ecc989).
 
-After rewriting the module description, we started working on our backlog Trello board, providing each vertical slice with a proper description, a definition of done & ready and a priority flag. After this was finished, we created an (initial) class diagram and a zero version of the codebase. The class diagram was made using Visual Paradigm (.vpp) and can be downloaded from here: https://drive.google.com/open?id=1yJngVtzF0uaTVNfDy2VsREUgz8Avzzh7
+After rewriting the module description, we started working on our backlog Trello board, providing each vertical slice with a proper description, a definition of done & ready and a priority flag. After this was finished, we created an (initial) class diagram and a zero version of the codebase. The class diagram was made using Visual Paradigm (.vpp) and can be downloaded from [here](https://drive.google.com/open?id=1yJngVtzF0uaTVNfDy2VsREUgz8Avzzh7).
 
 Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
 
