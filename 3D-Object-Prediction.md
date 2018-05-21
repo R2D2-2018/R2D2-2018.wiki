@@ -20,7 +20,9 @@ Sprint 1 was a shorter sprint. Two classes have been made (Calculations and Obje
 ### Sprint 2
 This is the current class diagram:
 
-![](https://lh6.googleusercontent.com/tgqtu95RXYoQsF5D1fXpc1OT7yE9a8-EsJy5XD9hD9XQG4d6HBCQzrFxBImppDxxGPU98jYhzY4B0bT9LvsD=w1920-h925)
+![](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/2b8db7220971f17f03c0b52687884555/class_diagram.jpg)
+
+
 
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
