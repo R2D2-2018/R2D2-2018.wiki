@@ -16,7 +16,9 @@ To be filled in.
 
 ## Required Hardware
 
-- ESP32 microcontroller (intergrates both Wi-Fi and Bluetooth)
+- ESP-WROOM-32 microcontroller (intergrates both Wi-Fi and Bluetooth
+
+Memory addresses are mapped out specifically for this particular module in the form of enumeration lists. Using these with something else besides the ESP-WROOM-32 may result in undefined behavior, or something that doesn't work at all.
 
 # Development Log
 
@@ -29,6 +31,15 @@ The only real progress of this sprint is the LED class.
 UML class diagram of the current classes:
 
 ![](https://i.imgur.com/76vcxW5.png)
+
+## Scrum sprint 2:
+Two new enumeration lists have been made to map out the ESP32's memory blocks and registers, called MemoryBlock and Register respectively.
+
+The Enumeration lists have not been fully written out in the class diagram as that would make them too long. It is a long list of memory addresses with their corresponding names as is described in the technical datasheet of the ESP-WROOM-32. In the case of the MemoryBlock enum the listed memory addresses are those of the starting and ending addresses of the available memory spaces. Reserved addresses are not listed.
+
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/9QRiDgN.png)
 
 # Research Summary
 
