@@ -20,7 +20,10 @@ This module should be able to recognize unaccessable spots on the roadmap and ta
 Completed cards:
 - [Created classes](https://trello.com/c/qenioaMD/8-create-mock-classes)
 - [Programmable map](https://trello.com/c/HhnOh1sm/14-programming-a-map)
-
+## Sprint 2:
+Completed cards:
+- [Node Datatype](https://trello.com/c/HhnOh1sm/14-vs1-node-datatype-3)
+- [BFS](https://trello.com/c/qzItScyp/33-vs1-breadth-first-search-algorithm-3)
 
 # Research Summary
 In our research we found that the best way of changing from 2d map without edges and waypoints to a map usable for a pathfinding algorithm. Is a polygonal map combined with edge movement. The best pathfinding algorithm to go from a single start waypoint to a single destination waypoint is the A* algorithm, because it finds the shortest path the quickest. If you want to go from a single starting waypoint to multiple destination waypoints Dijkstra should be used. Because it is faster for finding multiple paths to destinations.
