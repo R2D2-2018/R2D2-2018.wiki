@@ -9,6 +9,8 @@ This module requests a general map of the environment and it's own current posit
 ## Functionalities
 
 ## Required Hardware
+The following image shows the hardware set-up of the module.
+![](https://i.imgur.com/bcNttE4.png)
 
 # Development Log
 
