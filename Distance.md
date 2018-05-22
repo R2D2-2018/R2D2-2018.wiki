@@ -16,7 +16,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 * Filters the raw data
 
 ## Required Hardware
-* TF Mini LiDAR
+* TF Mini LiDAR (one is owned from Ruben)
 * Arduino Due
 
 # Development Log
