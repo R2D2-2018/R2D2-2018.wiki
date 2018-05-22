@@ -27,7 +27,7 @@ Class diagram:
 https://drive.google.com/file/d/13pGeTbq63rpR53Yi0toKnh9oDpiKbDjs/view?usp=sharing
 ## Sprint 2 (team 5)
 This sprint was used to setup the class sturcture and implementation for a the mock camera. This camera can be used for test when a camera is needed but the hardware is not available. An image consists of either GreyscalePixels or ColorPixels. The mock camera returns a color or greyscale image. A new class that extends the Camera class should be made for the real implementation of the camera. 
-![Class diagram](https://imgur.com/S7ywbwr)
+![Class diagram](https://i.imgur.com/S7ywbwr.png)
 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
