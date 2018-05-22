@@ -21,7 +21,17 @@ This module enables detecting objects in the near range of the system. Objects s
 ## Required Hardware
 * Distance sensor (tbd)
 * Pressure sensor (tbd)
+
 # Development Log
+
+## Sprint 1+2
+
+* [Class Diagram (Google Drive)](https://drive.google.com/file/d/1K3EhlNaQTtionNa-iSVZ28KFa3e1Gwoc/view?usp=sharing)
+* [Vertical Slice (Trello)](https://trello.com/c/6cAb7BBT)
+
+Due to some technical issues the development of code on this module started late in the first sprint. Because of having the same scrum team and developer, sprint 1 and 2 will be documented in one section.
+
+During this time a class structure has been created for the Pressure and Distance sensors, as well as a warning signal functionality. The class features functions that return the sensor values and the warning function state, and set the warning function's edge value for distance-to-obstacle warnings. The pressure sensor is working. The hardware is present and works fluently with the software.
 
 # Research Summary
 For the Pressure/Obstacle Detection module we researched what the most common methods of application were for electronic/robotic solutions. From that research we conclude the following advice:
