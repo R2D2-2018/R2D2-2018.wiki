@@ -16,7 +16,9 @@ This module requests a general map of the environment and it's own current posit
 - Base repository has been created.
 
 ### Slice 1
-An abstract interface according to the UML beneath has been created.
+The first two sprints are described as one, as they are done by the same group. The first slice is small due to technical problems with the workspace. 
+
+The chosen sensor for the navigation is a MPU9250, which is represented as a class. Slice 1 is finished and the results are seen in the UML and the development branch of the module. The code currently consists of an abstract interface and returns a vector as dummy starting coordinate.
 ![](https://i.imgur.com/ikBUihE.png)
 
 # Research Summary
