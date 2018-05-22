@@ -9,8 +9,8 @@ This module requests a general map of the environment and it's own current posit
 ## Functionalities
 
 ## Required Hardware
-The following image shows the hardware set-up of the module with the MPU9250.
-![](https://i.imgur.com/bcNttE4.png)
+The following link shows an image of the hardware set-up of the module with the MPU9250.
+[Link](https://i.imgur.com/bcNttE4.png)
 
 # Development Log
 
