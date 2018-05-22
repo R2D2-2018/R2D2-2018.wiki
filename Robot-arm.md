@@ -15,6 +15,9 @@ It also needs an emergency stop for safety reasons.
 - Move at a custom speed
 - Emergency stop
 
+## Class diagram
+![Class diagram](https://image.ibb.co/drt8GT/Class_Diagram.png)
+
 ## Required Hardware
 - uArm Swift Pro
 
