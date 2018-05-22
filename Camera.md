@@ -23,8 +23,11 @@ We have chosen for the ov5670 camera to use in this project because it was recom
 The camera class is an interface class. for testing there has been made a mock class.
 The camera class will make an image. the image is an abstract data type. there are two types of images witch are gray scale and color. the colorImage and grayscale containing color and grayscale pixels.
 
-Clas diagram:
+Class diagram:
 https://drive.google.com/file/d/13pGeTbq63rpR53Yi0toKnh9oDpiKbDjs/view?usp=sharing
+## Sprint 2 (team 5)
+This sprint was used to setup the class sturcture and implementation for a the mock camera. This camera can be used for test when a camera is needed but the hardware is not available. An image consists of either GreyscalePixels or ColorPixels. The mock camera returns a color or greyscale image. A new class that extends the Camera class should be made for the real implementation of the camera. 
+![Class diagram](https://preview.ibb.co/dhoEQo/R2_D2_camera_class_diagram.png)
 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
