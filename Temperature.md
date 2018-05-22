@@ -17,11 +17,15 @@ The following hardware is required/used for this module:
 # Development Log
 
 ## Sprint 1/2
-Base build environment has been set up, along with the first vertical slice of the module.
+![](https://imgur.com/a/vf9c8af)
+- https://trello.com/c/1358suJk/3-vs1-setup-environment
 
-### Slice 1
-https://trello.com/c/1358suJk/3-vs1-setup-environment
-The module contains a DHT22 sensor class that can be initialized with a data pin.
+Base build environment has been set up along with the first vertical slice of the module.
+It features an abstract class meant to resemble the sensor we will be using, with a DATA pin you can set upon creating the class and an internal variable that returns the current temperature. This will be our starting point.
+The slice has been wrapped up on friday and all of its intended functionality has been added to the development branch.
+[Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality) has been accepted by the board.
+
+It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
 
 # Research Summary
 There were four sensor candidates.
