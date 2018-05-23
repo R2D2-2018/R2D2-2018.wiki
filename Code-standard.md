@@ -69,6 +69,7 @@ The main function will be made as clean as is possible. The accesibility of func
 - Objects will be named with camelCase  "fooBar"
 - Functions will be named with camelCase "fooBar" 
 - Variables will be named with camelCase "int fooBar" 
+- Namespaces will be named with PascalCase "FooBar"
 
 ## Readability
 All names will be made as descriptive as possible.
