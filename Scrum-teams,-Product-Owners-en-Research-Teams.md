@@ -9,7 +9,7 @@
 
 - Michel
 - Henrike
-- Nick G
+- Nick G (Tijdelijk Olivier)
 - Kiet
 - Sam
 - ~~Esmee~~
