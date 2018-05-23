@@ -12,7 +12,6 @@ This module requests a general map of the environment and it's own current posit
 The following link shows an image of the hardware set-up of the module with the MPU9250.
 
 [Hardware Set-up](https://i.imgur.com/bcNttE4.png)
-Source: Renske
 
 [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 
