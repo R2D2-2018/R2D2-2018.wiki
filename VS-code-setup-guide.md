@@ -6,8 +6,8 @@
 3. Click on the extensions button or press `ctrl + shift + x` to install the following extensions:
     [[img/vs_code/image15.png ]]
     * __C/C++__ <br> [[img/vs_code/image16.png]]    
-    * __clang-format__ <br> [[img/vs_code/image17.png]]    
-    * __cppcheck__ <br> [[img/vs_code/image11.png]]
+    * __clang-format__ (This extension also requires [clang (5.0.1 is tested)](http://releases.llvm.org/download.html) to be installed) <br> [[img/vs_code/image17.png]]    
+    * __cppcheck__ (This extension also requires [cppcheck 1.8.3](http://cppcheck.sourceforge.net/) to be installed) <br> [[img/vs_code/image11.png]]
 
 4.  We use the __c/c++__ extension for code highlighting and simple autocomplete, __clang-format__ is used to help with following our code standard and __cppcheck__ prevents us from using bad practices in c++.
 When the extensions are installed we need to reload vs code, this can be done by pressing `ctrl + shift + p` and typing in `reload` to reload vs code. <br> [[img/vs_code/image10.png]]
