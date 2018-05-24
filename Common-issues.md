@@ -90,3 +90,10 @@ After executing this command, try to run the `make` command again.
 
 # C++
 
+# Travis
+
+<br>**Platform**: Windows
+<br>**Category**: Travis
+<br>**Error message**: g++: error: unrecognized command line option ‘-std=c++14’
+<br>**Description**: build error that causes travis to decline the commit (example: [link to failed commit](https://travis-ci.org/R2D2-2018/TEMPERATURE/builds/383140035?utm_source=github_status&utm_medium=notification))
+<br>**Solution**: Update your [.travis.yml](https://github.com/R2D2-2018/Build-environment/blob/development/modules/template-arduino/.travis.yml) file in the module folder
