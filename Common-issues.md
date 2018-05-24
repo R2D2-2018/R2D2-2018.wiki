@@ -89,6 +89,14 @@ After executing this command, try to run the `make` command again.
 ***
 
 # C++
+<br>**Platform**: Linux(Ubuntu)
+<br>**Category**: C++
+<br>**Error message**: undefined reference to symbol 'pthread_create@@GLIBC_2.2.5'
+<br>**Description**: Using <thread> or <p.treath> library of c++ will result in a error
+<br>**Solution**: Ensure this code is present somewhere at the beginning at the file "CmakeList.txt". This is to ensure the library will work correctly with the build environment 
+Code:
+SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
+***
 
 # Travis
 
