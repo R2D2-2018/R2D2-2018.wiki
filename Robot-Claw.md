@@ -13,6 +13,12 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 - uArm metallic gripper accessory
 
 # Development Log
+## Current state
+
+## Sprint 2, team 6 (14-5-18 to 18-5-18)
+In the second sprint, we made the UART communication library. With the use of the dedicated UART controller, it is possible to achieve a baudrate of 115200 bits per second. We looked at the option of using a bit banged solution. The problem with this solution is that it is to slow. 
+We decided to use a Gcode parser. The Uarm uses Gcode commands for the various function of the arm and gripper. For the gripper, there are two commands: open/close and the status of the gripper. In the Gcode command open/close, it is possible to switch between a zero and a one. This is implemented in the open en close function in the ```Claw``` class. With the status command, it's possible to receive the state of the gripper. You will receive: ```0``` for stop, ```1``` for working or ```2``` for grabbing things. This will be implemented in the next sprint.
+
 ## Sprint 1, team 6 (7-5-18 to 13-5-18)
 In the first sprint we built a class architecture. We built three classes, The Claw class, The ClawSensing class and the UARTCommunication class. We are using the uArm Swift Pro. On the uArm it is possible to attach a gripper. The gripper works with UART, therefore we implemented a UART class. For now in this first sprint it's just a mock class with a text output. The Claw sensing is a zero version of the code. The Claw class contains the first couple of functions. These functions are mock functions but can be worked on. For the dedicated UART controller there must be software written to achieve a baudrate of 112500. This is required for the uArm.
 
