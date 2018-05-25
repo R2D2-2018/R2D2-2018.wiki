@@ -33,12 +33,13 @@ After rewriting the module description, we started working on our backlog Trello
 Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
 
 ## Sprint 2, team 6 (14-5-18 to 20-5-18)
-We found a problem with implementing OpenCv4Tegra with our current code layout. The nonfree module of normal OpenCV which contains the SURF and SIFT algorithm is patented and is for this reason not available in OpenCV4Tegra. We did not some research and came across this [webpage](https://elinux.org/Jetson/Installing_OpenCV) which went into more dept to find a solution for this problem.
-This is also a good [source](https://www.jetsonhacks.com/2015/06/14/ros-opencv-and-opencv4tegra-on-the-nvidia-jetson-tk1/) for information. 
+We found a problem with implementing OpenCv4Tegra with our current code layout. The nonfree module of normal OpenCV, which contains the SURF and SIFT algorithm, is patented and for this reason these algorithms are not available in OpenCV4Tegra. We did not some research and came across this [webpage](https://elinux.org/Jetson/Installing_OpenCV) which goes in-depth to find a solution to this problem.
+Furthermore, [this](https://www.jetsonhacks.com/2015/06/14/ros-opencv-and-opencv4tegra-on-the-nvidia-jetson-tk1/) is also a good source for information.
 
-This fix ensured that we did not have to adjust our code layout to be to run OpenCv4Tegra with our existing code. We added a new [feature](https://github.com/R2D2-2018/OBJECT_RECOGNITION/commit/5a8424d688faf5541ffcad4a058fb164c62c0d70) which enables the user to load in an image from a file path and give this input from a command prompt. 
+This fix ensured that we did not have to adjust our code layout to be to run OpenCv4Tegra with our existing code. We added a new [feature](https://github.com/R2D2-2018/OBJECT_RECOGNITION/commit/5a8424d688faf5541ffcad4a058fb164c62c0d70) which enables the user to load in an image from a file path and give this input from command prompt, either through executive parameters or inserting the path in command prompt via std::cin/std::cout. 
 
-We also ensured that the next team could get up and running with setting up OpenCV on their computer by providing an install guide which can be found in the folder: "external/libraries/open_cv_install_guide.txt".
+We also ensured that the next team could easily get the module up and running when setting up OpenCV on their computer by providing an install guide which can be found in the folder:
+"external/libraries/open_cv_install_guide.txt".
 
 The extended and reformatted class diagrams can be found [here](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
 
