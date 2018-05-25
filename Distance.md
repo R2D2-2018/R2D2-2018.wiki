@@ -12,22 +12,29 @@ This module measures distance to an object. Using a sender to send a signal and 
 
 
 ## Functionalities
-* Returns distance
-* Filters the raw data
+* Returns distance in CM
+* Filter distance values by getting a median
 
 ## Required Hardware
 * TF Mini LiDAR (one is owned from Ruben)
 * Arduino Due
 
 # Development Log
+## Sprint 1
 We have worked on the structure and layout of our classes, this resulted in three seperate classes (UARTprotocol, LiDAR and Filter). Which functionality each class provides, has been defined below.
 
-## UARTprotocol
+### UARTprotocol
 The UARTprotocol class has functionalities to work with the UART protocol. The class will contain functions to recognize the startbyte, the data containing the distance to the object, a paritybyte and a stopbyte. Right now it only contains the recongnize startbyte and a readByte function.
-## LiDAR
+### LiDAR
 The LiDAR class right now has functions that uses the UARTprotocol class to return the distance in centimers. This is not fully functional yet and for now just waits for the start byte and returns the data package. This function in the future will just return the cm values and have options for the extra bytes. In following sprints we would like to see more measurement scales like inches.
-## Filter
+### Filter
 The Filter class has only one function at the moment. This function will take the median value of a couple of measurements to filter out any wrong measurements. In following sprints we would like to implement more complex filters like the Kalman algorithm.
+
+## Sprint 2
+- We stopped working on our own UARTprotocol class and removed it entirely.
+- We are now using the [Hardware UART library](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib) created by Wiebe. 
+- We can now properly detect the two start bytes. (0x59)
+- We can now get a distance value in centimers.
 
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
