@@ -2,7 +2,9 @@ Trello link: https://trello.com/c/McHxLivF/67-object-recognition
 
 # Module
 ## Description
-This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation the object might have, in respect to the orientation found in the sample image.
+This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation and position the object might have, in respect to the orientation found in the sample image.
+
+Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
 
 
 
@@ -14,14 +16,23 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 - Comparing DescriptorLists to find a match
 - Provide meta data belonging to a match
     - position, orientation, etc
+- Finding features and descriptors in a live video feed (in different types of formats)
+    - Image lists
+    - file name 
+    - attached usb camera
+- Displaying features and descriptors of a live video feed inside a window
+- Comparing features and descriptors from a live video feed with a sample image
+    - Showing this live inside a window
+- Ability to run tasks along side video feed
+- Ability to change frame content with an inserted function  
  
 ## Required Hardware
 - PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
 - Nvidea Jetson Tx2 (only if realtime performance is required)
 
 ## Class Diagram 
-This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
-![initial_class_diagram](https://user-images.githubusercontent.com/22615455/40280334-c9a9a130-5c51-11e8-95d7-4bc5aaf3836a.png)
+This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1StqCMzL9fePivfWq_FG06tWSqC5Uggon) 
+![inital class diagram](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png)
 
 # Development Log
 
@@ -46,6 +57,18 @@ The extended and reformatted class diagrams can be found [here](https://drive.go
 ###Sneak peak:
 The current commit in the feature branch contains the basic code which enables the user to detect and compute descriptors and match them into a list. This match list however cannot be visualized (yet).    
 
+##Sprint 3, team 6 (21-05-18 to 27-05-18)
+When writing the code for the OpenCv HighGui abstraction module, we came across a pitfall. In order to use this HighGui module correctly it is required to take all the resources of the main thread. This is not uncommon for GUI libraries to do, because it is easier to implement. This does how every not neglect the fact that running any code in the library alongside the window, is not possible. OpenCv clearly mentions and recommends to **NOT** run the GUI inside another thread besides the main thread. There also many articles online like [this one](http://answers.opencv.org/question/88461/stdthread-imshow-no-windows-created/) which claim the same. 
+
+This recommendation mainly is given due to the fact that many people use basic multi-threading libraries like `<p.thread>` and expect for the code to "work it self out". This very dangerous and can have bad results to the stability of the code. To address this problem two solutions have been found.
+
+###Proper solution:
+When doing some research, a good Queue based multi-threading library that integrates (and has been tested) named [TBB](https://www.theimpossiblecode.com/blog/faster-opencv-smiles-tbb/) has been found. This library is quite bare bones and difficult to use which caused me to put this option on hold for the next sprints. 
+
+##Temporary solution:
+It is also possible to just let these concurrent tasks to execute "serially" with the GUI. To achieve this i used the C++ library `<functional>` to create function container that can be filled with a function pointer or lambda. 
+
+With this temporary solution i managed to extend the capabilities of the library and allow a live video feed to be inserted and compared real-time _(within the time it takes to load the next frame)_ with a sample image        
 
 # Research Summary
 ### Method
@@ -56,7 +79,9 @@ When a model is trained enough it could detect objects under most lightning cond
 Full research: [link](https://drive.google.com/open?id=12p6QPxUbTrzQYzzVN6vqTBdBXSvQSkHi)
 
 ### Hardware
-For maximum speed while still maintaining a certain level of accuracy, a device with a dedicated GPU is highly advised. For example, a Raspberry Pi 3B is able to fulfill this requirement, as it contains both a CPU and GPU. If the budget is sufficient, an Nvidia Jetson platform is also very useful, given that is has support for CUDA.
+For best compatibility using a x86 or x64 PC with Linux or Window is recommended.
+
+For maximum speed while still maintaining a certain level of accuracy and low power usage, a device with a dedicated GPU is highly advised. For example, a Raspberry Pi 3B is able to fulfill this requirement, as it contains both a CPU and GPU. If the budget is sufficient, an Nvidia Jetson platform is also very useful, given that is has support for CUDA.
 
 ### Software 
 We require that you to install OpenCV 3.4.1 and any version of OpenCV4Tegra.
