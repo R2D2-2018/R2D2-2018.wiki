@@ -22,6 +22,16 @@ It also needs an emergency stop for safety reasons.
 - uArm Swift Pro
 
 # Development Log
+## Sprint 2:
+We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
+
+The following user stories were planned for this sprint:
+- An interface function for resetting the arm.
+- We will be able to accept a 3D coordinate or action, this will be stored.
+- Create an interface function for determining the right G-Code for the desired movement or action.
+- Sending data to the uArm using the UART protocol.
+We succesfully implemented all 4 of these features.
+
 ## Sprint 1:
 We made a setup for the code. Created a RobotArm class, a Settings class and a Functions class. We wrote some code for the user stories and to ensure that HWLIB is working in the Development Environment. Aside from that, we also made a class diagram of the current code.
 
