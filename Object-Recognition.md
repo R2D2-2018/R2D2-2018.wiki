@@ -54,18 +54,18 @@ We also ensured that the next team could easily get the module up and running wh
 
 The extended and reformatted class diagrams can be found [here](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
 
-###Sneak peak:
+### Sneak peak:
 The current commit in the feature branch contains the basic code which enables the user to detect and compute descriptors and match them into a list. This match list however cannot be visualized (yet).    
 
-##Sprint 3, team 6 (21-05-18 to 27-05-18)
+## Sprint 3, team 6 (21-05-18 to 27-05-18)
 When writing the code for the OpenCv HighGui abstraction module, we came across a pitfall. In order to use this HighGui module correctly it is required to take all the resources of the main thread. This is not uncommon for GUI libraries to do, because it is easier to implement. This does how every not neglect the fact that running any code in the library alongside the window, is not possible. OpenCv clearly mentions and recommends to **NOT** run the GUI inside another thread besides the main thread. There also many articles online like [this one](http://answers.opencv.org/question/88461/stdthread-imshow-no-windows-created/) which claim the same. 
 
 This recommendation mainly is given due to the fact that many people use basic multi-threading libraries like `<p.thread>` and expect for the code to "work it self out". This very dangerous and can have bad results to the stability of the code. To address this problem two solutions have been found.
 
-###Proper solution:
+### Proper solution:
 When doing some research, a good Queue based multi-threading library that integrates (and has been tested) named [TBB](https://www.theimpossiblecode.com/blog/faster-opencv-smiles-tbb/) has been found. This library is quite bare bones and difficult to use which caused me to put this option on hold for the next sprints. 
 
-##Temporary solution:
+### Temporary solution:
 It is also possible to just let these concurrent tasks to execute "serially" with the GUI. To achieve this i used the C++ library `<functional>` to create function container that can be filled with a function pointer or lambda. 
 
 With this temporary solution i managed to extend the capabilities of the library and allow a live video feed to be inserted and compared real-time _(within the time it takes to load the next frame)_ with a sample image        
