@@ -25,6 +25,9 @@ There is a limit to the number of attempts to find the frame header (start byte)
 The map class and its helper classes are added. The map class can be used to save the layout of the location (obstacles and walls). This is done by giving it the measured distance, the position and the rotation of the sensor.
 Here is the class diagram of all the classes involved:
 ![img](https://image.ibb.co/g2BrmT/Classdiagram1.png)
+## Sprint 3
+Unfortunately the board could not manage to check the slices in time, so there is no further progress made in terms of coding. However we reached out to the team that is responsible for path finding, and discussed a few things about the used map data types. They use a graph data type for their path finding algorithm to operate on. (This can be found here: https://github.com/R2D2-2018/PATHFINDING/blob/development/src/graph.hpp) We agreed that we will first try to convert the grid map into their format, and if it fails, they will redesign their algorithm to work with a grid.
+One important thing is, that there are limitations to the number of graph nodes that the algorithm can handle without becoming too slow to be usable. So a direct conversion from every grid point to a node is not the way to go. Instead, forming bigger regions by merging neighbor points, and then operate on those regions seems to be a viable solution to overcome efficiency problems.
 # Research Summary
 In our research we found that the best best way for scanning with a camera, is the combination of a distance measuring sensor like a lidair with a camera. What the right camera to use is, depends on distance of the area because for the fastest and most accurate results the minimal resolution is needed. With a triangulation calculation using the lidar data and the edge detection of the angle the dimensions of the area can be calculated. 
 
