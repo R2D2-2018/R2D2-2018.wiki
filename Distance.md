@@ -15,7 +15,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 - Connect the TX pin of the sensor to the RX1 pin of the arduino.
 - Connect the power pin of the sensor to the 5v of the arduino.
 - Connect the ground pin of the sensor to the ground of the arduino.
-[pin layout of the sensor](https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8)
+[pin layout of the sensor](http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx)
 
 ## Functionalities
 * Returns distance in CM
