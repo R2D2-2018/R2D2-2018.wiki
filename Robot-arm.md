@@ -16,7 +16,6 @@ It also needs an emergency stop for safety reasons.
 - Emergency stop
 
 ## Class diagram
-![Class diagram](https://image.ibb.co/jgPhbT/Class_Diagram.png)
 ![Class diagram](https://i.gyazo.com/ec3a41ed8919bdbc4334205fea2c2eb3.png)
 ## Required Hardware
 - uArm Swift Pro
