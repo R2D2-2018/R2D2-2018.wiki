@@ -35,6 +35,7 @@ The Filter class has only one function at the moment. This function will take th
 - We are now using the [Hardware UART library](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib) created by Wiebe. 
 - We can now properly detect the two start bytes. (0x59)
 - We can now get a distance value in centimers.
+- We also made a second brance todo some testing with other registers.
 
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
