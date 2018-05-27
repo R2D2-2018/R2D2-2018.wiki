@@ -1,18 +1,48 @@
 Trello link: https://trello.com/c/ckiZElea/65-pathfinding-module
 
 # Pathfinding
-This module will find a path from a start position to a destination position.
-Given a starting position, the destination and the roadmap, it will find a path from A to B.
-An extra parameter can be passed to determine whether the safest path or the fastest path should be chosen.
-This module should be able to recognize unaccessable spots on the roadmap and take this concept into consideration when calculating a path.
+This module is designed for pathfinding. A map is loaded into this module's own memory, the map is constructed using commands that link nodes together. Then an algorithm is selected via a command. Once these preconditions are set up correctly, a command can be run that contains a source and destination node. After the path has or hasn't been found, the information about the path is returned. Commands are sent via a library interface. This library interface turns the commands into I2C signals sent to a dedicated Arduino-based controller.
 
 ## Functionalities:
-- Load map into memory provided by an external source
-- Calculate path from source to destination
-- Select algorithm
+The functionalities of this module are expressed in commands that look much like function calls. In early stages of development these commands will be ran on the host machine. In further versions of these module it is gladly seen that these these commands will propagate into i2c commands that use a slave microcontroller to do the calculations.
+
+`calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId)`<br>
+Calculates a path from source to dest using algorithm
+
+`addNode(id: NodeId)`<br>
+Adds a node to the graph with id
+
+`removeNode(id: NodeId)`<br>
+Removes a node with id from the graph
+
+`addEdge(node0: NodeId, node1: NodeId)`<br>
+Adds a bidirectional edge between node 0 and node 1 in the graph
+
+`removeEdge(node0: NodeId, node1: NodeId)`<br>
+Removes an edge between node 0 and node 1 in the graph. Even if the edge is unidirectional.
+
+`addWeakEdge(node0: NodeId, node1: NodeId)`<br>
+Adds a weak/unidirectional edge from node 0 to node 1 in the graph
+
+`removeWeakEdge(node0: NodeId, node1: NodeId)`<br>
+Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge is bidirectional.
+
+> Note: these descriptions may not be corresponding on what the current status of the module is. It is advised to look at the Trello board for the most up-to-date status.
 
 ## Class Diagram
 ![Pathfinding Class Diagram](img/pathfinding-class-diagram.png)
+
+| Element       | Description   |
+| :-----------: |---------------|
+| Pathfinding Namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
+| Path Class | Currently this class is unimplemented. The purpose of this class will be to contain a list of nodes. The challenge of this class is that the length of the path found is variable. Which is why it is currently unimplemented. |
+| Graph Class | This is the internal component that holds a list of nodes and a list of edges. Nodes referred to via pointers and are not physically part of instances of this class. |
+| Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. |
+| PathfindingAlgorithm Interface | This is an interface with only a function declaration `findPath(begin: Node&, end: Node&, path: Node**, len: uint, travelled: uint*): SuccessState` Implementations of this interface must implement the findPath function in order to function correctly. |
+| AStar Class | Unimplemented |
+| BestFirstSearch Class | Unimplemented |
+| BreadthFirstSearch Class | Implemented and tested |
+| Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
 # Development Log
 
@@ -24,6 +54,10 @@ Completed cards:
 Completed cards:
 - [Node Datatype](https://trello.com/c/HhnOh1sm/14-vs1-node-datatype-3)
 - [BFS](https://trello.com/c/qzItScyp/33-vs1-breadth-first-search-algorithm-3)
+## Sprint 3:
+Completed cards:
+- [Library interface](https://trello.com/c/e6DtfMHJ/40-vs2-library-interface-1)
+- [Path Source Selection](https://trello.com/c/3pmoNwzl/34-vs2-path-source-selection-1)
 
 # Research Summary
 In our research we found that the best way of changing from 2d map without edges and waypoints to a map usable for a pathfinding algorithm. Is a polygonal map combined with edge movement. The best pathfinding algorithm to go from a single start waypoint to a single destination waypoint is the A* algorithm, because it finds the shortest path the quickest. If you want to go from a single starting waypoint to multiple destination waypoints Dijkstra should be used. Because it is faster for finding multiple paths to destinations.
