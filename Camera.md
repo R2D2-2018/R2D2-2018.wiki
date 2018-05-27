@@ -2,9 +2,41 @@ Trello link: https://trello.com/c/oz1JZAKU/68-camera
 
 Drive link:  https://drive.google.com/open?id=1TplZiOqZuZE6w5JjpI51hNo5luRDwqzc
 
+DataShee link: https://www.voti.nl/docs/OV7670.pdf
+
 # Module
+
+sensor:    arduino Due:
+
+VDD--------3.3v
+
+GND--------GND
+
+HREF-------pin 10
+
+PCLK-------pin 11
+
+XCLK-------DAC1 with pullDown resitor of 200 ohm
+
+D0-D7------from pin 1 (D0) until 8(D7)   
+
+RESET------3.3v
+
+PWDN-------GND
+
 ## Description
-The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: quality, size and the amount of pictures taken per second. The camera has to have different modes for night and day.
+The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: quality, size and the amount of pictures taken per second. The camera has to have different modes for night and day. 
+
+## reading data
+the camera has 10.5MHZ clock input from the due and the due polls two signals from the camera. The HREF will rise when the camera start with sending 1 horizontal line and will fall when it finished the line. The PLCK will fall when it`s sending 1 byte. in short: the due needs do read the data when the HREF is high and poll a byte when the PLCK is low.
+The camera sends 1 byte parallel through D0-D7 at every falling edge of the PLCK
+
+## YCbCR
+by default the camera sends it`s data in the YCbCr422 format. the YCbCr422 containts 3 channel: red, blue and the grayscale channel. 2 pixel share one red and blue channel but every pixel has his own Grayscale channel.
+the camera sends its data in this order:
+channel blue 0,Gray scale Channel 0,channel red 0, Gray scale Channel 1,channel blue 2, Gray scale Channel 3
+
+
 ## Functionalities
 The module should be able to control the following things:
 - Image quality
@@ -15,7 +47,7 @@ and its output should be as followed:
 - Digital image from the current view
 
 ## Required Hardware
-* ov5670 
+* OV7670 (kiet)
 
 # Development Log
 ### Sprint 1
@@ -31,8 +63,10 @@ This sprint was used to setup the class sturcture and implementation for a the m
 
 ## Sprint 3(team 5)
 In this sprint we worked on getting an image from the OV7670. We decided that a YCbCr class was needed because this is the format the OV7670 uses. This is implemented with a possibility to convert this to a greyscale image. An implementation for the operator<< is made so that any image can be send to the cout. Each type of pixel should have it's own implementation for the <<operator. In this sprint it is only implemented so that a greyscale image can be send to the hwlib::cout.
-
-
+the OV7670 class has also been made what can capture one line of pixels and put it in an array but there was some trouble reading the senor data from the camera. the clocks from the camera are not working fine. The clock signal are connected to an oscilloscope but the didn`t apear i clear signal. there was only noise. also with cout on the arduino due the signals didn`t change.
+![](https://imgur.com/RgPRg6N.png)
+![](https://imgur.com/Ij4e2hh.png)
+![](https://i.imgur.com/ekEUuWQ.png)
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 
@@ -43,3 +77,6 @@ All of the camera modules researched in our scope returned bit arrays back and a
 ## Advice
 Following the advice, a newer CSI camera sensor would be recommended. the OV5640 sensor in our case. It is highly flexible in terms of quality control and framerate. A cheaper alternative would be the OV7670 which has a set frame rate and quality output that would suffice for most standard applications. It is also recommended to start within the default parameters of video, which is 30fps or 60fps and a decent quality (720p for 30fps, VGA for 60fps) and to build around the subject/context you're trying to record.
 There were unfortunately no specific day/night functionality within the cameras based on the research.
+
+source:
+http://embeddedprogrammer.blogspot.nl/2012/07/hacking-ov7670-camera-module-sccb-cheat.html
