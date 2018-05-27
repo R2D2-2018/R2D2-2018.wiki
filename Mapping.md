@@ -2,9 +2,16 @@ Trello link: https://trello.com/c/bw7AYhT7/66-mapping
 
 # Mapping
 ## Description
-Using a camera and computer vision to map a indoor space. The robot will detect walls and possible obstructions and will transfer the data of the space to a map.
+Using a lidar sensor to map a indoor space. The robot will map a given location by moving around, stopping at different points and rotating around its lidar sensor while measuring the distance in every direction. Based on this data, a 2D grid map of the location will be generated, that can be converted to a graph data type that is used by path finding.
+
+A location cannot be mapped from a single point of view, so the robot needs to be able to move around. This can be achieved using the moving platform module. When the robot is in a given position, it also needs to be able to rotate its sensor around. This can be done using a servo motor, since it is essential to know the exact angle of rotation. Furthermore, interfacing with the sensor itself is also required. This library will be provided by the team that works on the module distance measurement (this is team 5 at the moment, but it can change later). Since are also using a lidar sensor, there is no need to write two independent libraries for the same purpose. 
+So the robot knows its position in the room, its rotation, and the rotation of its sensor. Based on that information, and the measures distance, a 2D grid map can be created. After the process is finished, the map can be converted into other formats used by different modules, such as path finding.
 
 ## Functionalities
+* The robot can move around in order to map, and it knows its exact location (moving platform).
+* The robot can rotate around its sensor in order to take measurements over 360 degrees.
+* The robot reads out the sensor data, and creates a 2D map of it.
+* The map can be converted into a graph format used by path finding.
 
 ## Required Hardware
 Hardware: TFMini Micro LIDAR
