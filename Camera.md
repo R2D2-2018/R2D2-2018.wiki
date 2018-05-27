@@ -29,6 +29,10 @@ https://drive.google.com/file/d/13pGeTbq63rpR53Yi0toKnh9oDpiKbDjs/view?usp=shari
 This sprint was used to setup the class sturcture and implementation for a the mock camera. This camera can be used for test when a camera is needed but the hardware is not available. An image consists of either GreyscalePixels or ColorPixels. The mock camera returns a color or greyscale image. A new class that extends the Camera class should be made for the real implementation of the camera. 
 ![Class diagram](https://i.imgur.com/S7ywbwr.png)
 
+## Sprint 3(team 5)
+In this sprint we worked on getting an image from the OV7670. We decided that a YCbCr class was needed because this is the format the OV7670 uses. This is implemented with a possibility to convert this to a greyscale image. An implementation for the operator<< is made so that any image can be send to the cout. Each type of pixel should have it's own implementation for the <<operator. In this sprint it is only implemented so that a greyscale image can be send to the hwlib::cout.
+
+
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 
