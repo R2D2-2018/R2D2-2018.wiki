@@ -31,11 +31,11 @@ commSerial.setSerialPort(&Serial); to commSerial.setSerialPort(&Serial2); .
 ```
 - Receiving strings which are send from the uArm. It was a difficult task to determine where the received string would end (character to be found: \n), while maintaining a receive buffer. Further parsing has to be done to extract data like the claw position, or return for example the current firmware version.
 
-Also, the existing class diagram was modified significantly to make a better integration with the UART library:
-
-(PASTE IMAGE)
-
 We still aren't able to receive the claw position. Also, we aren't able to determine if an item has been grabbed or released. These subjects should be extensively developed in further sprints.
+
+To finish, the existing class diagram was modified significantly to make a better integration with the UART library:
+
+![](https://i.imgur.com/idYudDR.png)
  
 ## Sprint 2, team 6 (14-5-18 to 18-5-18)
 In the second sprint, we made the UART communication library. With the use of the dedicated UART controller, it is possible to achieve a baudrate of 115200 bits per second. We looked at the option of using a bit banged solution. The problem with this solution is that it is to slow. 
