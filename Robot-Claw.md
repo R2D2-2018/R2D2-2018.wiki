@@ -15,6 +15,28 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 # Development Log
 ## Current state
 
+## Sprint 3, team 6 (21-5-18 to 25-5-18)
+In the third sprint, the UART communication library was intergrated as a composition within the existing software/class architecture created in the first sprint. A lot of testing and troubleshooting was done to fix various problems, such as:
+- Enabling the second serial port on the uArm Swift Pro was a rather complicated process, involving to send a command from a other client (like a PC), a modified firmware was flashed (created by Jeroen).
+Guideline creating a modified firmware:
+```
+If it’s not convenient for your project, please try to modify the source code following the
+steps below:
+1. Download the Arduino source file in Github.
+2. Find the file named uArmSerial.cpp and modify the code in line 16 from _serial=&serial; to
+_serial=&serial2; .
+3. Find the file named uArmService.cpp and modify the code in line 693 from
+commSerial.setSerialPort(&Serial); to commSerial.setSerialPort(&Serial2); .
+4. Rebuild the files and download the code to uArm.
+```
+- Receiving strings which are send from the uArm. It was a difficult task to determine where the received string would end (character to be found: \n), while maintaining a receive buffer. Further parsing has to be done to extract data like the claw position, or return for example the current firmware version.
+
+Also, the existing class diagram was modified significantly to make a better integration with the UART library:
+
+(PASTE IMAGE)
+
+We still aren't able to receive the claw position. Also, we aren't able to determine if an item has been grabbed or released. These subjects should be extensively developed in further sprints.
+ 
 ## Sprint 2, team 6 (14-5-18 to 18-5-18)
 In the second sprint, we made the UART communication library. With the use of the dedicated UART controller, it is possible to achieve a baudrate of 115200 bits per second. We looked at the option of using a bit banged solution. The problem with this solution is that it is to slow. 
 We decided to use a Gcode parser. The Uarm uses Gcode commands for the various function of the arm and gripper. For the gripper, there are two commands: open/close and the status of the gripper. In the Gcode command open/close, it is possible to switch between a zero and a one. This is implemented in the open en close function in the ```Claw``` class. With the status command, it's possible to receive the state of the gripper. You will receive: ```0``` for stop, ```1``` for working or ```2``` for grabbing things. This will be implemented in the next sprint.
