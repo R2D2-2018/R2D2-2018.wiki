@@ -31,6 +31,14 @@ Completed cards:
 Note:
 Waiting for motor module for the implementation of movement. (again)
 
+## Sprint 3
+initial and class diagrams
+
+Completed cards:
+- 
+
+Note:
+Waiting for motor module for the implementation of movement. (again) (again)
 
 ## Configuration
 For a small platform, two small motors (i.e. servo, stepper or DC motor) should be enough. When wanting a bigger platform that could support more weight we recommend using four omni-directional wheels, with four wheel drive. By using separate motors to control the individual wheels the platform will become more agile and could turn 360 degrees. To ensure stability ball casters should be used to evenly distribute the weight.
