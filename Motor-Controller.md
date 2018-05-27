@@ -6,11 +6,17 @@ Trello link: https://trello.com/c/oA6qrFln/61-motor-controller
 ## Functionalities
 
 ## Required Hardware
+Arduino due
 
 # Development Log
 ## Sprint 1 (team 4)
 The module can switch between stepper and DC interfaces, but the actual controllers of those interfaces are not implemented yet. Currently the interface can only be switched once via console. After selecting the interface it will be displayed via the console.
 The [development](https://github.com/R2D2-2018/MOTOR_CONTROLLER/tree/development) branch is the most up-to-date branch.
+## Sprint 3 (team 4)
+This sprint the [VS1 slice](https://trello.com/c/95m3Fa1v/16-vs1-vertical-slice) was implemented, this slice currently is not yet approved by the board and could still change.
+Two extra member attributes where added to the MotorInterface class, one for the motor rotation direction and the other for the motor rotation speed. Both attributes come with a getter and a setter. The setter for motor speed only allows values between 0 - 100. The motor control is mocked by outputting the values to console.
+The main contains code for setting the interface and speed and direction.
+A new motor need to be ordered because the team member that owned it no longer works for the company.
 
 # Research Summary
 
