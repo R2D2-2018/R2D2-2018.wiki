@@ -32,7 +32,7 @@ Note:
 Waiting for motor module for the implementation of movement. (again)
 
 ## Sprint 3
-initial and class diagrams
+initial and [Class diagrams](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
 
 Completed cards:
 - 
