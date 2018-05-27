@@ -23,7 +23,7 @@ This is the current class diagram:
 
 ![](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/2b8db7220971f17f03c0b52687884555/class_diagram.jpg)
 
-
-
+### Sprint3
+This sprint the vertical slices were not approved in time so there has not been much work done. Build files and .vscode files were removed from the repo, and some operators for the Vector3D type were added. Other than that work has been done on the branch feature-accept_and_store_multiple_previous_positions.
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
