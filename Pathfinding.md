@@ -24,7 +24,7 @@ Adds a weak/unidirectional edge from node 0 to node 1 in the graph
 `removeWeakEdge(node0: NodeId, node1: NodeId)`<br>
 Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge is bidirectional.
 
-> Note: these descriptions may not be corresponding on what the current status of the module is. It is advised to look at the Trello board for the most up-to-date status. [Trello board](https://trello.com/b/yCMu2Ihi/pathfinding-module)
+> Note: these descriptions may not correspond to what the current status of the module is. It is advised to look at the Trello board for the most up-to-date status. [Trello board](https://trello.com/b/yCMu2Ihi/pathfinding-module)
 
 ## Class Diagram
 ![Pathfinding Class Diagram](img/pathfinding-class-diagram.png)
