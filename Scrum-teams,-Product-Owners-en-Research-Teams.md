@@ -3,7 +3,7 @@
 - Nick B
 - Julian
 - Niels
-- Gregory
+- ~~Gregory~~
 
 # Scrum Masters
 
@@ -18,7 +18,7 @@
 # Teams
 **Team 2**: ~~Eelke~~, Roxanne, Joost, Quinten, ~~Urwien~~, Niels,  ~~Esmee~~, Renske, *Michel*
 
-**Team 3**: Stein, Laurens, Maarten, Bendegúz, Gregory, Olivier, *Nick G*
+**Team 3**: Stein, Laurens, Maarten, Bendegúz, ~~Gregory~~, Olivier, *Nick G*
 
 **Team 4**: Daniel, *Jasper*, Max, ~~Timo~~, Diego, Nick S, Nick B, ~~Henrike~~
 
