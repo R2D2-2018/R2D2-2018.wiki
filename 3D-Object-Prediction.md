@@ -25,5 +25,6 @@ This is the current class diagram:
 
 ### Sprint3
 This sprint the vertical slices were not approved in time so there has not been much work done. Build files and .vscode files were removed from the repo, and some operators for the Vector3D type were added. Other than that work has been done on the branch feature-accept_and_store_multiple_previous_positions.
+We also made the other features even though the first one branch was not yet approved because of some personal errors in the tests. We also decided to drop the feature to accept multiple objects and handle them the same time. To do this the user can create multiple instances of the ObjectTrajectoryPredictor and use several of them.
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
