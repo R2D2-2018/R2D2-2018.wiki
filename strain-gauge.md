@@ -11,13 +11,13 @@ The module should be calibrated. The module needs a calibration function to set 
 
 # Development Log
 
-## Sprint 1
+## Sprint 1/2
 A strain gauge class has been set up, containing five functions: readSensor(), filterReadings(), convertVoltagetoResistance(int voltage), convertResistanceToX(int resistance).
 These functions currently do little to nothing, but they contain a general description of their supposed workings. The convert functions also currently take a parameter, but these will most likely become member variables. Functions like readSensor() and filterReadings also may become private, they would only be run internally.
 This is the current class diagram:
 ![Strain gauge class diagram](https://i.imgur.com/mJrNkzN.png)
 
-## Sprint 2
+## Sprint 3
 It is now possible to measure the voltage a strain gauge, which can then be used to calculate the resistance and therefore the strain. The structure of the class has changed quite a bit, and can be found below.
 Most functions work properly, only the calibrate() function is still empty.
 
