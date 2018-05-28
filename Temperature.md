@@ -27,6 +27,14 @@ The slice has been wrapped up on friday and all of its intended functionality ha
 
 It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
 
+## Sprint 3
+- [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
+
+Based on feedback of a pull request from the development to master, the module folder itself has been adjusted. the previously written code has also been edited to conform code standards [>pull request<](https://github.com/R2D2-2018/TEMPERATURE/pull/2). An updated class diagram and electrical schematic were in the works, but it is still in a research state right now, as the DHT22 sensor requires a bit more finesse then initially thought.
+We've also looked at module to module communication for the DHT22 sensor. We've right now decided on an i2c connection, but will remain relatively flexible until the leads and other teams of bigger modules decide on theirs so that we can easily allow them to connect to them. The i2c decision is also based on the linker module.
+
+We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
+
 # Research Summary
 There were four sensor candidates.
 
