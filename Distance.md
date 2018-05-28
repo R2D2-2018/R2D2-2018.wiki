@@ -26,7 +26,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 * Arduino Due
 
 # Development Log
-## Sprint 1
+## Sprint 1 and 2
 We have worked on the structure and layout of our classes, this resulted in three seperate classes (UARTprotocol, LiDAR and Filter). Which functionality each class provides, has been defined below.
 
 ### UARTprotocol
@@ -36,7 +36,7 @@ The LiDAR class right now has functions that uses the UARTprotocol class to retu
 ### Filter
 The Filter class has only one function at the moment. This function will take the median value of a couple of measurements to filter out any wrong measurements. In following sprints we would like to implement more complex filters like the Kalman algorithm.
 
-## Sprint 2
+## Sprint 3
 In this sprint we wanted to get more functionality out of the empty functions in the Lidar class. But because of a dission the board we had to implement a class/lib made by an other project member. So this was our pre priority of this sprint. Here are the points we worked on this sprint:
 - We stopped working on our own UARTprotocol class and removed it entirely.
 - We are now using the [Hardware UART library](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib) created by Wiebe. 
