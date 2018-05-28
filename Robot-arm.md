@@ -41,6 +41,7 @@ The following user stories were planned for this sprint:
 - Configuring the motor speed.
 - Pass coordinates.
 - Print coordinates.
+
 We succesfully implemented all 3 of these features.
 
 # Research Summary
