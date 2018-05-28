@@ -1,6 +1,3 @@
-Trello link: https://trello.com/c/ckiZElea/65-pathfinding-module
-
-# Pathfinding
 This module is designed for pathfinding. A map is loaded into this module's own memory, the map is constructed using commands that link nodes together. Then an algorithm is selected via a command. Once these preconditions are set up correctly, a command can be run that contains a source and destination node. After the path has or hasn't been found, the information about the path is returned. Commands are sent via a library interface. This library interface turns the commands into I2C signals sent to a dedicated Arduino-based controller.
 
 ## Functionalities:
@@ -27,7 +24,7 @@ Adds a weak/unidirectional edge from node 0 to node 1 in the graph
 `removeWeakEdge(node0: NodeId, node1: NodeId)`<br>
 Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge is bidirectional.
 
-> Note: these descriptions may not be corresponding on what the current status of the module is. It is advised to look at the Trello board for the most up-to-date status.
+> Note: these descriptions may not be corresponding on what the current status of the module is. It is advised to look at the Trello board for the most up-to-date status. [Trello board](https://trello.com/b/yCMu2Ihi/pathfinding-module)
 
 ## Class Diagram
 ![Pathfinding Class Diagram](img/pathfinding-class-diagram.png)
