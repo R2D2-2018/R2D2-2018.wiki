@@ -12,6 +12,8 @@ Each of these values can have their own getter and setter.
 - Get current time on RTC module.
 - Set time on RTC module to desired time.
 - Compare two timestamps.
+- Get total time in seconds, zero being 0:0:0, January first, 00.
+- Subtraction between two RTCTime structs.
 
 ## Required Hardware
 - DS3231
@@ -23,9 +25,14 @@ Made the basis for communication between the RTC module and the arduino which ha
 A struct has been made called _RTCTime_ which for now is just a container for a single timestamp.  
 And also functions that are needed for converting between decimal and [decimal coded binary](https://en.wikipedia.org/wiki/Binary-coded_decimal) has been made.  
 The names of the struct/class/functions are not the greatest and could use a better, more descriptive name.
+
 ## Sprint 2 - Team 4:
 This sprint was mostly spent on making sure everything is up to the right standards.  
 Basic compare operators between two RTCTime structs have been added. (<, >, <=, >=, ==)
+
+## Sprint 3 - Team 4:
+Made a way to get the total amount of seconds from a RTCTime struct. Zero is 0:0:0, January first, 00.  
+Using these total seconds, the minus operator was implemented which will return the difference between two structs in seconds.
 
 # Research Summary
 There is no “best” method to measure and keep time synchronized. Each method has its advantages and disadvantages. These advantages and disadvantages makes one method more suitable than the other, depending on the implementation. Defining the right method for the implementation is important.
