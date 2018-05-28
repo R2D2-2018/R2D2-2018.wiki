@@ -29,6 +29,7 @@ The following user stories were planned for this sprint:
 - We will be able to accept a 3D coordinate or action, this will be stored.
 - Create an interface function for determining the right G-Code for the desired movement or action.
 - Sending data to the uArm using the UART protocol.
+
 We succesfully implemented all 4 of these features.
 
 ## Sprint 1:
