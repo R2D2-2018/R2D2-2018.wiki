@@ -17,7 +17,7 @@ The following link shows an image of the hardware set-up of the module with the 
 
 # Development Log
 
-## Sprint 1/2
+## Sprint 1/2/3
 - Base repository has been created.
 
 ### Slice 1
@@ -28,7 +28,15 @@ The first two sprints are described as one, as they are done by the same group. 
 The chosen sensor for the navigation is a MPU9250, which is represented as a class. Slice 1 is finished and the results are seen in the UML and the development branch of the module. The code currently consists of an abstract interface and returns a vector as dummy starting coordinate.
 ![](https://i.imgur.com/ikBUihE.png)
 
+### Slice 2
+[Vertical slice 2](https://trello.com/c/fcLwPy7y/13-vs2-abstract-sensor-path-class) 
+
+In this slice we have connected the MPU9250 to the arduino, and can read and print the data. All of the sensor data can be requested individually in (X,Y,Z) format.
+
+It is also possible to add and remove locations from a path using uart.
+
 # Research Summary
+
 In our research we found that the best way for locating a robot on a map in a larger room, is using triangulation with leds. You should use triangulation combined with the time difference of arrival method to calculate the location of the robot. Because triangulation has a high accuracy of an accuracy below 15 centimeters, it would be sufficient enough to determine the destination. Odometry is also a viable choice but gets less accurate the longer you use it so this method is only advised in smaller areas.
 
 The ANN method can be used to generate the angels the robot needs to drive. This method can’t be used if the area can change. If changes to the area can occoure ANFIS or MANFIS can be used. 
