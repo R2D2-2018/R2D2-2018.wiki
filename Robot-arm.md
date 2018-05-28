@@ -23,7 +23,7 @@ It also needs an emergency stop for safety reasons.
 - Some connector cables male>female
 
 # Development Log
-## Sprint 2:
+## Sprint 3:
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
 
 The following user stories were planned for this sprint:
@@ -34,7 +34,7 @@ The following user stories were planned for this sprint:
 
 We succesfully implemented all 4 of these features.
 
-## Sprint 1:
+## Sprint 1 + 2:
 We made a setup for the code. Created a RobotArm class, a Settings class and a Functions class. We wrote some code for the user stories and to ensure that HWLIB is working in the Development Environment. Aside from that, we also made a class diagram of the current code.
 
 The following user stories were planned for this sprint:
