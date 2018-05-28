@@ -6,7 +6,7 @@ This module is designed for pathfinding. A map is loaded into this module's own 
 ## Functionalities:
 The functionalities of this module are expressed in commands that look much like function calls. In early stages of development these commands will be ran on the host machine. In further versions of these module it is gladly seen that these these commands will propagate into i2c commands that use a slave microcontroller to do the calculations.
 
-`calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId)`<br>
+`calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId): Path`<br>
 Calculates a path from source to dest using algorithm
 
 `addNode(id: NodeId)`<br>
