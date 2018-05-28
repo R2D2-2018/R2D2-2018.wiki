@@ -19,6 +19,8 @@ It also needs an emergency stop for safety reasons.
 ![Class diagram](https://i.gyazo.com/ec3a41ed8919bdbc4334205fea2c2eb3.png)
 ## Required Hardware
 - uArm Swift Pro
+- Arduino due
+- Some connector cables male>female
 
 # Development Log
 ## Sprint 2:
