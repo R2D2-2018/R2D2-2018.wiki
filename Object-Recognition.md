@@ -68,7 +68,9 @@ When doing some research, a good Queue based multi-threading library that integr
 ### Temporary solution:
 It is also possible to just let these concurrent tasks to execute "serially" with the GUI. To achieve this i used the C++ library `<functional>` to create function container that can be filled with a function pointer or lambda. 
 
-With this temporary solution i managed to extend the capabilities of the library and allow a live video feed to be inserted and compared real-time _(within the time it takes to load the next frame)_ with a sample image        
+With this temporary solution i managed to extend the capabilities of the library and allow a live video feed to be inserted and compared real-time _(within the time it takes to load the next frame)_ with a sample image.
+
+Furthermore, when trying to properly build the project with CMake, we came across a platitude of difficulties pertaining to the inclusion of OpenCV. I (Dylan) spent the majority of the previous week implementing OpenCV-inclusion properly in CMakeLists.txt, Sources.cmake, BuildModule.cmake and TestModule.cmake. This meant properly including OpenCV as fetched from the $PATH variable and making it compatible with every build environment path theoretically possible. This also meant calling the function target_link_libraries after the creation of both the build executable and the unit test main. As such, the build environment now works properly (save for Travis CLI) using the Cmake files I uploaded to the git, assuming the paths of all inclusions are the same. As for Travis CLI, the entire script requires us to first install the 10+ GB of OpenCV files properly before including them, so in order for me to get this to work properly I will discuss this issue with my team's lead, in hopes of having a properly working travis.yml-file in the repository as soon as possible.
 
 # Research Summary
 ### Method
