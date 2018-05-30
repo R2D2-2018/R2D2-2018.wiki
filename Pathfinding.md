@@ -1,7 +1,7 @@
 This module is designed for pathfinding. A map is loaded into this module's own memory, the map is constructed using commands that link nodes together. Then an algorithm is selected via a command. Once these preconditions are set up correctly, a command can be run that contains a source and destination node. After the path has or hasn't been found, the information about the path is returned. Commands are sent via a library interface. This library interface turns the commands into I2C signals sent to a dedicated Arduino-based controller.
 
 ## Functionalities
-The functionalities of this module are expressed in commands that look much like function calls. In early stages of development these commands will be ran on the host machine. In further versions of these module it is gladly seen that these these commands will propagate into i2c commands that use a slave microcontroller to do the calculations.
+The functionalities of this module are expressed in commands that look much like function calls. In early stages of development these commands will be ran on the host machine. In further versions of these module it is gladly seen that these these commands will propagate into I2C commands that use a slave microcontroller to do the calculations.
 
 `calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId): Path`<br>
 Calculates a path from source to dest using algorithm
