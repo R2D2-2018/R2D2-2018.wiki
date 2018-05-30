@@ -41,6 +41,16 @@ Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge 
 | BreadthFirstSearch Class | Implemented and tested |
 | Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
+## Notable Internal Functionality
+### Nodes
+Nodes are the backbone of pathfinding. In this module it is decided to use nodes, graphs and proven algorithms to run onto these graphs. In the current implementation, nodes have a reference to an external array of edges, which are located in dynamically allocated memory. Edges internally are nothing more than a `Node*`. Which allows for much simplicity. When enough nodes are chained together, a network will start to exist, called a graph.
+
+### Object Pool
+> Object Pool is not yet modeled into the class diagram
+
+The object pool is a data structure that, in a way, tries to allow dynamic memory allocation within really limited parts of the memory. Since it is discouraged to use dynamic memory in embedded environments because it is inherently unstable and when a device runs for years, it may cause crashes sooner or later. This datatype is a much more managed way of allocating dynamic memory and is deemed to be much more reliable. The data that is hosted in this pool is meant to be information-only, which means no technical data, like return addresses or branch-influencing variables.<br>
+The true purpose of the object pool inside the pathfinding module is to hold arrays of edges of nodes. Since a node has references to other nodes in the form of edges. Edges are required to be dynamically allocated since it is not known at compile time how many edges a node may have, or even how many nodes there are. 
+
 # Development Log
 
 ## Sprint 1
