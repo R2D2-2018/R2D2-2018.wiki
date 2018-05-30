@@ -1,6 +1,6 @@
 This module is designed for pathfinding. A map is loaded into this module's own memory, the map is constructed using commands that link nodes together. Then an algorithm is selected via a command. Once these preconditions are set up correctly, a command can be run that contains a source and destination node. After the path has or hasn't been found, the information about the path is returned. Commands are sent via a library interface. This library interface turns the commands into I2C signals sent to a dedicated Arduino-based controller.
 
-## Functionalities:
+## Functionalities
 The functionalities of this module are expressed in commands that look much like function calls. In early stages of development these commands will be ran on the host machine. In further versions of these module it is gladly seen that these these commands will propagate into i2c commands that use a slave microcontroller to do the calculations.
 
 `calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId): Path`<br>
@@ -47,11 +47,11 @@ Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge 
 Completed cards:
 - [Created classes](https://trello.com/c/qenioaMD/8-create-mock-classes)
 - [Programmable map](https://trello.com/c/HhnOh1sm/14-programming-a-map)
-## Sprint 2:
+## Sprint 2
 Completed cards:
 - [Node Datatype](https://trello.com/c/HhnOh1sm/14-vs1-node-datatype-3)
 - [BFS](https://trello.com/c/qzItScyp/33-vs1-breadth-first-search-algorithm-3)
-## Sprint 3:
+## Sprint 3
 Completed cards:
 - [Library interface](https://trello.com/c/e6DtfMHJ/40-vs2-library-interface-1)
 - [Path Source Selection](https://trello.com/c/3pmoNwzl/34-vs2-path-source-selection-1)
