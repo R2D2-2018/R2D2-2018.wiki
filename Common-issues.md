@@ -98,6 +98,18 @@ Code:
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 ***
 
+***
+<br>**Platform**: Windows
+<br>**Category**:
+<br>**Error message**: process_begin: CreateProcess(NULL, stty 1200 -F /dev/COM3, ...) failed.
+<br>**Description**:
+<br>**Solution**:
+1. Replace {build-environment}\toolchain\targets\arm32\cm3\atmel\sam3x\sam3x8e\flashscripts\arduino_due.cmake with [arduino_due.cmake](https://pastebin.com/HA5w2tj1)
+2. Clean the build/ directory in your module (remove all files, not make clean)
+3. Run `cmake .. -G"Unix Makefiles"` in build/
+4. Replace .vscode/tasks.json with [tasks.json](https://pastebin.com/tbsXUcNd)
+***
+
 # Travis
 
 <br>**Platform**: Windows
