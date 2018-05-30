@@ -88,17 +88,6 @@ After executing this command, try to run the `make` command again.
 <br>**Solution**: Update the defines for your platform in [c_cpp_properties.json](https://github.com/R2D2-2018/R2D2-2018/wiki/c_cpp_properties.json) (located in your .vscode folder in the module). *Note*: if you are missing the defines it could be that you are missing other settings.
 ***
 
-# C++
-<br>**Platform**: Linux(Ubuntu)
-<br>**Category**: C++
-<br>**Error message**: undefined reference to symbol 'pthread_create@@GLIBC_2.2.5'
-<br>**Description**: Using <thread> or <p.treath> library of c++ will result in a error
-<br>**Solution**: Ensure this code is present somewhere at the beginning at the file "CmakeList.txt". This is to ensure the library will work correctly with the build environment 
-Code:
-SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
-***
-
-***
 <br>**Platform**: Windows
 <br>**Category**:
 <br>**Error message**: process_begin: CreateProcess(NULL, stty 1200 -F /dev/COM3, ...) failed.
@@ -108,6 +97,16 @@ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 2. Clean the build/ directory in your module (remove all files, not make clean)
 3. Run `cmake .. -G"Unix Makefiles"` in build/
 4. Replace .vscode/tasks.json with [tasks.json](https://pastebin.com/tbsXUcNd)
+***
+
+# C++
+<br>**Platform**: Linux(Ubuntu)
+<br>**Category**: C++
+<br>**Error message**: undefined reference to symbol 'pthread_create@@GLIBC_2.2.5'
+<br>**Description**: Using <thread> or <p.treath> library of c++ will result in a error
+<br>**Solution**: Ensure this code is present somewhere at the beginning at the file "CmakeList.txt". This is to ensure the library will work correctly with the build environment 
+Code:
+SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 ***
 
 # Travis
