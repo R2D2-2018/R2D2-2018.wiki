@@ -9,7 +9,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 ## Class diagram
 [Classdiagram](https://drive.google.com/open?id=15Hq-cBu5QKjwJ1aAEYhN4dhJd7eS9TYm)
 
-![Pathfinding Class Diagram](https://ibb.co/dxwNVy)
+![](https://www.mupload.nl/db/i0y9u3)
 
 ## Set up
 - Connect the RX pin of the sensor to the TX1 pin of the arduino.
