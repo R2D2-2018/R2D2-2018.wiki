@@ -9,6 +9,9 @@ The module is able to predict the position of an object traversing a nonlinear p
 
 ## Required Hardware
 
+## Class diagram
+
+
 # Development Log
 ### Sprint 1 (Team 4)
 Sprint 1 was a shorter sprint. Two classes have been made (Calculations and ObjectTrajectoryPredictor), due to different branches. They serve the same purpose and should be merged into a single object in a future sprint. The following functionalities have been added:
