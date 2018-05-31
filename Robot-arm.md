@@ -21,6 +21,11 @@ It also needs an emergency stop for safety reasons.
 - Arduino due
 - Some connector cables male>female
 
+## Connections
+- Arduino TX1(18) -> uArm RX2(D17)
+- Arduino RX1(19) -> uArm TX2)(D16)
+- Arduino GND -> uArm GND
+
 # Development Log
 ## Sprint 3:
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
