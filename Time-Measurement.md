@@ -7,6 +7,7 @@ The time will automatically start when power is applied, so you don't have to wo
 The RTCTime struct can be used to get and/or set the time.  
 This struct contains a value for each time measurement the RTC module can hold, so seconds, minutes, hours, day of the week, day of the month, month and year.  
 Each of these values can have their own getter and setter.  
+![](https://i.imgur.com/6LrTPnD.png)
 
 ## Functionalities
 - Get current time on RTC module.
@@ -14,6 +15,7 @@ Each of these values can have their own getter and setter.
 - Compare two timestamps.
 - Get total time in seconds, zero being 0:0:0, January first, 00.
 - Subtraction between two RTCTime structs.
+- set and clear an alarm.
 
 ## Required Hardware
 - DS3231
@@ -33,6 +35,9 @@ Basic compare operators between two RTCTime structs have been added. (<, >, <=, 
 ## Sprint 3 - Team 4:
 Made a way to get the total amount of seconds from a RTCTime struct. Zero is 0:0:0, January first, 00.  
 Using these total seconds, the minus operator was implemented which will return the difference between two structs in seconds.
+
+## Sprint 4 - Team 4:
+Added the ability to save a RTCTime struct as an alarm. A boolean variable is used to know whether the alarm is running or not.
 
 # Research Summary
 There is no “best” method to measure and keep time synchronized. Each method has its advantages and disadvantages. These advantages and disadvantages makes one method more suitable than the other, depending on the implementation. Defining the right method for the implementation is important.
