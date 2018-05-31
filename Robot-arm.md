@@ -13,7 +13,6 @@ It also needs an emergency stop for safety reasons.
 - Move in 3 dimensions
 - Move to a 3D coordinate location
 - Move at a custom speed
-- Emergency stop
 
 ## Class diagram
 ![Class diagram](https://i.gyazo.com/ec3a41ed8919bdbc4334205fea2c2eb3.png)
