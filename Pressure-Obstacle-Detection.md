@@ -28,7 +28,6 @@ This module enables detecting objects in the near range of the system. Objects s
 
 * [Class Diagram (Google Drive)](https://drive.google.com/file/d/1K3EhlNaQTtionNa-iSVZ28KFa3e1Gwoc/view?usp=sharing)
 * [Vertical Slice (Trello)](https://trello.com/c/6cAb7BBT)
-file:///root/Downloads/Obstacle_Detection_CD.png
 
 Due to some technical issues the development of code on this module started late in the first sprint. Because of having the same scrum team and developer, sprint 1 and 2 will be documented in one section.
 
