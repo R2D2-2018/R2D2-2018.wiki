@@ -5,7 +5,7 @@ Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
 # Module
 ## Description
 This module is a robot arm which is able to move in 3 dimensions.  
-It should be able to move the arm to a certain 3D coordinate location with a 3D coordinate rotation at a custom speed.  
+It should be able to move the arm to a certain 3D coordinate location with a 3D coordinate rotation at a custom speed. This settings are written in a G-Code. G-Code is the language for giving coordinates and a speed to a machine, so it able to move there.
 It also needs an emergency stop for safety reasons.
 
 
