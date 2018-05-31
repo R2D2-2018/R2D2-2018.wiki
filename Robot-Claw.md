@@ -12,11 +12,10 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 - uArm Swift Pro
 - uArm metallic gripper accessory
 
-# Class Diagram
-![](https://i.imgur.com/idYudDR.png)
-
 # Development Log
 ## Current state
+
+## Sprint 4, team 6 (28-05-18 to 01-06-18
 
 ## Sprint 3, team 6 (21-5-18 to 25-5-18)
 In the third sprint, the UART communication library was intergrated as a composition within the existing software/class architecture created in the first sprint. A lot of testing and troubleshooting was done to fix various problems, such as:
@@ -24,7 +23,7 @@ In the third sprint, the UART communication library was intergrated as a composi
 Guideline creating a modified firmware:
 ```
 If it’s not convenient for your project, please try to modify the source code following the
-steps below (handed by uArm):
+steps below:
 1. Download the Arduino source file in Github.
 2. Find the file named uArmSerial.cpp and modify the code in line 16 from _serial=&serial; to
 _serial=&serial2; .
