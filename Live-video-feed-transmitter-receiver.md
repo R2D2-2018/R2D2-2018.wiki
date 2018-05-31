@@ -2,15 +2,21 @@ Trello link: https://trello.com/c/ZH084nOr/94-live-video-feed-transmitter-and-re
 
 # Module
 ## Description
-This module can be used for sending and receiving live video feed.  
-The live video feed module uses the output from the camera module as an input. Using an encoder (which will encode the video data according to the used protocol) and decoder it will sent the data from the camera module between devices.
-  
-Additionally, it will also need an interface to display the received content.
+The live video feed module is a cross-platform module used for the transmission and reception of live video data. This module uses the output image of any camera, encodes this image into a bitstream and transmits the bitstream to an external device. Once the bitstream arrives at the external device, the data will be decoded and displayed.
 
-Source: Trello
+Suggestions:
+- H.264 for the encoding and decoding of image frames. A very common codec capable of reducing the size of the video feed data by up to 50%.
+- Sockets with UDP multicast for the transmission and reception of the live video feed. Using UDP multicast enables transmission to multiple devices simultaneously.
+
 ## Functionalities
+- Encoding of the output image of any camera into a bitstream.
+- Live transmission of a bitstream.
+- Live reception of a bitstream.
+- Decoding of a bitstream back into an image.
+- Display of the live video feed.
 
 ## Required Hardware
+None
 
 # Development Log
 ## Sprint 1
