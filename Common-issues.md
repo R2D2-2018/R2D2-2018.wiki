@@ -111,8 +111,14 @@ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 
 # Travis
 
-<br>**Platform**: Windows
-<br>**Category**: Travis
+<br>**Platform**: Travis
+<br>**Category**: Continuous Integration
 <br>**Error message**: g++: error: unrecognized command line option ‘-std=c++14’
 <br>**Description**: build error that causes travis to decline the commit (example: [link to failed commit](https://travis-ci.org/R2D2-2018/TEMPERATURE/builds/383140035?utm_source=github_status&utm_medium=notification))
 <br>**Solution**: Update your [.travis.yml](https://github.com/R2D2-2018/Build-environment/blob/development/modules/template-arduino/.travis.yml) file in the module folder
+
+<br>**Platform**: Travis
+<br>**Category**: Continuous Integration
+<br>**Error message**: fatal error: hwlib.hpp: No such file or directory
+<br>**Description**: The git clone is not recursive so the submodule hwlib is not cloned.
+<br>**Solution**: Update your [.fetch-build-environment.sh](https://github.com/R2D2-2018/Build-environment/blob/master/modules/template-arduino/.fetch-build-environment.sh) file in the module folder
