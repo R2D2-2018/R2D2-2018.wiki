@@ -41,6 +41,12 @@ UML class diagram of the current classes:
 
 ![](https://i.imgur.com/9QRiDgN.png)
 
+## Scrum sprint 3:
+Working on the SPI bus has brought up the conclusion that the SPI bus it too unreliable for usage in this module.
+The vertical slice has been scraped in favor of researching a more usable bus. 
+
+After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
+
 # Research Summary
 
 Wireless communication in general is not the most reliable way of communicating; however, it does allow for much more mobile applications when compared to wired communication. Using an experiment we determined the fastest way for performing wireless data communication, while maintaining full data integrity. We tested Wi-Fi and Bluetooth. We had originally planned to test Zigbee, which proved to be impossible given our circumstances. (refer to section 5.4 of the research document for more information.)
