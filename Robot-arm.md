@@ -27,6 +27,14 @@ It also needs an emergency stop for safety reasons.
 - Arduino GND -> uArm GND
 
 # Development Log
+## Sprint 4:
+This sprint we worked on creating a char array containing variables for sending to the robot arm. We are now able to send coordinates to the move function and let the move function make the correct g-code. Also is it possible to send actions to the robot arm, like resetting the position.
+
+The following user stories were planned for this sprint:
+- Determine G-Codes for desired actions
+- Sending variable coordinates to the uArm
+- Sending variable actions to the uArm
+
 ## Sprint 3:
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
 
