@@ -28,7 +28,7 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
  
 ## Required Hardware
 - PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
-- Nvidea Jetson Tx2 (only if realtime performance is required)
+- Nvidea Jetson Tx2 (only if greater realtime performance is required)
 
 ## Class Diagram 
 This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1StqCMzL9fePivfWq_FG06tWSqC5Uggon) 
@@ -71,6 +71,16 @@ It is also possible to just let these concurrent tasks to execute "serially" wit
 With this temporary solution i managed to extend the capabilities of the library and allow a live video feed to be inserted and compared real-time _(within the time it takes to load the next frame)_ with a sample image.
 
 Furthermore, when trying to properly build the project with CMake, we came across a platitude of difficulties pertaining to the inclusion of OpenCV. I (Dylan) spent the majority of the previous week implementing OpenCV-inclusion properly in CMakeLists.txt, Sources.cmake, BuildModule.cmake and TestModule.cmake. This meant properly including OpenCV as fetched from the $PATH variable and making it compatible with every build environment path theoretically possible. This also meant calling the function target_link_libraries after the creation of both the build executable and the unit test main. As such, the build environment now works properly (save for Travis CLI) using the Cmake files I uploaded to the git, assuming the paths of all inclusions are the same. As for Travis CLI, the entire script requires us to first install the 10+ GB of OpenCV files properly before including them, so in order for me to get this to work properly I will discuss this issue with my team's lead, in hopes of having a properly working travis.yml-file in the repository as soon as possible.
+
+## Sprint 4, team 6 (28-05-18 till 03-06-18)
+
+During the fourth sprint we were finally able to fully integrate OpenCV into the build environment. This meant that all scripts now function properly, all includes are correct and Travis correctly downloads, installs and builds OpenCV before building our project. To accomplish this, I (Dylan) have edited the following files:
+* CMakeLists.txt
+* Sources.cmake
+* TestModule.cmake
+* BuildModule.cmake
+* Travis.yml
+In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
 
 # Research Summary
 ### Method
