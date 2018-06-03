@@ -24,7 +24,7 @@ In the fourth sprint, we have researched methods to further improve the reliabil
 - Open
 - Grabbed object
 
-We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [concept](http://google.com) to be able to detect these objects.
+We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [concept](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw#sprint-4---improved-claw-object-detection) to be able to detect these objects.
 
 ## Sprint 3, team 6 (21-5-18 to 25-5-18)
 In the third sprint, the UART communication library was intergrated as a composition within the existing software/class architecture created in the first sprint. A lot of testing and troubleshooting was done to fix various problems, such as:
