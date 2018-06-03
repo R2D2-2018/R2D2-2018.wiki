@@ -10,7 +10,7 @@ The module is able to predict the position of an object traversing a nonlinear p
 ## Required Hardware
 
 ## Class diagram
-![](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/5a04159636829243e7336ab2a9524b43/classdiagram.jpg)
+![](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/d18b701d8de6aee09b9c396c6241d4ba/classdiagram.jpg)
 
 # Development Log
 ### Sprint 1 (Team 4)
