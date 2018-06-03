@@ -41,6 +41,7 @@ Using these total seconds, the minus operator was implemented which will return 
 ## Sprint 4 - Team 4:
 Added the ability to save a RTCTime struct as an alarm. A boolean variable is used to know whether the alarm is running or not.
 Also added a timer, which when set will save the current time on the RTC module. This time can then be compared later with the current time to measure the elapsed time.
+Operators to do basic math have been implemented. You can now use the +, -, += and -= operator for two RTCTime structs.
 
 # Research Summary
 There is no “best” method to measure and keep time synchronized. Each method has its advantages and disadvantages. These advantages and disadvantages makes one method more suitable than the other, depending on the implementation. Defining the right method for the implementation is important.
