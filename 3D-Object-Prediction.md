@@ -32,6 +32,7 @@ We also made the other features even though the first one branch was not yet app
 
 ### Sprint4 (Team 4)
 In this sprint the interface of the module has changed. The module is now interacted with by inserting samples, from which the user can get the speed, and predict positions. Currently the module can hold 10 samples at a time.
+ObjectTrajectoryPredictor can now also hold data for more than a single object, as the sample data is now stored in a class ObjectData.
 
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
