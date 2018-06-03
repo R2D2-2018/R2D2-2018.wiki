@@ -18,11 +18,13 @@ This module measures distance to an object. Using a sender to send a signal and 
 [pin layout of the ultrasonic sensor](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
 
 ## Functionalities
-* Returns distance in CM
+* Returns distance in CM and inches
+* Option to chose which sensor is used
 * Filter distance values by getting a median
 
 ## Required Hardware
-* TF Mini LiDAR (one is owned from Ruben)
+* TF Mini LiDAR (owned by Ruben)
+* HC - SR04 (owned by Kiet)
 * Arduino Due
 
 # Development Log
@@ -45,7 +47,8 @@ In this sprint we wanted to get more functionality out of the empty functions in
 
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
-* https://www.google.nl/search?q=tf+mini+lidar+datasheet&oq=tf&aqs=chrome.0.35i39j69i57j69i59j0l3.27330j0j7&sourceid=chrome&ie=UTF-8
+* https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
+* http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx
 
 # Research Summary
 
