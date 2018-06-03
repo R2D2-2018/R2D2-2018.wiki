@@ -4,30 +4,34 @@ Trello card (project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-
 
 # Module
 ## Description
-This module enables detecting objects in the near range of the system. Objects should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are not parts of this module.
+This module enables detecting obstacles in the near range of the system. Obstacles should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are no parts of this module.
 
 **Input**
-* Sensors
-* Range of checking
+* Distance in cm to nearest obstacle for warning to be set (integer)
 
 **Output**
-* Warning (hit, detection)
-* (optional) coordinate of impact
+* Warning state (boolean)
+* Distance to nearest obstacle in cm (integer)
+* Pressure sensor state (boolean)
 
 ## Functionalities
 * Detect objects touching the system (pressure)
 * Detect objects within a short range of the system, and the distance to these objects
 * Send out a warning signal when an object is too close to or touching the system
 ## Required Hardware
-* Distance sensor (tbd)
-* Pressure sensor (tbd)
+* Ultrasonic Distance Sensor: HC-SRO4
+* Pressure Sensor: button (may be flex sensor in the future)
+
+# Class Diagram
+Updated 3-6-2018
+
+![](https://i.imgur.com/9Ldyx9j.png)
 
 # Development Log
 
 ## Sprint 1+2
 
-* [Class Diagram (Google Drive)](https://drive.google.com/file/d/1K3EhlNaQTtionNa-iSVZ28KFa3e1Gwoc/view?usp=sharing)
-* [Vertical Slice (Trello)](https://trello.com/c/6cAb7BBT)
+* Vertical Slice: [Trello](https://trello.com/c/6cAb7BBT)
 
 Due to some technical issues the development of code on this module started late in the first sprint. Because of having the same scrum team and developer, sprint 1 and 2 will be documented in one section.
 
@@ -35,7 +39,23 @@ During this time a class structure has been created for the Pressure and Distanc
 
 ## Sprint 3
 
+* Vertical Slice: [Trello](https://trello.com/c/iRs98uCv)
+
+In this sprint, the distance sensor interface was created. The module is able to measure the distance to the nearest obstacle. The distance is returned a an integer by the function. So far, this is printed on the serial bus.
+
+Unfortunately, technical issues prevented Catch tests to be written. There needed to be a way to simulate hardware (pin_in, pin_out) which was existent but not working properly. Thus, the vertical slice could not be delivered yet.
+
 ## Sprint 4
+
+* Vertical Slice: [Trello](https://trello.com/c/iRs98uCv)
+
+In this sprint, the vertical slice #2 is completed. Catch tests are written, documentation is improved, and a function is added to filter out wrong sensor measurements. Also, the distance update function is added to the warning function. Warnings can now be set and used correctly. This adds a great functionality: the user only has to set a warning edge value (the maximum distance to an obstacle) in centimeters and the getWarningState function will always return TRUE when an obstacle is within this range or touching the pressure sensor.
+
+The class ObstacleDetection is renamed to SensorInterface to clarify what it contains and does.
+
+An empty class called DataCommunication is added. This class will contain the necessary features for communication with other modules.
+
+Now the hardware and software is working internally, the module only needs to be soldered together and a data communication feature must be added to link this module to other modules.
 
 # Research Summary
 For the Pressure/Obstacle Detection module we researched what the most common methods of application were for electronic/robotic solutions. From that research we conclude the following advice:
