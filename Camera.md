@@ -67,6 +67,14 @@ the OV7670 class has also been made what can capture one line of pixels and put 
 ![](https://imgur.com/RgPRg6N.png)
 ![](https://imgur.com/Ij4e2hh.png)
 ![](https://i.imgur.com/ekEUuWQ.png)
+
+## Sprint4(team 5)
+This sprint we worked on writing the hardware interface for the OV7670. Due to some issues with the hardware we could not get a working product. The problem was that we could not get a signal from the PCLK pin. This pin determins when the individual data pins could be read, therfore it is not possible to read data from those pins. It is not possible to read a image from the sensor.
+
+This sprint we had some discussions with other teams that worked on other modules that can use a input image. They pointed out that they could not use a camera connected to the arduino and would rather have a cammera connected to the Raspberry Pi. This in combination with the OV7670 being a sensor that is dificult to use leads to our advice to use the Raspberry Pi camera module for the implementation of the camera module. 
+
+We did some research to the Raspberry Pi camera module. This module can be used in combination with opencv that the some other modules are using. This would lead to a camera module that is easier for the other modules to use than the OV7670. The Raspberry Pi camera module also has a higher quality the OV7670. The downside is that the price of the Raspberry Pi camera module is a lot higher then that of the OV7670. But we would suggest to use the Raspberry pi module for the implementation of this module.
+
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 
