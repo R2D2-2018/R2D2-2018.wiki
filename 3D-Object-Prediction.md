@@ -31,7 +31,7 @@ This sprint the vertical slices were not approved in time so there has not been 
 We also made the other features even though the first one branch was not yet approved because of some personal errors in the tests. We also decided to drop the feature to accept multiple objects and handle them the same time. To do this the user can create multiple instances of the ObjectTrajectoryPredictor and use several of them.
 
 ### Sprint4 (Team 4)
-In this sprint the interface of the module has changed. The module is now interacted with by inserting samples, from which the user can get the speed, and predict positions. Currently the module can hold 10 samples at a time.
+In this sprint the interface of the module has changed. The user can now interact with this module by inserting samples, from which the user can get the speed, and predict positions. Currently the module can hold 10 samples at a time.
 ObjectTrajectoryPredictor can now also hold data for more than a single object, as the sample data is now stored in a class ObjectData.
 
 # Research Summary
