@@ -14,6 +14,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 <a href="https://ibb.co/eCkpHd"><img src="https://preview.ibb.co/i3Eicd/Screenshot_1.png" alt="Screenshot_1" border="0"></a>
 
 [pin layout of the laser](http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx)
+
 [pin layout of the ultrasonic sensor](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
 
 ## Functionalities
