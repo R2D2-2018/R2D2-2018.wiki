@@ -79,6 +79,8 @@ FALSE -> No object detected
 | FALSE | FALSE      |    **NO** |
 | FALSE | TRUE | **YES** |
 
+### Fritzing sketch
+<img src="https://i.imgur.com/f15bEMo.png" width="600">
 
 # Research Summary
 Referenced chapters can be found in [this research paper.](https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
