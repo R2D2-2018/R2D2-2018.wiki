@@ -8,7 +8,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 
 ## Class diagram
 
-<a href="https://imgbb.com/"><img src="https://image.ibb.co/iXfTAy/Screenshot_2.png" alt="Screenshot_2" border="0"></a>
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/hNSySd/Class_diagram_distance.png" alt="Screenshot_2" border="0"></a>
 
 ## Set up
 <a href="https://ibb.co/eCkpHd"><img src="https://preview.ibb.co/i3Eicd/Screenshot_1.png" alt="Screenshot_1" border="0"></a>
@@ -19,7 +19,7 @@ This module measures distance to an object. Using a sender to send a signal and 
 
 ## Functionalities
 * Returns distance in CM and inches
-* Option to chose which sensor is used
+* Option to chose which sensor is used (HCSR04 Ultrasonic or TF MINI LiDAR sensor)
 * Filter distance values by getting a median
 
 ## Required Hardware
@@ -46,7 +46,7 @@ In this sprint we wanted to get more functionality out of the empty functions in
 - We can now get a distance value in centimers.
 
 ## Sprint 4
-We changed the class layout so a second sensor could be added to cover the first 30 cm of range the laser sensor can't do. There is an option to chose which sensor you want to use. We also can read the distance in inches and there is a new way to request the registers you want form the laser sensor which can be acessed with enums and bytes to tell which registers you want. Work has been done on making this function into a template function so the array is not a set size but the template is not fully functional yet.
+We changed the class layout to accomodate a second ultrasonic (HCSR04) sensor. We now have a class Distance which includes both the LIDARmini and HCSR04 class. A distance object can be constructed in three ways; with an ultrasonic object, a lidar object or both. Implementation for the HCSR04 sensor has been added. Calling the getDistance function the Distance class requires two parameters; a sensor type (automatic, ultrasonic or lidar) and a scale (centimeters or inches). Using the ultrasonic sensor type only uses the ultrasonic sensor, using the lidar sensor type only uses the lidar sensor and using the automatic type will use a combination of both. If the lidar sensor reads a distance less than 35 centimeters, it will switch to the ultrasonic sensor. There is a new way to request the registers you want from the laser sensor which can be accessed with enums and bytes to tell which registers you want. Work has been done on making this function into a template function so the array is not a set size but the template is not fully functional yet.
 
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
