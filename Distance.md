@@ -11,11 +11,10 @@ This module measures distance to an object. Using a sender to send a signal and 
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/b1Cwqy/Class_diagram_distance.png" alt="Class_diagram_distance" border="0"></a>
 
 ## Set up
-- Connect the RX pin of the sensor to the TX1 pin of the arduino.
-- Connect the TX pin of the sensor to the RX1 pin of the arduino.
-- Connect the power pin of the sensor to the 5v of the arduino.
-- Connect the ground pin of the sensor to the ground of the arduino.
-[pin layout of the sensor](http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx)
+<a href="https://ibb.co/eCkpHd"><img src="https://preview.ibb.co/i3Eicd/Screenshot_1.png" alt="Screenshot_1" border="0"></a>
+
+[pin layout of the laser](http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx)
+[pin layout of the ultrasonic sensor](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
 
 ## Functionalities
 * Returns distance in CM
