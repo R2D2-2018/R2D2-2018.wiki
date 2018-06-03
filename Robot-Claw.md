@@ -24,7 +24,7 @@ In the fourth sprint, we have researched methods to further improve the reliabil
 - Open
 - Grabbed object
 
-We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [proof of concept](http://google.com) to be able to detect these objects.
+We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [concept](http://google.com) to be able to detect these objects.
 
 ## Sprint 3, team 6 (21-5-18 to 25-5-18)
 In the third sprint, the UART communication library was intergrated as a composition within the existing software/class architecture created in the first sprint. A lot of testing and troubleshooting was done to fix various problems, such as:
@@ -56,6 +56,29 @@ In the first sprint we built a class architecture. We built three classes, The C
 Created the initial class architecture
 
 ![](https://i.imgur.com/LDu41Lt.png)
+
+# Concepts
+## Sprint 4 - Improved claw object detection
+To improve the precision of object detection within the claw, a concept was developed. The requirement of the concept is that we are able to detect objects smaller than two centimeters. 
+
+![](https://i.imgur.com/dbhsoQU.jpg)
+
+The proposed solution is to attach two jumper wires to both sides of the claw to act as a button. If the circuit is closed (the contacts touch each other), we will now that there isn't any (non-conductive) material in the claw and thus no object has been grabbed. If the circuit is open, we are certain that an object has been grabbed.
+Important to note is that the object detection provided by the claw interally will get higher priority. If the internal object detection of the uArm reports that an object has been grabbed, we **always** conclude that the object has been grabbed. Please refer to the table below for more information.
+
+### States
+
+TRUE -> Object detected
+
+FALSE -> No object detected
+
+| uArm internal detection         | Conductive button detection    | Object detected? |
+| ------------- |:-------------:| -----:|
+| TRUE      |  TRUE | **YES** |
+| TRUE      | FALSE      |   **YES** |
+| FALSE | FALSE      |    **NO** |
+| FALSE | TRUE | **YES** |
+
 
 # Research Summary
 Referenced chapters can be found in [this research paper.](https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
