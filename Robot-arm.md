@@ -15,7 +15,7 @@ It also needs an emergency stop for safety reasons.
 - Move at a custom speed
 
 ## Class diagram
-![Class diagram](https://i.gyazo.com/ec3a41ed8919bdbc4334205fea2c2eb3.png)
+![Class diagram](https://i.gyazo.com/04d1b790600b48f9ac637acadd893644.png)
 ## Required Hardware
 - uArm Swift Pro
 - Arduino due
