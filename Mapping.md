@@ -30,6 +30,7 @@ Unfortunately the board could not manage to check the slices in time, so there i
 One important thing is, that there are limitations to the number of graph nodes that the algorithm can handle without becoming too slow to be usable. So a direct conversion from every grid point to a node is not the way to go. Instead, forming bigger regions by merging neighbor points, and then operate on those regions seems to be a viable solution to overcome efficiency problems.
 ## Sprint 4
 In this sprint we worked on the map class, that has been redesigned quite a bit since the last sprint. Now it has almost all its functions fully implemented, and the strange bug with math.h is solved (by using another library instead.) The map function that is responsible for mapping the location from a single point of view, is added, and a dummy implementation of the function that converts the grid map to a graph has been made.
+![classdg4](https://image.ibb.co/ktLeiJ/Classdiagram1.png)
 
 Some of the classes wouldn't compile in the test environment, so they are not officially tested yet. (However they did just fine when used in the main project. This is definitely some issue with the test build environment.)
 ### What is left to do?
