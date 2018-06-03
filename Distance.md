@@ -45,6 +45,9 @@ In this sprint we wanted to get more functionality out of the empty functions in
 - We can now properly detect the two start bytes. (0x59)
 - We can now get a distance value in centimers.
 
+## Sprint 4
+We changed the class layout so a second sensor could be added to cover the first 30 cm of range the laser sensor can't do. There is an option to chose which sensor you want to use. We also can read the distance in inches and there is a new way to request the registers you want form the laser sensor which can be acessed with enums and bytes to tell which registers you want. Work has been done on making this function into a template function so the array is not a set size but the template is not fully functional yet.
+
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
 * https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
