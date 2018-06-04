@@ -41,6 +41,7 @@ Sprint 4:
 * Tests
 * Clean up code
 * Fixed Bluetooth inheritance issue
+* Updated class diagram
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
