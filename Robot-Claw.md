@@ -16,13 +16,17 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 ![](https://i.imgur.com/oxVHitF.png)
 
 # Development Log
-## Current state
 
 ## Sprint 4, team 6 (28-05-18 to 01-06-18)
 In the fourth sprint, we have researched methods to further improve the reliability of the gripper. As it turned out, the uArm Swift Pro claw enables the user to receive three position states of the claw:
 - Moving
 - Open
 - Grabbed object
+
+The Uarm and the arduino should be connected in the following way:
+Arduino TX1(18) -> uArm RX2(D17)
+Arduino RX1(19) -> uArm TX2)(D16)
+Arduino GND -> uArm GND
 
 We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [concept](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw#sprint-4---improved-claw-object-detection) to be able to detect these objects.
 
