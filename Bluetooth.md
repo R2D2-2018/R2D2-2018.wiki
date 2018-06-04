@@ -26,8 +26,24 @@ Sprint 1:
 * [Documentation](https://trello.com/c/Rp0fRRNS/12-doxygen-documentation)
 
 Sprint 2:
+* Fixed Bluetooth build environment 
+* Updated trello to the standard
+* Bluetooth interface class
+
+Sprint 3:
+* Extended Bluetooth interface and derived class
+* Updated trello to the new standard
+* Setup UART connection to Bluetooth chip
+* Fixed .gitignore
+
+Sprint 4:
+* Getting travis to work (incomplete)
+* Tests
+* Clean up code
+* Fixed Bluetooth inheritance issue
+
 # Research Summary
-This module allows for Bluetooth connectivity with third party devices. A developer utilising this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
+This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
 Bluetooth has a measured practical transfer rate of 30.50 kbps. 
 Furthermore, It has a practical range of 5 meters before losing signal. 
 One other conclusion we made, however, is that Bluetooth may use less power than Wi-Fi when used sporadically. The HC-05 ZS-040 Bluetooth module uses up to 40 mA, around 20 mA when in use and 3 mA when idle, which translates to 200 mW, 100 mW and 15 mW respectively, while the ESP-12S Wi-Fi module uses around 60 mA (200 mW) and approximately 20 mA (60 mW) when connected to an AP. Bluetooth Low-Energy mode, as the name implies, may use even less power so. 
