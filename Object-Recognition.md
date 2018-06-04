@@ -24,14 +24,15 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
 - Comparing features and descriptors from a live video feed with a sample image
     - Showing this live inside a window
 - Ability to run tasks along side video feed
-- Ability to change frame content with an inserted function  
+- Ability to change frame content with an inserted function 
+- Calculating Homograph matrix 
  
 ## Required Hardware
 - PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
 - Nvidea Jetson Tx2 (only if greater realtime performance is required)
 
 ## Class Diagram 
-This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1StqCMzL9fePivfWq_FG06tWSqC5Uggon) 
+This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1nuZ6DfSztIkhYvd8pzGA3oSvWwHZDH1K) 
 ![inital class diagram](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png)
 
 # Development Log
@@ -81,6 +82,9 @@ During the fourth sprint we were finally able to fully integrate OpenCV into the
 * BuildModule.cmake
 * Travis.yml
 In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
+
+We further managed to calculate the [homograph](https://en.wikipedia.org/wiki/Homography_(computer_vision)) matrix of an object by first detecting it and then applying a algorithm to find [this](https://docs.opencv.org/3.4.1/d9/dab/tutorial_homography.html). There were many complications and errors which occurred. If you get an error like "floating-point-exception-core-dump",
+this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times 
 
 # Research Summary
 ### Method
