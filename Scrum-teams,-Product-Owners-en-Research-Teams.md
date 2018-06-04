@@ -28,6 +28,7 @@
 
 # Product owners of the sprints
 |Module| Sprint # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 
+|------|----------|---|---|---|---|---|---|---|---|
 |Pressure/obs. det.| | | | | | | | | |
 |Temperature| | | | | | | | | |
 |Navigation| | | | | | | | | |
