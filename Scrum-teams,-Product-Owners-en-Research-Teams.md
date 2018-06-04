@@ -27,7 +27,7 @@
 **Team 6**: ~~Bart~~, Arsalan, Willem, Wiebe, Dylan, Julian, *Sam*
 
 # Product owners per sprint
-|Module            |R.T.| Sprint #: 1 | 2   | 3   | 4   |   5 | 6   | 7   | 8   | 
+|Module            |R.T.| Sprint # 1 | 2   | 3   | 4   |   5 | 6   | 7   | 8   | 
 |------------------|:--:|:-----------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Pressure/obs. det.|1   |2            |2  |2  |2  |5  |  |  |  |
 |Temperature       |3   |2            |2  |2  |2  |5  |  |  |  |
