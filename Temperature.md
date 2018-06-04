@@ -35,6 +35,16 @@ We've also looked at module to module communication for the DHT22 sensor. We've 
 
 We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
 
+## Sprint 4
+- [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
+- [Pull Request dht-read-function to Development](https://github.com/R2D2-2018/TEMPERATURE/pull/4)
+
+![](https://i.imgur.com/13vZTuu.jpg)
+
+This week the basic functionality of the DHT class has been finished and (close to) wrapped up. previously thought I would have to do some extra coding to convert the raw bytes to a proper int, but this seemed to be resolved with the DHT11 using only the sum of 2 bytes to create a new byte that displays the temperature as is (using uint8_t[8] arrays).
+
+Unfortunately slice 3 has not yet been made, but the most logical way forward is a cleaner one-wire transmission (perhaps in a seperate class) and allowing the code to work around different DHT versions.
+
 # Research Summary
 There were four sensor candidates.
 
