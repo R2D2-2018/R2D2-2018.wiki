@@ -11,8 +11,50 @@ The communication of data between one hardware component and another hardware co
 Source: Trello
 
 ## Functionalities
+**I2C on the Arduino Due:**
 
-To be filled in.
+
+
+**I2C on the ESP32:**
+* **Master and slave mode**: 
+  * When creating an I2cEsp object you have the option to set the operation mode to master. It is slave by default. Code for the master and the slave are separated from each other.
+  * Master object : `I2cEsp master(sda, scl, portNum, true);`
+  * Slave object : `I2cEsp slave(sda, scl, portNum);`
+* **Read**:
+  * An I2cEsp object can use the read() function to read data from the connected device(s). 
+  * Data is saved to the dataBuffer when in slave mode.
+  * Data is saved to rxBuffer when operating in master mode.
+* **Write**:
+  * An I2cEsp object can use the write() function to write data to the connected device(s).
+  * Data is put in the dataBuffer when in slave mode.
+  * Data is put in the txBuffer when in master mode.
+  * Example: `master.write(master.getRxBuffer(), master.getRwBufferLength());`
+    * The master writes the contents of it's receive buffer.
+  * Example: `slave.write(data);`
+    * The slave writes the contents of `data` into it's dataBuffer. The master can then read this.
+* **print buffer contents**:
+  * Using the printBuffer() function an I2cEsp object can print out the contents of a buffer.
+  * Example: `master.printBuffer(master.getTxBuffer(), master.getRwBufferLength());`
+  * Example: `slave.printBuffer(slave.getDataBuffer(), size);`
+  * The I2cEsp class has getters for the data, transmission and receiving buffers, as well as the rwBufferLength member variable.
+
+Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
+* masterAndSlave: master and slave mode on the same device
+* master: master mode on one device
+* slave: slave mode on the other device
+
+**Examples Pin assignment:**
+* Master:
+  * sda: GPIO 18
+  * scl: GPIO 19
+* Slave:
+  * sda: GPIO 25
+  * scl: GPIO 26
+
+**Examples Pin connections:**
+* Connect GPIO 18 with GPIO 25
+* Connect GPIO 19 with GPIO 26
+* no need to add external pull-up resistors, driver will enable internal pull-up resistors.
 
 ## Required Hardware
 
@@ -50,51 +92,10 @@ After researching for a while, the I2C bus has been selected for usage in the mo
 ## Scrum sprint 4:
 We have been working on implementing an I2C class for both the Arduino and the ESP32.
 
-### I2C on the Arduino
+an I2C class has been written in `src/I2C.hpp` for I2C communication on the Arduino Due. I2C objects are able to read a single byte, or multiple bytes, and write data from/to device(s) on the I2C bus. The Hwlib library is used for pin assignment. Since it's I2C the required pins are SDA for data and SCL for the serial clock.
 
-### I2C on the ESP32
-An I2cEsp class has been written in `ESP/I2C_ESP32/main/I2C_ESP.hpp` for communication between ESP-WROOM-32 modules. In theory other modules will be compatible as long as they speak I2C to the ESP, but this has not been tested (yet).
-
-Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
-* masterAndSlave: master and slave mode on the same device
-* master: master mode on one device
-* slave: slave mode on the other device
-
-**Examples Pin assignment:**
-* Master:
-  * sda: GPIO 18
-  * scl: GPIO 19
-* Slave:
-  * sda: GPIO 25
-  * scl: GPIO 26
-
-**Examples Pin connections:**
-* Connect GPIO 18 with GPIO 25
-* Connect GPIO 19 with GPIO 26
-* no need to add external pull-up resistors, driver will enable internal pull-up resistors.
-
-**I2cEsp class Features:**
-* **Master and slave mode**: 
-  * When creating an I2cEsp object you have the option to set the operation mode to master. It is slave by default. Code for the master and the slave are separated from each other.
-  * Master object : `I2cEsp master(sda, scl, portNum, true);`
-  * Slave object : `I2cEsp slave(sda, scl, portNum);`
-* **Read**:
-  * An I2cEsp object can use the read() function to read data from the connected device(s). 
-  * Data is saved to the dataBuffer when in slave mode.
-  * Data is saved to rxBuffer when operating in master mode.
-* **Write**:
-  * An I2cEsp object can use the write() function to write data to the connected device(s).
-  * Data is put in the dataBuffer when in slave mode.
-  * Data is put in the txBuffer when in master mode.
-  * Example: `master.write(master.getRxBuffer(), master.getRwBufferLength());`
-    * The master writes the contents of it's receive buffer.
-  * Example: `slave.write(data);`
-    * The slave writes the contents of `data` into it's dataBuffer. The master can then read this.
-* **print buffer contents**:
-  * Using the printBuffer() function an I2cEsp object can print out the contents of a buffer.
-  * Example: `master.printBuffer(master.getTxBuffer(), master.getRwBufferLength());`
-  * Example: `slave.printBuffer(slave.getDataBuffer(), size);`
-  * The I2cEsp class has getters for the data, transmission and receiving buffers, as well as the rwBufferLength member variable.
+An I2cEsp class has been written in `ESP/I2C_ESP32/main/I2C_ESP.hpp` for I2C communication on the ESP-WROOM-32. I2cEsp objects are also capable of reading and writing from/to device(s) using the I2C protocol. The ESP32 IDF I2C driver is used for pin assignment and general hardware configuration for the ESP-WROOM-32. It too requires two pins; one for the SDA and one for the SCL.
+For more information regarding the functionality of the I2cEsp class you can read 'Functionalities'.
 
 UML class diagram of current classes:
 
