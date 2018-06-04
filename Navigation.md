@@ -44,6 +44,14 @@ This slice was about reading and callibrating the data of (almost all) the senso
 
 There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
 
+### Examples pin assignment:
+As seen in the image under **Required Hardware**;
+
+* Sda: GPIO 20
+* Scl: GPIO 21
+* Vcc: 3.3 V
+* Gnd: Gnd
+
 For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-callibration-complete).
 
 # Research Summary
