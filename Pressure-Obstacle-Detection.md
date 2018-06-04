@@ -67,6 +67,8 @@ The class ObstacleDetection is renamed to SensorInterface to clarify what it con
 
 An empty class called DataCommunication is added. This class will contain the necessary features for communication with other modules.
 
+In main.cpp a simple demo is written. An instance of SensorInterface is made with hwlib::target pins as parameters. The setWarningState is set to 20cm and getWarningState is called. With the correct hardware set-up (see [Hardware Setup](https://github.com/R2D2-2018/R2D2-2018/wiki/Pressure-Obstacle-Detection#hardware-set-up)) the warning state will be printed continuously, being 1 when the pressure button is pressed or the distance sensor measures an obstacle within the predefined distance (20 cm).
+
 Now the hardware and software is working internally, the module only needs to be soldered together and a data communication feature must be added to link this module to other modules.
 
 # Research Summary
