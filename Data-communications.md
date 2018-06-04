@@ -96,7 +96,7 @@ We have been working on implementing an I2C class for both the Arduino and the E
 
 an I2C class has been written in `src/I2C.hpp` for I2C communication on the Arduino Due. I2C objects are able to read a single byte, or multiple bytes, and write data from/to device(s) on the I2C bus. The Hwlib library is used for pin assignment. Since it's I2C the required pins are SDA for data and SCL for the serial clock.
 
-An I2cEsp class has been written in `ESP/I2C_ESP32/main/I2C_ESP.hpp` for I2C communication on the ESP-WROOM-32. I2cEsp objects are also capable of reading and writing from/to device(s) using the I2C protocol. The ESP32 IDF I2C driver is used for pin assignment and general hardware configuration for the ESP-WROOM-32. It too requires two pins; one for the SDA and one for the SCL.
+An I2cEsp class has been written in `ESP/I2C_ESP32/main/I2C_ESP.hpp` for I2C communication on the ESP-WROOM-32. I2cEsp objects are also capable of reading and writing from/to device(s) using the I2C protocol. The ESP32 IDF I2C driver is used for pin assignment and general hardware configuration for the ESP-WROOM-32. It requires two pins; one for the SDA and one for the SCL.
 For more information regarding the functionality of the I2cEsp class you can read 'Functionalities'.
 
 UML class diagram of current classes:
