@@ -38,7 +38,7 @@ It is also possible to add and remove locations from a path using uart.
 ## Sprint 4
 
 ### Slice 3
-[Link to slice](https://trello.com/c/S1rU2vir/20-vs3-mpu-calibration)
+[* Link to slice](https://trello.com/c/S1rU2vir/20-vs3-mpu-calibration)
 
 This slice was about reading and callibrating the data of (almost all) the sensors of the MPU9250. For the magnetometer and accelerometer functions have been added, so they can be callibrated to remove false readings from the sensors. For these sensors, the starting point/position can be saved and used for further navigation. 
 
