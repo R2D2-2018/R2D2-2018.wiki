@@ -20,8 +20,11 @@ None
 
 # Development Log
 ## Sprint 1
-We created the repository and made a start with the code. We created a base64 class, it contains the code that will encode binary data. This will convert 3 bits into 4 bits, which will come down to 24 bits in chunks of 6 bits. 24 bits in 3 chunks of 8 bits, will for example change to 4 chunks of 6 bits.
+Due to the problems with this module, sprint 1 started in week 4.
 
+We've researched live video streaming codecs and network programming because the R.T. was unable to finish their research. Sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, a class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to fully implement all dummy classes and methods. 
+
+The class diagram and the idea behind it can be found [here](https://trello.com/c/pZk8NYM2).
 
 # Research Summary
 The chart below shows all gathered data for face recognition tested on different bit rates. It can been seen that the average performance is best at 1000 kbps and slightly decreases at 3000 and 7000 kbps. This is because of deficiencies in the face recognition algorithm that tests the performance.
