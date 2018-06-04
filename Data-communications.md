@@ -98,7 +98,7 @@ Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
 
 UML class diagram of current classes:
 
-![](https://i.imgur.com/ts0oAkh.png)
+![](https://i.imgur.com/0OABhs4.png)
 
 # Research Summary
 
