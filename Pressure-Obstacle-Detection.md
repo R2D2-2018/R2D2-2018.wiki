@@ -35,6 +35,10 @@ The Ultrasonic sensor must be connected VCC -> 5V, GND -> GND, and the Trigger a
 
 The button simulating the pressure sensor is connected to 5V on one side, and to a ground and a digital pin on the other side. This digital pin is also defined in the main.cpp file.
 
+# Module Overlap
+
+The module has some overlap with the Distance module because the HC-SR04 Ultrasonic Distance sensor is also integrated in that module. This was badly announced and implemented much later than in this module, however it might be more fitting for the Distance module. Currently, both implementations will continue to exist, but later in the project when linking the modules one implementation might change to working with the Distance module's functions.
+
 # Development Log
 
 ## Sprint 1+2
