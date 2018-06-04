@@ -45,6 +45,16 @@ This week the basic functionality of the DHT class has been finished and (close 
 
 Unfortunately slice 3 has not yet been made, but the most logical way forward is a cleaner one-wire transmission (perhaps in a seperate class) and allowing the code to work around different DHT versions.
 
+Setup guide:
+1. Clone code into module map
+1.1 Change the .bat files if you are not using Unix makefiles (same goes for build folder)
+2. Connect the DHT11 sensor pins, from left to right, like so: V3.3, Pin A3, GND
+2.1 Set up a DHT sensor like so: 
+> auto pin = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+> DHT dht = DHT(pin, 11);
+3. Run the Run task
+4. Environment temperature should be shown in the terminal at 2 second intervals.
+
 # Research Summary
 There were four sensor candidates.
 
