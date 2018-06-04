@@ -48,8 +48,8 @@ There have been functions added that convert the data from each sensor to a valu
 
 As seen in the image under **Required Hardware**;
 
-* Sda: GPIO 20
-* Scl: GPIO 21
+* Sda: GPIO 20 (sda)
+* Scl: GPIO 21 (scl)
 * Vcc: 3.3 V
 * Gnd: Gnd
 
