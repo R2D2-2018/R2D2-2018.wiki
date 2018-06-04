@@ -2,12 +2,21 @@ Trello link: https://trello.com/c/Yd1kgHsg/73-time-measurement
 
 # Time measurement
 ## Description
-The time is tracked using a RTC module, for now this is only tested with the DS3231.  
-The time will automatically start when power is applied, so you don't have to worry about that.  
-The RTCTime struct can be used to get and/or set the time.  
-This struct contains a value for each time measurement the RTC module can hold, so seconds, minutes, hours, day of the week, day of the month, month and year.  
-Each of these values can have their own getter and setter.  
-You are also able to set alarms and timers.
+This module consists of two main parts: The TimeManager class and the RTCTime struct.  
+The TimeManager class is used for controlling the RTC unit. For now this is only tested with the DS3231 RTC.  
+The RTCTime struct is a struct that can hold a timestamp which then can be used for the TimeManager or just to do some local math with time.  
+The struct can hold 7 date and time values: seconds, minutes, hours, day of the week, day of the month, month and year. These are also the values that the DS3231 supports.  
+The struct can be set using two different methods.
+- The first is setting each value to your desired value using their own setter or use the set() function which can set all 7 values at once.
+- The seconds is by setting the total amount of seconds that have elapsed since that start date, kind of like Unix time or Epoch. In this case the start date is 1st of January, 00.
+The second method is more useful in the case of delta between two timestamps.
+
+You can also do some basic comparisons and math between two RTCTime structs.  
+The following operators have been implemented: ==, >, <, >=, <=, +, -, += and -=.  
+When using + or -, the result will be a new struct with the desired output.
+
+The TimeManager class is also able to set an alarm and timer.
+
 ![Class diagram](https://i.imgur.com/RYr9qN1.png)
 
 ## Functionalities
@@ -15,7 +24,7 @@ You are also able to set alarms and timers.
 - Set time on RTC module to desired time.
 - Compare two timestamps.
 - Get total time in seconds, zero being 0:0:0, January first, 00.
-- Subtraction between two RTCTime structs.
+- Subtraction and addition between two RTCTime structs.
 - set and clear an alarm.
 - Set, reset and clear a timer.
 
