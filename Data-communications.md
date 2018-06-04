@@ -12,8 +12,10 @@ Source: Trello
 
 ## Functionalities
 **I2C on the Arduino Due:**
-
-
+* **Read**:
+  * An I2C object can use the read() functions to read a single byte or multiple bytes of data from the connected device(s).
+* **Write**:
+  * An I2C object can use the write() function to write data to connected devices.
 
 **I2C on the ESP32:**
 * **Master and slave mode**: 
