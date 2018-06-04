@@ -122,3 +122,11 @@ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 <br>**Error message**: fatal error: hwlib.hpp: No such file or directory
 <br>**Description**: The git clone is not recursive so the submodule hwlib is not cloned.
 <br>**Solution**: Update your [.fetch-build-environment.sh](https://github.com/R2D2-2018/Build-environment/blob/master/modules/template-arduino/.fetch-build-environment.sh) file in the module folder
+
+# Hwlib
+
+<br>**Platform**: Template-arduino
+<br>**Category**: Hwlib include error
+<br>**Error message**: hwlib.hpp not found
+<br>**Description**: Hwlib submodule is not pulled into ${build-environment}/libraries
+<br>**Solution**: Run `git submodule update --init --recursive` in the root directory of your build-environment
