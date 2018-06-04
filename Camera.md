@@ -6,23 +6,7 @@ DataShee link: https://www.voti.nl/docs/OV7670.pdf
 
 # Module
 
-sensor:    arduino Due:
-
-VDD--------3.3v
-
-GND--------GND
-
-HREF-------pin 10
-
-PCLK-------pin 11
-
-XCLK-------DAC1 with pullDown resitor of 200 ohm
-
-D0-D7------from pin 1 (D0) until 8(D7)   
-
-RESET------3.3v
-
-PWDN-------GND
+![](https://imgur.com/lM0oYf4.png)
 
 ## Description
 The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: quality, size and the amount of pictures taken per second. The camera has to have different modes for night and day. 
