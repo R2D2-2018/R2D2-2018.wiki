@@ -47,6 +47,59 @@ The vertical slice has been scraped in favor of researching a more usable bus.
 
 After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
 
+## Scrum sprint 4:
+We have been working on implementing an I2C class for both the Arduino and the ESP32.
+
+### I2C on the Arduino
+
+### I2C on the ESP32
+An I2cEsp class has been written in `ESP/I2C_ESP32/main/I2C_ESP.hpp` for communication between ESP-WROOM-32 modules. In theory other modules will be compatible as long as they speak I2C to the ESP, but this has not been tested (yet).
+
+Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
+* masterAndSlave: master and slave mode on the same device
+* master: master mode on one device
+* slave: slave mode on the other device
+
+**Examples Pin assignment:**
+* Master:
+  * sda: GPIO 18
+  * scl: GPIO 19
+* Slave:
+  * sda: GPIO 25
+  * scl: GPIO 26
+
+**Examples Pin connections:**
+* Connect GPIO 18 with GPIO 25
+* Connect GPIO 19 with GPIO 26
+* no need to add external pull-up resistors, driver will enable internal pull-up resistors.
+
+**I2cEsp class Features:**
+* **Master and slave mode**: 
+  * When creating an I2cEsp object you have the option to set the operation mode to master. It is slave by default. Code for the master and the slave are separated from each other.
+  * Master object : `I2cEsp master(sda, scl, portNum, true);`
+  * Slave object : `I2cEsp slave(sda, scl, portNum);`
+* **Read**:
+  * An I2cEsp object can use the read() function to read data from the connected device(s). 
+  * Data is saved to the dataBuffer when in slave mode.
+  * Data is saved to rxBuffer when operating in master mode.
+* **Write**:
+  * An I2cEsp object can use the write() function to write data to the connected device(s).
+  * Data is put in the dataBuffer when in slave mode.
+  * Data is put in the txBuffer when in master mode.
+  * Example: `master.write(master.getRxBuffer(), master.getRwBufferLength());`
+    * The master writes the contents of it's receive buffer.
+  * Example: `slave.write(data);`
+    * The slave writes the contents of `data` into it's dataBuffer. The master can then read this.
+* **print buffer contents**:
+  * Using the printBuffer() function an I2cEsp object can print out the contents of a buffer.
+  * Example: `master.printBuffer(master.getTxBuffer(), master.getRwBufferLength());`
+  * Example: `slave.printBuffer(slave.getDataBuffer(), size);`
+  * The I2cEsp class has getters for the data, transmission and receiving buffers, as well as the rwBufferLength member variable.
+
+UML class diagram of current classes:
+
+![](https://i.imgur.com/ts0oAkh.png)
+
 # Research Summary
 
 Wireless communication in general is not the most reliable way of communicating; however, it does allow for much more mobile applications when compared to wired communication. Using an experiment we determined the fastest way for performing wireless data communication, while maintaining full data integrity. We tested Wi-Fi and Bluetooth. We had originally planned to test Zigbee, which proved to be impossible given our circumstances. (refer to section 5.4 of the research document for more information.)
