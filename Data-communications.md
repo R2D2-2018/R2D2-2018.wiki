@@ -16,6 +16,17 @@ Source: Trello
   * An I2C object can use the read() functions to read a single byte or multiple bytes of data from the connected device(s).
 * **Write**:
   * An I2C object can use the write() function to write data to connected devices.
+* **TWI Class**:
+  * One template parameter is needed for the TWI class. 
+  * The SPEED template parameter will indicate the speed of the I2C bus (max 400000)
+* **I2C Class**:
+  * One template parameter is needed for the I2C class.
+  * The devAddress template parameter will indicate the address of the I2C device that has been attached.
+
+**I2C pins used**
+These pins are mapped on the Arduino due:
+SCL is mapped on SCL1
+SDA is mapped on SDA1
 
 **I2C on the ESP32:**
 * **Master and slave mode**: 
