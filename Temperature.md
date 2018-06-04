@@ -41,10 +41,11 @@ We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
 
 ![](https://i.imgur.com/2h48vys.jpg)
 
-This week the basic functionality of the DHT class has been finished and (close to) wrapped up. previously thought I would have to do some extra coding to convert the raw bytes to a proper int, but this seemed to be resolved with the DHT11 using only the sum of 2 bytes to create a new byte that displays the temperature as is (using uint8_t[8] arrays).
+This week we wrap up the basic functionality of the DHT class. Previously we thought we would have to do some extra coding to conver the raw bytes to a proper integer, but this was resolved with the DHT11 using only the sum of 2 bytes (saved in uint8_t variables). This was all that was needed to display the temperature.
 
 Unfortunately slice 3 has not yet been made, but the most logical way forward is a cleaner one-wire transmission (perhaps in a seperate class) and allowing the code to work around different DHT versions.
 
+![](https://i.imgur.com/toO8Z9w.jpg)
 Setup guide:
 1. Clone code into module map
 1.1 Change the .bat files if you are not using Unix makefiles (same goes for build folder)
