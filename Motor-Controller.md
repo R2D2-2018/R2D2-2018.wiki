@@ -20,7 +20,7 @@ Two extra member attributes where added to the MotorInterface class, one for the
 The main contains code for setting the interface and speed and direction.
 A new motor need to be ordered because the team member that owned it no longer works for the company.
 ## Sprint 4 (team 4)
-This sprint the [VS2 slice](https://trello.com/c/SSCXmvDL/18-vs2-vertical-slice) was implemented. The was the motorInterface was refactored. The motor inter face now is an abstract super class that is used by the controller class to control a motor interface. Currently the DcInterface and the StepperInterface classes can be selected as interface for the controller class. The DcInterface class can only set it's direction, angle and speed member variables at the moment and the StepperInterface is an empty template with no implementation.
+This sprint the [VS2 slice](https://trello.com/c/SSCXmvDL/18-vs2-vertical-slice) was implemented. The motorInterface was refactored. The motor interface now is an abstract super class that is used by the controller class to control a motor interface. Currently the DcInterface and the StepperInterface classes can be selected as interface for the controller class. The DcInterface class can only set it's direction, angle and speed member variables at the moment and the StepperInterface is an empty template with no implementation.
 The previous slice is still not approved by the board.
 
 # Research Summary
