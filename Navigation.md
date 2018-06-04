@@ -35,6 +35,17 @@ In this slice we have connected the MPU9250 to the arduino, and can read and pri
 
 It is also possible to add and remove locations from a path using uart.
 
+## Sprint 4
+
+### Slice 3
+[Link to slice](https://trello.com/c/S1rU2vir/20-vs3-mpu-calibration)
+
+This slice was about reading and callibrating the data of (almost all) the sensors of the MPU9250. For the magnetometer and accelerometer functions have been added, so they can be callibrated to remove false readings from the sensors. For these sensors, the starting point/position can be saved and used for further navigation. 
+
+There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
+
+For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-callibration-complete).
+
 # Research Summary
 
 In our research we found that the best way for locating a robot on a map in a larger room, is using triangulation with leds. You should use triangulation combined with the time difference of arrival method to calculate the location of the robot. Because triangulation has a high accuracy of an accuracy below 15 centimeters, it would be sufficient enough to determine the destination. Odometry is also a viable choice but gets less accurate the longer you use it so this method is only advised in smaller areas.
