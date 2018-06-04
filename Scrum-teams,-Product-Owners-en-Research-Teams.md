@@ -9,7 +9,7 @@
 
 - Michel
 - Jasper
-- Nick G (Tijdelijk Olivier)
+- Nick G
 - Kiet
 - Sam
 - ~~Esmee~~
