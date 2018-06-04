@@ -22,7 +22,7 @@ None
 ## Sprint 1
 Due to the problems with this module, sprint 1 started in week 4.
 
-We've researched live video streaming codecs and network programming because the R.T. was unable to finish their research. Sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, a class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to fully implement all dummy classes and methods. 
+We've researched live video streaming codecs and network programming because the R.T. was unable to finish their research. Sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, a class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to finish the first sprint.
 
 The class diagram and the idea behind it can be found [here](https://trello.com/c/pZk8NYM2).
 
