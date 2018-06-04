@@ -41,7 +41,7 @@ Note:
 Waiting for motor module for the implementation of movement. (again) (again)
 
 ## Sprint 4
-initial and [Class diagrams](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
+initial and [Class diagrams updated](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
 
 Completed cards:
 - VS1 https://trello.com/c/Avnecwds/5-vs1-classes-and-functions
