@@ -27,6 +27,14 @@ Updated 3-6-2018
 
 ![](https://i.imgur.com/9Ldyx9j.png)
 
+# Hardware set-up
+
+The module contains of an Arduino Due board, an Ultrasonic sensor and a button simulating a simple pressure sensor.
+
+The Ultrasonic sensor must be connected VCC -> 5V, GND -> GND, and the Trigger and Echo pins to digital pins. These can be defined in the main.cpp file.
+
+The button simulating the pressure sensor is connected to 5V on one side, and to a ground and a digital pin on the other side. This digital pin is also defined in the main.cpp file.
+
 # Development Log
 
 ## Sprint 1+2
