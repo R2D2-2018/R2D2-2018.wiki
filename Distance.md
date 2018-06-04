@@ -4,7 +4,7 @@
 
 # Module: Distance
 ## Description
-This module measures distance to an object. Using a sender to send a signal and a receiver to pickup the signal to measure the distance
+This module measures distance to an object. The module supports the use of a distance sensors (an ultrasonic HCSR04 module and a TF Mini LiDAR to measure the distance).
 
 ## Class diagram
 
