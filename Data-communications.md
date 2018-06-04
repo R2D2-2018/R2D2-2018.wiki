@@ -10,6 +10,9 @@ The communication of data between one hardware component and another hardware co
 
 Source: Trello
 
+## Installing the ESP32 toolchain
+To compile, flash and monitor data on the ESP-WROOM-32 you need to have the ESP32 toolchain installed. A Link to the install guide can be found here: `http://esp-idf.readthedocs.io/en/latest/get-started/index.html#get-started-setup-toolchain`.
+
 ## Functionalities
 **I2C on the Arduino Due:**
 * **Read**:
