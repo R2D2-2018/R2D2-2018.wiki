@@ -6,7 +6,7 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
 
-
+##NOTE: INSTALLATION GUIDE IS DEPRECATED!
 
 ## Functionalities
 - Loading in Image or Image feed with (user input) image path
