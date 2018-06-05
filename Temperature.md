@@ -16,7 +16,7 @@ The following hardware is required/used for this module:
 
 # Development Log
 
-## Sprint 1/2
+## Sprint 1/2, Team 2
 - [Class Diagram Slice 1](https://drive.google.com/file/d/1aAaJmkkjnPOV4QxHnvWTn2XN0D53fZEs/view?usp=sharing)
 - [Slice 1](https://trello.com/c/1358suJk/3-vs1-setup-environment)
 
@@ -27,7 +27,7 @@ The slice has been wrapped up on friday and all of its intended functionality ha
 
 It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
 
-## Sprint 3
+## Sprint 3, Team 2
 - [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 
 Based on feedback of a pull request from the development to master, the module folder itself has been adjusted. the previously written code has also been edited to conform code standards [>pull request<](https://github.com/R2D2-2018/TEMPERATURE/pull/2). An updated class diagram and electrical schematic were in the works, but it is still in a research state right now, as the DHT22 sensor requires a bit more finesse then initially thought.
@@ -35,7 +35,7 @@ We've also looked at module to module communication for the DHT22 sensor. We've 
 
 We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
 
-## Sprint 4
+## Sprint 4, Team 2
 - [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 - [Pull Request dht-read-function to Development](https://github.com/R2D2-2018/TEMPERATURE/pull/4)
 
