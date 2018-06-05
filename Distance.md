@@ -8,7 +8,7 @@ This module measures distance to an object. The module supports the use of a dis
 
 ## Class diagram
 
-<a href="https://imgbb.com/"><img src="https://image.ibb.co/hNSySd/Class_diagram_distance.png" alt="Screenshot_2" border="0"></a>
+<a href="https://imgbb.com/"><img src="https://drive.google.com/open?id=1VWFNZ6xctiYK5Z6HBjvtjo_2lyr7VZLs" alt="Screenshot_2" border="0"></a>
 
 ## Set up
 <a href="https://ibb.co/eCkpHd"><img src="https://preview.ibb.co/i3Eicd/Screenshot_1.png" alt="Screenshot_1" border="0"></a>
