@@ -6,7 +6,8 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
 
-## NOTE: INSTALLATION GUIDE IS DEPRECATED!
+## NOTE: THE INSTALLATION GUIDE IS DEPRECATED!
+In order for users of this module to install OpenCV correctly, I (Dylan) have made an install script which must be ran from the repository folder. This install script is called: opencv_install.sh. It can currently be found here: https://github.com/R2D2-2018/OBJECT_RECOGNITION/blob/feature-image-viewer/opencv_install.sh
 
 ## Functionalities
 - Loading in Image or Image feed with (user input) image path
