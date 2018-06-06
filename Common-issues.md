@@ -130,3 +130,11 @@ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -pthread")
 <br>**Error message**: hwlib.hpp not found
 <br>**Description**: Hwlib submodule is not pulled into ${build-environment}/libraries
 <br>**Solution**: Run `git submodule update --init --recursive` in the root directory of your build-environment
+
+# Testing
+
+<br>**Platform**: Linux/Ubuntu
+<br>**Category**: Clang-format-compare error
+<br>**Error message**: OSError: [Errno 2] No such file or directory
+<br>**Description**: While running the test.sh shell the clangformat_test fails, because it doesn't recognize the clang-format tool.
+<br>**Solution**: First run 'sudo apt install clang-format' to install clang-format, afterwards run `sudo ln $(which clang-format-6.0) $(dirname $(which clang-format-6.0))/clang-format`, this should link clang-format to clang-format-6.0.
