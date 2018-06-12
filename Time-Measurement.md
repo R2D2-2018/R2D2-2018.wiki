@@ -2,6 +2,8 @@ Trello link: https://trello.com/c/Yd1kgHsg/73-time-measurement
 
 # Time measurement
 ## Description
+For connecting the DS3231 to the Arduino Due: use pin 20 for the SDA and 21 for the SDL. The 32K  and SQW pins are unused.
+
 This module consists of two main parts: The TimeManager class and the RTCTime struct.  
 The TimeManager class is used for controlling the RTC unit. For now this is only tested with the DS3231 RTC.  
 The RTCTime struct is a struct that can hold a timestamp which then can be used for the TimeManager or just to do some local math with time.  
