@@ -19,7 +19,7 @@ When using + or -, the result will be a new struct with the desired output.
 
 The TimeManager class is also able to set an alarm and timer.
 
-![Class diagram](https://i.imgur.com/RYr9qN1.png)
+![Class diagram](https://imgur.com/a/Esnl5s7.png)
 
 ## Functionalities
 - Get current time on RTC module.
