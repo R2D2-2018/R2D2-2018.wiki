@@ -36,7 +36,28 @@ Stepper motors, are very precise and give a relatively good torque compared to s
 ## Hardware electric motors
 To control the speed of DC based motors its most effective to adjust the voltage. With a method called closed loop control the torque and speed is measured which is then calculated into a right voltage output value which can be used by the DC based motor. By far the most common configuration for sequentially applying current to both brushless and brushed DC motors, is to use pairs of power MOSFETs arranged in a bridge structure. In other words, the use of H-bridges drivers is acquired. 
 
-For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825. 
+For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825.
+
+Update:
+A L293D motorcontroller is currently in use 
+The L293D is a 16 pin IC, with eight pins, on each side, dedicated to the controlling of a motor. There are 2 INPUT pins, 2 OUTPUT pins and 1 ENABLE pin for each motor. L293D consist of two H-bridge. H-bridge is the simplest circuit for controlling a low current rated motor.
+
+Pin No. - Pin Characteristics
+
+1 - Enable 1-2, when this is HIGH the left part of the IC will work and when it is low the left part won’t work.
+2 - INPUT 1, when this pin is HIGH the current will flow though output 1
+3 - OUTPUT 1, this pin should be connected to one of the terminal of motor
+4,5 - GND, ground pins
+6 - OUTPUT 2, this pin should be connected to one of the terminal of motor
+7 - INPUT 2, when this pin is HIGH the current will flow though output 2
+8 - VCC2, this is the voltage which will be supplied to the motor.
+16 - VCC1, this is the power source to the IC. So, this pin should be supplied with 5 V
+15 - INPUT 4, when this pin is HIGH the current will flow though output 4
+14 - OUTPUT 4, this pin should be connected to one of the terminal of motor
+13,12 - GND, ground pins
+11 - OUTPUT 3, this pin should be connected to one of the terminal of motor
+10 - INPUT 3, when this pin is HIGH the current will flow though output 3
+9 - Enable 3-4, when this is HIGH the right part of the IC will work and when it is low the right part won’t work.
 
 ## Software electric motors
 In regards to a stepper motor, I would recommend two methods. Both half-stepping and microstepping serve their specific purpose. If this purpose is the highest resolution possible; the best method is microstepping. If the purpose is the highest amount of torque; the best method is half-stepping (and increasing the flow of current when just a single phase is energised). For a servo motor, I would recommend using the very simple method; pulse width modulation.
