@@ -2,6 +2,13 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
 # Module
 ## Description
+### Motor controller submodule
+The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
+For this to work, some cmake have been modified, so when updating the build environment, make sure to do the following:  
+In the `BuildModule.cmake`, make sure to include `include_directories (modules/MOTOR_CONTROLLER/src/)`  
+In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` in the `include_directories`  
+And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
+If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
 ## Functionalities
 
