@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<sim-project version="11.20" multi-file="no" uid="simp974af1cdc34744f188e8e1c0236ebac1">
+  <meta>
+    <name>MOTOR_CONTOLLER</name>
+    <authors> </authors>
+    <description />
+  </meta>
+  <counters models="1">
+    <entity-names>
+      <counter>
+        <item-type type-id="class" type="UmlClass" />
+        <value>4</value>
+      </counter>
+      <counter>
+        <item-type stereotype="enumeration" type-id="enumeration" type="UmlEnumeration" />
+        <value>2</value>
+      </counter>
+    </entity-names>
+    <entity-ids>
+      <counter>
+        <item-type type-id="class" type="UmlClass" />
+        <value>5</value>
+      </counter>
+      <counter>
+        <item-type type-id="enumeration" type="UmlEnumeration" />
+        <value>3</value>
+      </counter>
+      <counter>
+        <item-type type-id="relationship" type="UmlAssociation" />
+        <value>13</value>
+      </counter>
+      <counter>
+        <item-type type-id="universal-connector" type="UniversalConnector" />
+        <value>2</value>
+      </counter>
+      <counter>
+        <item-type type-id="" type="AbstractElementGroup" />
+        <value>17</value>
+      </counter>
+      <counter>
+        <item-type type-id="generalization" type="UmlGeneralization" />
+        <value>4</value>
+      </counter>
+    </entity-ids>
+    <diagrams>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.Diagrams.UmlDiagrams.UmlClassDiagram</type>
+        <value>1</value>
+      </counter>
+    </diagrams>
+    <fields>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.AttributeField</type>
+        <value>3</value>
+      </counter>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.OperationField</type>
+        <value>17</value>
+      </counter>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.EnumerationItemField</type>
+        <value>21</value>
+      </counter>
+    </fields>
+  </counters>
+  <alias-groups />
+  <management uid="md-84184da9123b40b08ff708f5c5c6f2e8" name="" task-id-sequence="0">
+    <working-schedule uid="ws-c8be3ddd7d674ffb806dcfc59439681a" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+    <persons>
+      <person id="Pe8f0a4338c8447bc9bab3f772631a954">
+        <first-name />
+        <last-name />
+        <role />
+        <e-mail />
+        <phone-number />
+        <description />
+        <color>#00000000</color>
+        <working-schedule uid="ws-935846f10e64468896288b2cd34be8b5" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+      </person>
+    </persons>
+    <teams />
+    <sprints />
+    <projects />
+    <modules />
+    <tasks />
+    <to-dos />
+  </management>
+  <glossary id="glsr-f0c7831409e940c7ab1db2dfae9b956a" />
+  <types default="UML">
+    <type-sets>
+      <type-set file="UmlTypes.xml" />
+    </type-sets>
+    <custom-types>
+      <type id="uint8_t" tid="" name="uint8_t" description="" />
+      <type id="uint16_t" tid="" name="uint16_t" description="" />
+      <type id="DIRECTION" tid="" name="DIRECTION" description="" />
+      <type id="INTERFACE" tid="" name="INTERFACE" description="" />
+    </custom-types>
+  </types>
+  <items />
+  <models>
+    <model id="p2d25dad53fc3402985bf7cb6fd595581_245813408" name="Model1" namespace="" order-index="1">
+      <meta>
+        <authors>
+          <author> </author>
+        </authors>
+        <description />
+        <creation-date>06/04/2018 01:03:05</creation-date>
+        <change-date>01/01/0001 00:00:00</change-date>
+        <revision-count>0</revision-count>
+        <version />
+      </meta>
+      <abstract-items />
+      <sub-models />
+      <diagram type="uml-class" id="padb72244f4584be9957961acd478ecb9_766686648" name="ClassDiagram1" order-index="1" uid="" show-id="false" show-name="true" show-parent-name="false" show-stereotypes="true" show-tagged-values="false" show-template-parameters="true" show-fields="true" show-empty-compartments="true" show-special-indicators="false" show-attributes="true" show-attribute-visibility="true" show-operations="true" show-operation-parameters="true" show-operation-visibility="true" show-nullability="true" show-sequence-number="false" show-extension-points="false" show-relationship-texts="true" show-description="false" show-field-description="false" auto-routed-paths="false">
+        <style>
+          <background-color index="1" color="#FFFFFFFF" />
+          <background-color index="2" color="#FFFFFFFF" />
+          <background-type type="solid" />
+        </style>
+        <meta>
+          <authors>
+            <author> </author>
+          </authors>
+          <description />
+          <creation-date>06/04/2018 01:03:05</creation-date>
+          <change-date>06/04/2018 10:22:53</change-date>
+          <revision-count>0</revision-count>
+          <version />
+        </meta>
+        <abstract-items>
+          <item id="di725968348581130255" cid="C001" type="class" name="MotorInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:03:09">
+            <style class="default" />
+            <attributes>
+              <attribute id="ae4421daf40704b44a8f9e1b7383ca34e127" cid="ELEM001" name="speed" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="protected" default-value="0">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-11089a1a-3e76-4633-b45c-6cea806d146b" />
+                </source-codes>
+              </attribute>
+              <attribute id="ad0ecc71c16f64acdb8e1869db5e85143644" cid="ELEM002" name="angle" creation-date="01/01/0001 00:00:00" type="uint16_t" type-id="uint16_t" visibility="private" default-value="0">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-d6de4db0-022e-44d4-956f-049a6c1fb035" />
+                </source-codes>
+              </attribute>
+            </attributes>
+            <operations>
+              <operation id="o0b0401359caa48df83c6810dd32d6839689" cid="ELEM003" name="getDirection" creation-date="01/01/0001 00:00:00" type="DIRECTION" type-id="DIRECTION" visibility="public" abstract="true" virtual="true">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o5ba5a7c13b2c4d5189f13eb20829b5fe379" cid="ELEM004" name="setDirection" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public" abstract="true" virtual="true">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p01721e5c86b647fda8b0f5d562e45282" name="direction" type="DIRECTION" type-id="DIRECTION" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o995dfc38593e4b55afbb7b652856a0f3287" cid="ELEM005" name="getSpeed" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="public" abstract="true" virtual="true">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o5f3ace9fab8144409ac9f393e0e0fe2c184" cid="ELEM006" name="setSpeed" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public" abstract="true" virtual="true">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p097b717e88f24c69ad294f671cdd3326" name="speed" type="uint8_t" type-id="uint8_t" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o750a941db7b5491db1e1a3a43eb3abc4639" cid="ELEM007" name="getAngle" creation-date="01/01/0001 00:00:00" type="uint16_t" type-id="uint16_t" visibility="public" abstract="true" virtual="true">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+            </operations>
+            <source-codes>
+              <source-code language="ActionScript" />
+            </source-codes>
+          </item>
+          <item id="di893867349748746807" cid="C002" type="class" name="Controller" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:03:17">
+            <style class="default" />
+            <operations>
+              <operation id="o59ab42e4aace4365aba1162589a3222a333" cid="ELEM009" name="getSelectedInterface" creation-date="01/01/0001 00:00:00" type="INTERFACE" type-id="INTERFACE" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="oc0cc8ae430d645bcbbaba34707074f7e377" cid="ELEM010" name="setSelectedInterface" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p9c0a3ff2d674440f9b83846a871b1c13" name="interface" type="INTERFACE" type-id="INTERFACE" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o55676d73f6bf4e49b85ece8d923180ad757" cid="ELEM011" name="getDirection" creation-date="01/01/0001 00:00:00" type="DIRECTION" type-id="DIRECTION" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o3f111b31370948a7959d40fb024df8e6817" cid="ELEM012" name="setDirection" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p9ec74c5a4b0141c2b68066de056513ca" name="direction" type="DIRECTION" type-id="DIRECTION" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o89e51679a2924a078045a429463e3dc4248" cid="ELEM013" name="getSpeed" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="oe9b1b935206645fcb16a0e8f24dc2ea4396" cid="ELEM014" name="setSpeed" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pd46e66958e52466da801ecf20c76f84e" name="speed" type="uint8_t" type-id="uint8_t" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o4cf8a2f4886e4d30a8a4a0a0edc0c3ed449" cid="ELEM015" name="getAngle" creation-date="01/01/0001 00:00:00" type="uint16_t" type-id="uint16_t" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="od13f8a17121740718e811b26e5ddbcda399" cid="ELEM016" name="setAngle" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pfffb6e78ee5e41018ca6a542e2e38109" name="angle" type="uint16_t" type-id="uint16_t" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+            </operations>
+            <source-codes>
+              <source-code language="ActionScript" />
+            </source-codes>
+          </item>
+          <item id="di437841565297330892" cid="E001" type="enumeration" name="DIRECTION" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:08:49">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <style class="default" />
+            <enumeration-items>
+              <enumeration-item id="a29a28fbb53cb45598f7c6536900d50d5712" cid="ELEM017" name="FORWARD" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a09be405181dc414690858d3184c0e60c276" cid="ELEM018" name="BACKWARD" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+            </enumeration-items>
+          </item>
+          <item id="di914528763121798442" cid="REL010" type="relationship" name="direction" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:19:49" from="di725968348581130255" to="di437841565297330892">
+            <style class="default" />
+            <relation from="di725968348581130255" to="di437841565297330892">
+              <start-role id="umlar-1bd43084-c801-48c5-8517-3856a32ef405" name="" navigability="" association-type="composition" visibility="private" />
+              <end-role id="umlar-411f7943-1c73-470c-a592-2dca957cccf6" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di106153423257420459" cid="REL003" type="relationship" name="selectedInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:15:15" from="di893867349748746807" to="di725968348581130255">
+            <style class="default" />
+            <relation from="di893867349748746807" to="di725968348581130255">
+              <start-role id="umlar-7cc3b40f-c7f0-4dd1-b353-bdedba7d4e86" name="" navigability="" association-type="composition" visibility="private" />
+              <end-role id="umlar-845db84b-0de7-417c-8df8-493b00e7a396" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di597689627990511328" cid="C004" type="class" name="DcInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:16:14">
+            <style class="default" />
+          </item>
+          <item id="di933558084674158453" cid="C004" type="class" name="StepperInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:16:14">
+            <style class="default" />
+          </item>
+          <item id="di649775448286128406" cid="GNR003" type="generalization" name="" style-class="" visibility="package" change-tracking-state="added" creation-date="06/04/2018 10:22:53" from="di933558084674158453" to="di725968348581130255">
+            <style class="default" />
+          </item>
+          <item id="di682042249584218270" cid="GNR002" type="generalization" name="" style-class="" visibility="package" change-tracking-state="added" creation-date="06/04/2018 10:22:43" from="di597689627990511328" to="di725968348581130255">
+            <style class="default" />
+          </item>
+          <item id="di139895260653647458" cid="REL006" type="relationship" name="dcInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:16:58" from="di893867349748746807" to="di597689627990511328">
+            <style class="default" />
+            <relation from="di893867349748746807" to="di597689627990511328">
+              <start-role id="umlar-d8ac740d-b4ba-4689-815a-33afc86855e2" name="" navigability="" association-type="composition" visibility="private" />
+              <end-role id="umlar-93a21ab0-de0a-4ac9-9775-7ffea9c21799" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di935016869460083552" cid="REL007" type="relationship" name="stepperInterface" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:17:08" from="di893867349748746807" to="di933558084674158453">
+            <style class="default" />
+            <relation from="di893867349748746807" to="di933558084674158453">
+              <start-role id="umlar-b584d21e-8120-4383-ab63-c9ea64765abd" name="" navigability="" association-type="composition" visibility="private" />
+              <end-role id="umlar-714162ca-a97b-4e81-ba3d-864b4c452efb" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di458873359686681820" cid="REL008" type="relationship" name="" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:19:29" from="di893867349748746807" to="di437841565297330892">
+            <style class="default" />
+            <relation from="di893867349748746807" to="di437841565297330892">
+              <start-role id="umlar-de8c6452-3675-4945-87ce-d0782f34c8a0" name="" navigability="" association-type="association" visibility="private" />
+              <end-role id="umlar-7239e8f6-c45d-4601-a7b3-3104167a8b7d" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di616120025188109371" cid="E002" type="enumeration" name="INTERFACE" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:21:03">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <style class="default" />
+            <enumeration-items>
+              <enumeration-item id="a806c0e6380d54b539552cc7a01266e0990" cid="ELEM019" name="DC" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a3800a7f1431c4dc29138ffec6b6d8589528" cid="ELEM020" name="STEPPER" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+            </enumeration-items>
+          </item>
+          <item id="di114001942837243519" cid="REL012" type="relationship" name="" style-class="" visibility="package" change-tracking-state="added" creator="Pe8f0a4338c8447bc9bab3f772631a954" creation-date="06/04/2018 01:21:32" from="di893867349748746807" to="di616120025188109371">
+            <style class="default" />
+            <relation from="di893867349748746807" to="di616120025188109371">
+              <start-role id="umlar-950a55f6-90d5-4a51-917a-7e15c735bc1d" name="" navigability="" association-type="composition" visibility="private" />
+              <end-role id="umlar-c8cf294b-0721-433e-81c5-f7ba3f928a0f" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+        </abstract-items>
+        <layer id="bc6019b0814545028174b5cbe01cfbba" name="Default" visible="true" enabled="true" locked="false">
+          <item id="di725968348581130255" iid="a4c427beccd44da6889b3a4de80e17ea" creation-date="06/04/2018 01:03:09" order-index="0" type="entity">
+            <layout ax="550" ay="100" awidth="340" aheight="190" x="550" y="100" width="340" height="190" />
+            <class />
+          </item>
+          <item id="di893867349748746807" iid="2b2aa38ea2824c728ccf2cb935b8bc92" creation-date="06/04/2018 01:03:17" order-index="1" type="entity">
+            <layout ax="550" ay="480" awidth="303" aheight="185" x="550" y="480" width="303" height="185" />
+            <class />
+          </item>
+          <item id="di437841565297330892" iid="79e470d9a6d247ef8984ebc5d17cca4d" creation-date="06/04/2018 01:08:49" order-index="2" type="entity">
+            <layout ax="980" ay="100" awidth="140" aheight="160" x="980" y="100" width="140" height="160" />
+            <enumeration />
+          </item>
+          <item id="di106153423257420459" iid="c1f5a93ffc2945cb92c7c15972b68a67" creation-date="06/04/2018 01:15:15" order-index="4" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="720" y1="480" x2="720" y2="290" start-border-pos="0.140264019370079" end-border-pos="0.625" name-position="0,-20">
+              <points>
+                <point x="720" y="480" />
+                <point x="720" y="290" />
+              </points>
+            </layout>
+            <relation from="di893867349748746807" from-iid="2b2aa38ea2824c728ccf2cb935b8bc92" to="di725968348581130255" to-iid="a4c427beccd44da6889b3a4de80e17ea" />
+          </item>
+          <item id="di597689627990511328" iid="2f0bd4a0cd3c4fe29b8ae9e6c0320c29" creation-date="06/04/2018 01:16:14" order-index="5" type="entity">
+            <layout ax="300" ay="100" awidth="140" aheight="50" x="300" y="100" width="140" height="50" />
+            <class />
+          </item>
+          <item id="di933558084674158453" iid="91d2afea09664ad1a1681d2dad5202f5" creation-date="06/04/2018 01:16:14" order-index="5" type="entity">
+            <layout ax="300" ay="240" awidth="140" aheight="50" x="300" y="240" width="140" height="50" />
+            <class />
+          </item>
+          <item id="di139895260653647458" iid="6ab22bbd013c4c88b3aef5b78be2e0f4" creation-date="06/04/2018 01:16:58" order-index="8" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="false" lock-end-point="false" lock-to-fields="false" auto-path="" x1="550" y1="571" x2="300" y2="128" start-border-pos="0.876605142129434" end-border-pos="0.859090881347656" name-position="170,70">
+              <points>
+                <point x="550" y="571" />
+                <point x="260" y="570" />
+                <point x="260" y="130" />
+                <point x="300" y="128" />
+              </points>
+            </layout>
+            <relation from="di893867349748746807" from-iid="2b2aa38ea2824c728ccf2cb935b8bc92" />
+          </item>
+          <item id="di935016869460083552" iid="2439768eee8e4bc0b7ecc29322fee1c8" creation-date="06/04/2018 01:17:08" order-index="9" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="550" y1="510" x2="370" y2="290" start-border-pos="0.959459459459459" end-border-pos="0.625" name-position="70,0">
+              <points>
+                <point x="550" y="510" />
+                <point x="370" y="510" />
+                <point x="370" y="290" />
+              </points>
+            </layout>
+            <relation from="di893867349748746807" from-iid="2b2aa38ea2824c728ccf2cb935b8bc92" to="di933558084674158453" to-iid="91d2afea09664ad1a1681d2dad5202f5" />
+          </item>
+          <item id="di458873359686681820" iid="ca0ae18a77f34eaab66a53a2f6504c76" creation-date="06/04/2018 01:19:29" order-index="10" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="853" y1="510" x2="980" y2="240" start-border-pos="0.290540538728237" end-border-pos="0.78125" name-position="0,0">
+              <points>
+                <point x="853" y="510" />
+                <point x="940" y="510" />
+                <point x="940" y="240" />
+                <point x="980" y="240" />
+              </points>
+            </layout>
+            <relation from="di893867349748746807" from-iid="2b2aa38ea2824c728ccf2cb935b8bc92" to="di437841565297330892" to-iid="79e470d9a6d247ef8984ebc5d17cca4d" />
+          </item>
+          <item id="di914528763121798442" iid="ed670154634044ada30122336af52315" creation-date="06/04/2018 01:19:49" order-index="11" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="890" y1="180" x2="980" y2="180" start-border-pos="0.355263157894737" end-border-pos="0.875" name-position="0,-10">
+              <points>
+                <point x="890" y="180" />
+                <point x="980" y="180" />
+              </points>
+            </layout>
+            <relation from="di725968348581130255" from-iid="a4c427beccd44da6889b3a4de80e17ea" to="di437841565297330892" to-iid="79e470d9a6d247ef8984ebc5d17cca4d" />
+          </item>
+          <item id="di616120025188109371" iid="3d7a2b870718475ba87a903214640fd1" creation-date="06/04/2018 01:21:03" order-index="12" type="entity">
+            <layout ax="980" ay="490" awidth="140" aheight="160" x="980" y="490" width="140" height="160" />
+            <enumeration />
+          </item>
+          <item id="di114001942837243519" iid="f312fd54b99042599f899e4bfb28ec48" creation-date="06/04/2018 01:21:32" order-index="13" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="853" y1="572" x2="980" y2="570" start-border-pos="0.374324324324324" end-border-pos="0.875" name-position="0,0">
+              <points>
+                <point x="853" y="572" />
+                <point x="980" y="570" />
+              </points>
+            </layout>
+            <relation from="di893867349748746807" from-iid="2b2aa38ea2824c728ccf2cb935b8bc92" to="di616120025188109371" to-iid="3d7a2b870718475ba87a903214640fd1" />
+          </item>
+          <item id="di682042249584218270" iid="d3726a02b570440883afc57ea61d61fc" creation-date="06/04/2018 10:22:43" order-index="14" type="relation">
+            <layout line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="440" y1="125" x2="550" y2="120" start-border-pos="0.375" end-border-pos="0.973684206604958" name-position="0,0">
+              <points>
+                <point x="440" y="125" />
+                <point x="550" y="120" />
+              </points>
+            </layout>
+            <relation from="di597689627990511328" from-iid="2f0bd4a0cd3c4fe29b8ae9e6c0320c29" to="di725968348581130255" to-iid="a4c427beccd44da6889b3a4de80e17ea" />
+          </item>
+          <item id="di649775448286128406" iid="88a47fe0d7f243c3a8e17353e6bf78b4" creation-date="06/04/2018 10:22:53" order-index="15" type="relation">
+            <layout line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="440" y1="265" x2="550" y2="260" start-border-pos="0.375" end-border-pos="0.789473684210526" name-position="0,0">
+              <points>
+                <point x="440" y="265" />
+                <point x="550" y="260" />
+              </points>
+            </layout>
+            <relation from="di933558084674158453" from-iid="91d2afea09664ad1a1681d2dad5202f5" to="di725968348581130255" to-iid="a4c427beccd44da6889b3a4de80e17ea" />
+          </item>
+        </layer>
+      </diagram>
+    </model>
+  </models>
+</sim-project>
