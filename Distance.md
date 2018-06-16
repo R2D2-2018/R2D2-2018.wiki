@@ -48,6 +48,10 @@ In this sprint we wanted to get more functionality out of the empty functions in
 ## Sprint 4
 We changed the class layout to accomodate a second ultrasonic (HCSR04) sensor. We now have a class Distance which includes both the LIDARmini and HCSR04 class. A distance object can be constructed in three ways; with an ultrasonic object, a lidar object or both. Implementation for the HCSR04 sensor has been added. Calling the getDistance function the Distance class requires two parameters; a sensor type (automatic, ultrasonic or lidar) and a scale (centimeters or inches). Using the ultrasonic sensor type only uses the ultrasonic sensor, using the lidar sensor type only uses the lidar sensor and using the automatic type will use a combination of both. If the lidar sensor reads a distance less than 35 centimeters, it will switch to the ultrasonic sensor. There is a new way to request the registers you want from the laser sensor which can be accessed with enums and bytes to tell which registers you want. Work has been done on making this function into a template function(branch: feature-register-acces) so the array is not a set size but the template is not fully functional yet.
 
+## Sprint 5
+We refactored the Distance and Filter classes to allow easier interfacing with either of them.
+Any filter used in this module will now inherit the Filter interface class, which contains the function get(int *values, int size) : int. By entering an array of integers of arbitrary length into the parameter of this function, the program will return a 'filtered' int value. The functionality for a Median filter was already implemented in a previous sprint, so I refactored this function to fit the current class design as well. The Kalman filter class only contains dummy functionality, as it simply returns the first element from the array given in the parameter. We plan on researching the possibilities for implementing this filter in the next sprint.
+
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
 * https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
