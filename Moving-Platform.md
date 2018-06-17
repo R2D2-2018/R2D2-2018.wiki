@@ -16,6 +16,13 @@ If this all works correctly you should be able to include the motor controller l
 
 ## Required Hardware
 
+## Class Diagram
+![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
+
+Link to the class diagram on draw.io, editable for everyone: 
+
+https://drive.google.com/file/d/1FBoHjlTP7IrSLqvJDskM-EGZDYgGyu2Z/view?usp=sharing
+
 # Development Log
 ## Sprint 1
 Completed cards:
