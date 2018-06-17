@@ -13,6 +13,10 @@ Source: Trello
 ## Installing the ESP32 toolchain
 To compile, flash and monitor data on the ESP-WROOM-32 you need to have the ESP32 toolchain installed. A Link to the install guide can be found here: `http://esp-idf.readthedocs.io/en/latest/get-started/index.html#get-started-setup-toolchain`.
 
+NOTE: When using widows the commands need to be executed in the mingw32.exe window.
+
+TIP: The documentation of this code is very bad and most error messages are hard to look up. It's a good idea to use the documentation in the code it's still not perfect but it's workable.
+
 ## Functionalities
 **I2C on the Arduino Due:**
 * **Read**:
@@ -118,6 +122,9 @@ A Two-Wire-Interface (TWI) has been written in `src/TWI.hpp' which must be integ
 UML class diagram of current classes:
 
 ![](https://i.imgur.com/0OABhs4.png)
+
+## Scrum sprint 5:
+The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi.
 
 # Research Summary
 
