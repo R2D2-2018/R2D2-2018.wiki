@@ -2,6 +2,8 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
 # Module
 ## Description
+This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelsize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module.
+
 ### Motor controller submodule
 The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
 When you pull the repository, you can pull the submodule by executing the following command: `git submodule update --init --recursive`  
