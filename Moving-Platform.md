@@ -68,9 +68,8 @@ initial and [Class diagrams updated](https://drive.google.com/drive/folders/1NZh
 Completed cards:
 - VS1 https://trello.com/c/Avnecwds/5-vs1-classes-and-functions
 
-Note:
-Waiting for link module for the implementation;
-I know there isn't much. This module depends on a few things that were not accessible.
+## Sprint 5 (scrum team 4)
+This sprint the interface of the module has been changed a bit (see new class diagram). The module MotorController has been added to the git repo as a submodule. Unfortunately our module uses the master branch on the MotorController module, and the pull request for that module to master had not been approved. This sprint all the methods showed in the class diagram have been defined but they print dummy messages, or do nothing, instead of calling the MotorController submodule.
 
 ## Configuration
 For a small platform, two small motors (i.e. servo, stepper or DC motor) should be enough. When wanting a bigger platform that could support more weight we recommend using four omni-directional wheels, with four wheel drive. By using separate motors to control the individual wheels the platform will become more agile and could turn 360 degrees. To ensure stability ball casters should be used to evenly distribute the weight.
