@@ -10,23 +10,31 @@ It also needs an emergency stop for safety reasons.
 
 
 ## Functionalities
-- Move in 3 dimensions
+- Move in three dimensions
 - Move to a 3D coordinate location
 - Move at a custom speed
+- Check current position (expressed in coordinates) of the arm.
+- Emergency stop
 
 ## Class diagram
 ![Class diagram](https://i.gyazo.com/04d1b790600b48f9ac637acadd893644.png)
 ## Required Hardware
 - uArm Swift Pro
 - Arduino due
-- Some connector cables male>female
+- Some connector cables male to female
 
 ## Connections
 - Arduino TX1(18) -> uArm RX2(D17)
-- Arduino RX1(19) -> uArm TX2)(D16)
+- Arduino RX1(19) -> uArm TX2(D16)
 - Arduino GND -> uArm GND
 
 # Development Log
+## Sprint 5 (module switch):
+In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
+Also, we are able to receive the position of the arm expressed in coordinates. To be able to do this, we did parse the GCode responses send from the uArm ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9)).
+
+For example, the Gcode response ```$n ok X100 Y100 Z100\n``` is split into the integers ```x = 100``` ```y = 100``` ```z = 100``` and put into a ```Coordinate3D``` abstract data type (ADT). This involves casting a string type into an integer, [commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9).
+
 ## Sprint 4:
 This sprint we worked on creating a char array containing variables for sending to the robot arm. We are now able to send coordinates to the move function and let the move function make the correct g-code. Also is it possible to send actions to the robot arm, like resetting the position.
 
