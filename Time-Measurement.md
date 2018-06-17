@@ -28,7 +28,7 @@ The TimeManager class is also able to set an alarm and timer.
 - Get total time in seconds, zero being 0:0:0, January first, 00.
 - Subtraction and addition between two RTCTime structs.
 - set and clear an alarm.
-- Set, stop, reset and clear a timer.
+- Set, stop, reset and clear a timer [ up to 5 timers at this point].
 
 ## Required Hardware
 - DS3231
@@ -56,6 +56,9 @@ Operators to do basic math have been implemented. You can now use the +, -, += a
 
 ## Sprint 5 - Team 3:
 Officially delivered the methods for timers (setting, stopping, resetting, clearing) and alarms (setting, clearing) and refactored some function to reuse existing methods. 
+
+Added in a container for timers, so that multiple timers can be set and individually accessed, reset and cleared. This is currently implemented using an std::array containing RTCTime structs with a size of TIMER_AMOUNT, which is a const static variable member of the TimeManager class. The amount of timers, as such, can easily be changed by the programmer.
+I looked into implementing Julian's Object Pool in order to allocate timers dynamically (this pool mimics a heap), but it seemed unnecessarily complicated for something that relatively simple. This may be revisited in a later sprint.
 
 # Research Summary
 There is no “best” method to measure and keep time synchronized. Each method has its advantages and disadvantages. These advantages and disadvantages makes one method more suitable than the other, depending on the implementation. Defining the right method for the implementation is important.
