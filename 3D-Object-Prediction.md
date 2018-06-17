@@ -36,6 +36,8 @@ ObjectTrajectoryPredictor can now also hold data for more than a single object, 
 
 ### Sprint5 (Team 3)
 In this sprint there has been a new functionality added to the ObjectTrajectoryPredictor class. This function is able to predict the position of the object even it is following a non-linear path. The prediction is now based on the previous 3 inserted samples of an object. It works by taking the second order derivative of the positions (acceleration), and applies that to further predictions, presuming that the acceleration stays the same. Note that this function gets unreliable as the prediction time increases.
+There are some tests we made that show how the new prediction function works. The first 3 data points (blue line) are the provided samples with the known position. The following curve (orange line) represents the predictions for the coming 4 seconds, based on the provided positions.
+![predictions](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/44c20877e7353e02819503d603aadd99/predictions.PNG)
 
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
