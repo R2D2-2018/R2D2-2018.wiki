@@ -2,7 +2,8 @@ Trello link: https://trello.com/c/Yd1kgHsg/73-time-measurement
 
 # Time measurement
 ## Description
-For connecting the DS3231 to the Arduino Due: use pin 20 for the SDA and 21 for the SDL. The 32K  and SQW pins are unused. The DS3231 requires the use of a 5V pin for the VCC.
+For connecting the DS3231 to the Arduino Due: use pin 20 for the SDA and 21 for the SDL. The 32K  and SQW pins are unused. The DS3231 requires the use of a 5V pin for the VCC, or a battery. 
+When choosing a battery, be very careful: the 5V pin is directly connected to the + of the battery, so only use rechargable batteries or cut the line between the 5V of the RTC and the + of the battery! 
 
 This module consists of two main parts: The TimeManager class and the RTCTime struct.  
 The TimeManager class is used for controlling the RTC unit. For now this is only tested with the DS3231 RTC.  
