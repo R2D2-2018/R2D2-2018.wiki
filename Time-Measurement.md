@@ -28,7 +28,7 @@ The TimeManager class is also able to set an alarm and timer.
 - Get total time in seconds, zero being 0:0:0, January first, 00.
 - Subtraction and addition between two RTCTime structs.
 - set and clear an alarm.
-- Set, stop, reset and clear a timer.
+- Set, stop, reset and clear a timer [ up to 5 timers at this point].
 
 ## Required Hardware
 - DS3231
