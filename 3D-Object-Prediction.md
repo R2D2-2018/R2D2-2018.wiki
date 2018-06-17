@@ -34,5 +34,8 @@ We also made the other features even though the first one branch was not yet app
 In this sprint the interface of the module has changed. The user can now interact with this module by inserting samples, from which the user can get the speed, and predict positions. Currently the module can hold 10 samples at a time.
 ObjectTrajectoryPredictor can now also hold data for more than a single object, as the sample data is now stored in a class ObjectData. We also implemented the use of acceleration in the prediction. What we have to do in the next sprint is take care of the first sample acceleration (which now is equal to the speed of the first sample). Also we postponed the work on the use of gravitational force.
 
+### Sprint5 (Team 3)
+In this sprint there has been a new functionality added to the ObjectTrajectoryPredictor class. This function is able to predict the position of the object even it is following a non-linear path. The prediction is now based on the previous 3 inserted samples of an object. It works by taking the second order derivative of the positions (acceleration), and applies that to further predictions, presuming that the acceleration stays the same. Note that this function gets unreliable as the prediction time increases.
+
 # Research Summary
 To predict the trajectory of an object moving in a 3D space, the Unscented Kalman filter will provide the most accurate estimations, thus it is advised to use this algorithm.
