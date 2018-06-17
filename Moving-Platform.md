@@ -15,6 +15,10 @@ And lastly the right files have to be included in the `Sources.cmake` from the s
 If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
 ## Functionalities
+* Move in a direction (forward or backward) for a distance in cm.
+* Adjust smoothing factor
+* Adjust speed
+* Rotate the platform for a certain degrees.
 
 ## Required Hardware
 
