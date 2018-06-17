@@ -44,6 +44,15 @@ This slice was about reading and callibrating the data of (almost all) the senso
 
 There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
 
+## Sprint 5
+
+### Slice 4
+[Link to slice](https://trello.com/c/xhFVjIc9/27-vs4-refactoring-and-calibrating)
+
+The main thing done this sprint was trying to understand the code that was given to us by the other team. We also had to read up on the MPU-9250 sensor. We get how most of it works now. We will learn more about this sensor as we work with it.
+
+We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
+
 **Examples pin assignment:**
 
 As seen in the image under **Required Hardware**;
