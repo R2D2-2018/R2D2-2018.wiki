@@ -1,4 +1,5 @@
 Trello link: https://trello.com/c/yQT8ARSN/64-data-communications
+Drive link: https://drive.google.com/drive/u/0/folders/1pzCBwN_h3DW226BdS8IEgRoNCh5zDlb1?ths=true
 
 # Module
 ## Description
@@ -124,7 +125,7 @@ UML class diagram of current classes:
 ![](https://i.imgur.com/0OABhs4.png)
 
 ## Scrum sprint 5:
-The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi.
+The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi. So instead an empty class is created to at least have a full class hiargy
 
 UML class diagram of ESP to ESP communication:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
