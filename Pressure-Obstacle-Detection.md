@@ -25,9 +25,8 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 * Pressure Sensor: Flex Sensor 2.2"
 
 # Class Diagram
-Updated 3-6-2018
-
-![](https://i.imgur.com/9Ldyx9j.png)
+Updated 17-6-2018
+Link: [](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
 
 # Hardware set-up
 
