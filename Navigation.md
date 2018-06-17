@@ -15,6 +15,9 @@ The following link shows an image of the hardware set-up of the module with the 
 
 [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 
+# Class Diagram
+![](https://i.imgur.com/ApuNshI.png)
+
 # Development Log
 
 ## Sprint 1/2/3
@@ -26,7 +29,6 @@ The following link shows an image of the hardware set-up of the module with the 
 The first two sprints are described as one, as they are done by the same group. The first slice is small due to technical problems with the workspace. 
 
 The chosen sensor for the navigation is a MPU9250, which is represented as a class. Slice 1 is finished and the results are seen in the UML and the development branch of the module. The code currently consists of an abstract interface and returns a vector as dummy starting coordinate.
-![](https://i.imgur.com/ikBUihE.png)
 
 ### Slice 2
 [Vertical slice 2](https://trello.com/c/fcLwPy7y/13-vs2-abstract-sensor-path-class) 
