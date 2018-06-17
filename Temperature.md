@@ -58,7 +58,7 @@ Setup guide:
 
 ## Sprint 5, team 5
 This week the class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
-
+![](https://i.imgur.com/NBcBbHw.jpg)
 The thresholding functions are created and mostly implemented except the checkTreshold function, this on always returns false. It is now possible to set a treshold and retrieve the set treshold. 
 
 Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discovered that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
