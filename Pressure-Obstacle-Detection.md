@@ -26,7 +26,7 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 
 # Class Diagram
 Updated 17-6-2018
-Link: [](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
+Link: [class diagram](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
 
 # Hardware set-up
 
