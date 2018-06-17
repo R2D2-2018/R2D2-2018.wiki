@@ -57,13 +57,13 @@ Setup guide:
 4. Environment temperature should be shown in the terminal at 2 second intervals.
 
 ## Sprint 5, team 5
-This week the class structur is made so that different types of temperature sensor can have the same interface that will also handle the treshold check, that part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
+This week the class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
 
-The thresholding functions are created and mostly implemented except for the checkTreshold function, this on always returns false. It is now possible to set a treshold and retriev the set treshold. 
+The thresholding functions are created and mostly implemented except the checkTreshold function, this on always returns false. It is now possible to set a treshold and retrieve the set treshold. 
 
-Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discoverd that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
+Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discovered that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
 
-The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, if the left one is ground, middle right is data and right is VCC(3.3V).
+The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, the left one is ground, middle right is data and right is VCC(3.3V).
 ![](https://i.imgur.com/hkjHgOW.jpg)
 
 # Research Summary
