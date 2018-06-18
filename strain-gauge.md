@@ -22,6 +22,7 @@ Required hardware:
 * Arduino Due
 * 6" Flex Sensor
 * 47Kohm Resistor
+
 Set-up guide:
 Connect the Flex Sensor to 5V and ADC pin A1. Connect the 47Kohm resistor as pull-down between the ADC pin and ground.
 
