@@ -76,6 +76,9 @@ Now the hardware and software is working internally, the module only needs to be
 * Vertical slice (https://trello.com/c/UpB1QBFo/28-vs3-flexsensor-4)
 
 - Flex Sensor class has been added. 
+- Distance Sensor class has been added.
+- Obstacle Detection class has been added.
+
 
 ..
 
