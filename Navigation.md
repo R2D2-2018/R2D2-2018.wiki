@@ -55,7 +55,7 @@ The main thing done this sprint was trying to understand the code that was given
 
 We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
 
-**Examples pin assignment:**
+## Pin setup:**
 
 As seen in the image under **Required Hardware**;
 
@@ -64,9 +64,7 @@ As seen in the image under **Required Hardware**;
 * Vcc: 3.3 V
 * Gnd: Gnd
 
-For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-callibration-complete).
-
-_Note: current UML is not up-to-date._
+For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-ca
 
 # Research Summary
 
