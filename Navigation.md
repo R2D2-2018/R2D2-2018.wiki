@@ -55,7 +55,7 @@ The main thing done this sprint was trying to understand the code that was given
 
 We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
 
-## Pin setup:**
+## Pin setup:
 
 As seen in the image under **Required Hardware**;
 
