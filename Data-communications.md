@@ -130,6 +130,9 @@ The modules has been given to new people! We first had to get the tool chain to 
 UML class diagram of ESP to ESP communication:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
+uml class diagram arduino to esp:
+https://www.draw.io/?state=%7B%22ids%22:%5B%221PkRkmwy75yZFuYU7Tm7VBz7wo0TfWj0a%22%5D,%22action%22:%22open%22,%22userId%22:%22100960495459562135357%22%7D#G1PkRkmwy75yZFuYU7Tm7VBz7wo0TfWj0a
+
 # Research Summary
 
 Wireless communication in general is not the most reliable way of communicating; however, it does allow for much more mobile applications when compared to wired communication. Using an experiment we determined the fastest way for performing wireless data communication, while maintaining full data integrity. We tested Wi-Fi and Bluetooth. We had originally planned to test Zigbee, which proved to be impossible given our circumstances. (refer to section 5.4 of the research document for more information.)
