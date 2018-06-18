@@ -15,6 +15,10 @@ Output:
 
 Source: Trello
 ## Functionalities
+
+## Classdiagram
+[[img/ClassDiagramBluetooth.png]]
+
 ## Required Hardware
 HC06 (Owned by Laurens)
 # Development Log
@@ -48,6 +52,8 @@ Sprint 4:
 Sprint 5 (team 4):
 This sprint the connection with the HC06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
 The HC06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
+[[img/ClassDiagramBluetooth.png]]
+
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
