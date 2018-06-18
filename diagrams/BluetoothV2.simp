@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<sim-project version="11.20" multi-file="no" uid="simpb87ed68aaffd427e860bc26e84e3edbd">
+  <meta>
+    <name>R2D2 - Bluetooth Module</name>
+    <authors> </authors>
+    <description>Class diagram of the Bluetooth Module</description>
+  </meta>
+  <counters models="1">
+    <entity-names>
+      <counter>
+        <item-type type-id="class" type="UmlClass" />
+        <value>2</value>
+      </counter>
+      <counter>
+        <item-type stereotype="interface" type-id="class" type="UmlClass" />
+        <value>1</value>
+      </counter>
+    </entity-names>
+    <entity-ids>
+      <counter>
+        <item-type type-id="class" type="UmlClass" />
+        <value>4</value>
+      </counter>
+      <counter>
+        <item-type type-id="relationship" type="UmlAssociation" />
+        <value>4</value>
+      </counter>
+      <counter>
+        <item-type type-id="" type="AbstractElementGroup" />
+        <value>13</value>
+      </counter>
+    </entity-ids>
+    <diagrams>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.Diagrams.UmlDiagrams.UmlClassDiagram</type>
+        <value>1</value>
+      </counter>
+    </diagrams>
+    <fields>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.AttributeField</type>
+        <value>40</value>
+      </counter>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.OperationField</type>
+        <value>45</value>
+      </counter>
+    </fields>
+  </counters>
+  <alias-groups />
+  <management uid="md-17162101ea7c485aac9a1e25ba8fb118" name="" task-id-sequence="0">
+    <working-schedule uid="ws-19ed09dde6c34b7491bdd662c42e027b" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+    <persons>
+      <person id="Pdd9c94f250424e5a8781e02a167ad75c">
+        <first-name />
+        <last-name />
+        <role />
+        <e-mail />
+        <phone-number />
+        <description />
+        <color>#00000000</color>
+        <working-schedule uid="ws-28620ff6e39041efa0873264bd0d96d3" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+      </person>
+    </persons>
+    <teams />
+    <sprints />
+    <projects />
+    <modules />
+    <tasks />
+    <to-dos />
+  </management>
+  <glossary id="glsr-2f83354a9b714848bb831b3c1303db9d" />
+  <types default="UML">
+    <type-sets>
+      <type-set file="UmlTypes.xml" />
+    </type-sets>
+    <custom-types>
+      <type id="uint8_t*" tid="" name="uint8_t*" description="" />
+      <type id="int" tid="" name="int" description="" />
+      <type id="uint8_t" tid="" name="uint8_t" description="" />
+      <type id="= 0;" tid="" name="= 0;" description="" />
+      <type id=":string &amp;newName" tid="" name=":string &amp;newName" description="" />
+      <type id="Enum" tid="" name="Enum" description="" />
+      <type id="uint8_t[12]" tid="" name="uint8_t[12]" description="" />
+      <type id="hwlib::srting&lt;1&gt;[12]" tid="" name="hwlib::srting&lt;1&gt;[12]" description="" />
+      <type id="hwlib::string&lt;maxNamesize&gt;[4]" tid="" name="hwlib::string&lt;maxNamesize&gt;[4]" description="" />
+      <type id="uint8_t[32]" tid="" name="uint8_t[32]" description="" />
+      <type id="BaudRates" tid="" name="BaudRates" description="" />
+      <type id="hwlib::string&lt;maxNameSize&gt;" tid="" name="hwlib::string&lt;maxNameSize&gt;" description="" />
+      <type id="hwlib::string&lt;pinSize&gt;" tid="" name="hwlib::string&lt;pinSize&gt;" description="" />
+      <type id="bool" tid="" name="bool" description="" />
+      <type id="hwlib::string&lt;size&gt;" tid="" name="hwlib::string&lt;size&gt;" description="" />
+      <type id="CommandType" tid="" name="CommandType" description="" />
+      <type id="uint_fast64_t" tid="" name="uint_fast64_t" description="" />
+      <type id=":string&lt;maxNameSize&gt; name" tid="" name=":string&lt;maxNameSize&gt; name" description="" />
+      <type id="uint32_t" tid="" name="uint32_t" description="" />
+      <type id="hw" tid="" name="hw" description="" />
+    </custom-types>
+  </types>
+  <items />
+  <models>
+    <model id="p7eeedfc0c43444feb928c8c745a6d5e5_657491761" name="Model1" namespace="" order-index="1">
+      <meta>
+        <authors>
+          <author> </author>
+        </authors>
+        <description />
+        <creation-date>05/13/2018 21:59:34</creation-date>
+        <change-date>01/01/0001 00:00:00</change-date>
+        <revision-count>0</revision-count>
+        <version />
+      </meta>
+      <abstract-items />
+      <sub-models />
+      <diagram type="uml-class" id="pbce69ffc0f5743b7a09d5b4b7d6e7305_750819422" name="Class Diagram Bluetooth" order-index="1" uid="" show-id="false" show-name="true" show-parent-name="false" show-stereotypes="true" show-tagged-values="false" show-template-parameters="true" show-fields="true" show-empty-compartments="true" show-special-indicators="false" show-attributes="true" show-attribute-visibility="true" show-operations="true" show-operation-parameters="true" show-operation-visibility="true" show-nullability="true" show-sequence-number="false" show-extension-points="false" show-relationship-texts="true" show-description="false" show-field-description="false" auto-routed-paths="false" view-location="123,-84" zoom="0.9">
+        <style>
+          <background-color index="1" color="#FFFFFFFF" />
+          <background-color index="2" color="#FFFFFFFF" />
+          <background-type type="solid" />
+        </style>
+        <meta>
+          <authors>
+            <author> </author>
+          </authors>
+          <description />
+          <creation-date>05/13/2018 21:59:34</creation-date>
+          <change-date>06/18/2018 09:23:39</change-date>
+          <revision-count>0</revision-count>
+          <version />
+        </meta>
+        <abstract-items>
+          <item id="di421526414548198939" cid="C001" type="class" name="HC06" style-class="" visibility="package" change-tracking-state="added" creator="Pdd9c94f250424e5a8781e02a167ad75c" creation-date="05/13/2018 22:04:36">
+            <style class="default" />
+            <attributes>
+              <attribute id="aa011106b9ed9445888f75771c6f0ead93" cid="ELEM001" name="BaudRates" creation-date="01/01/0001 00:00:00" type="Enum" type-id="Enum" visibility="private" multiplicity="32">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-c38863c7-d48c-49d8-b5bb-6e303f29cbc5" />
+                </source-codes>
+              </attribute>
+              <attribute id="adb77e19290d342bfbeed31351c34f910636" cid="ELEM002" name="maxNameSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" multiplicity="32">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-adbd7f83-35d3-4747-a742-ab0b6e0fc73c" />
+                </source-codes>
+              </attribute>
+              <attribute id="acef1fbca79bc48249e9f49cbecd071a6901" cid="ELEM030" name="pinSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-5b76dfe9-6d93-43c7-b0a4-0307bccfce5d" />
+                </source-codes>
+              </attribute>
+              <attribute id="a29a34a37ac9746debe4d01f6e2577e9c133" cid="ELEM031" name="CommandTypes" creation-date="01/01/0001 00:00:00" type="Enum" type-id="Enum" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-3df8c7e1-8ec3-4f97-9743-967f598c5606" />
+                </source-codes>
+              </attribute>
+              <attribute id="a0fedf5f5e8a048359c6ec0728f19ebac768" cid="ELEM032" name="BaudRateValues" creation-date="01/01/0001 00:00:00" type="uint8_t[12]" type-id="uint8_t[12]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-5472e115-fc81-4d44-a2fc-f2a3c41b9b0e" />
+                </source-codes>
+              </attribute>
+              <attribute id="a69e90525f94c4fc49de7fe905c86375c231" cid="ELEM033" name="BaudRateStrings" creation-date="01/01/0001 00:00:00" type="hwlib::srting&lt;1&gt;[12]" type-id="hwlib::srting&lt;1&gt;[12]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-7aaea752-f221-4895-9726-345fc8695081" />
+                </source-codes>
+              </attribute>
+              <attribute id="a2736565f140440fc9510f16d2395179a261" cid="ELEM034" name="commands" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNamesize&gt;[4]" type-id="hwlib::string&lt;maxNamesize&gt;[4]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-f9731ca7-3762-40f8-b342-b26c2cf9397b" />
+                </source-codes>
+              </attribute>
+              <attribute id="afd719d85d366444197aa392ccf79cda4725" cid="ELEM035" name="responses" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNamesize&gt;[4]" type-id="hwlib::string&lt;maxNamesize&gt;[4]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-bb3d86d3-5dc2-425f-b114-20599c152ba0" />
+                </source-codes>
+              </attribute>
+              <attribute id="aa712abd6d5bd4d309bed466be316dc9f961" cid="ELEM036" name="discoveredDevices" creation-date="01/01/0001 00:00:00" type="uint8_t[32]" type-id="uint8_t[32]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-22112abe-d567-423d-8dae-9dc9f2ecc24c" />
+                </source-codes>
+              </attribute>
+              <attribute id="a0c506310a72e4ea186f2121c92e05f97438" cid="ELEM037" name="baudrate" creation-date="01/01/0001 00:00:00" type="BaudRates" type-id="BaudRates" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-79cae341-7f48-4bb1-9f95-eaa19e29aeb4" />
+                </source-codes>
+              </attribute>
+              <attribute id="a58f7f43d01fd41cc9dc0326377f3549237" cid="ELEM038" name="name" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNameSize&gt;" type-id="hwlib::string&lt;maxNameSize&gt;" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-036058cb-b180-44fd-877e-01b053922685" />
+                </source-codes>
+              </attribute>
+              <attribute id="a36b9b33bfdbd46f18339b0cc9e6e9691884" cid="ELEM039" name="pincode" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;pinSize&gt;" type-id="hwlib::string&lt;pinSize&gt;" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-1bd9cf05-dfa4-4fc5-bb21-afb1e3de0eca" />
+                </source-codes>
+              </attribute>
+            </attributes>
+            <operations>
+              <operation id="o17c652c1c4f942f988bff08ed65cfa7f83" cid="ELEM040" name="testConnection" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="oea3a38ec4c0c4b639f23ae4abbffb29d126" cid="ELEM041" name="template&lt;size_t size&gt; compareString" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="private">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pfe52bf859bf34b44a65d32ce71ef686d" name="string1" type="hwlib::string&lt;size&gt;" type-id="hwlib::string&lt;size&gt;" />
+                  <parameter id="pda5a1910dfe74bbdbbcb79b38ad3fb83" name="string2" type="hwlib::string&lt;size&gt;" type-id="hwlib::string&lt;size&gt;" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o28e284e9c3df4100ba4afa0fb90d547e399" cid="ELEM042" name="template&lt;size_t size&gt; sendCommand" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="private">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pba6d4f24933f4e6eb767767f6eb5596f" name="commandType" type="CommandType" type-id="CommandType" />
+                  <parameter id="pd3d9deddfcb44756940d8ac41744e0d4" name="data" type="hwlib::string&lt;size&gt;" type-id="hwlib::string&lt;size&gt;" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="od929bf3c78a64bfc9fc508cd17a1b6db818" cid="ELEM003" name="connect" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pbfbf5c5835ea44e5b27cda12c445cee6" name="int deviceID" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="oea9e1670f3f2498fabf12d7bcc87274a548" cid="ELEM004" name="disconnect" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o870f1ec0542549c4b193e84c642865dc170" cid="ELEM006" name="getStatus" creation-date="01/01/0001 00:00:00" type="int" type-id="int" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o958f070410fa41458f7fcf3b8f99c6dc619" cid="ELEM007" name="pair" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pe60751ee2fa64133bd468759fca71bfc" name="int deviceID" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o6e8aa7ee2bb0462ab46691d8002ca0c0251" cid="ELEM008" name="template&lt;szie_t size&gt; receive" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pd8700721ae3d4036a4e894baff4480c5" name="timeOut" type="uint_fast64_t" type-id="uint_fast64_t" default-value="1'000'000" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o8477fc82d3bd4a659b52a7e1535d8901787" cid="ELEM009" name="search" creation-date="01/01/0001 00:00:00" type="uint8_t*" type-id="uint8_t*" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="oa4c87d816b0c4db1b5727b51098d239a684" cid="ELEM010" name="send" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pcb939367681c45b2a70a78fbb4211053" name="uint8_t *data" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o1a279fc381f241d59c4d92425dfaa9b2618" cid="ELEM011" name="setBaud" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pa9e245c81a7b4055b7d1f621faa5e1b0" name="BaudRates baud" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o6d121eede21c4906885727a13d09b3c7943" cid="ELEM015" name="getBaud" creation-date="01/01/0001 00:00:00" type="uint32_t" type-id="uint32_t" visibility="public">
+                <style class="default" />
+              </operation>
+              <operation id="o74d94b57567f4bd998e6d31f2ec75d96994" cid="ELEM005" name="getName" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNameSize&gt;" type-id="hwlib::string&lt;maxNameSize&gt;" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o48394627758347dbbd9740e0da7f232c147" cid="ELEM012" name="setName" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p59ecc4f920ec48d48f9d0e8089ca3359" name="hwlib" type=":string&lt;maxNameSize&gt; name" type-id=":string&lt;maxNameSize&gt; name" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o0527572c5b6c4733b4772f1413bc79fe259" cid="ELEM013" name="setVisibility" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p3664b8d84b934ae0a7b82ac957aeb286" name="bool visible" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o0f8d8a53a6a64d39b2c08211de2b85d3875" cid="ELEM043" name="getPincode" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;pinSize&gt;" type-id="hwlib::string&lt;pinSize&gt;" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o9e48e3ec82f54ba4b2eb89cc15ede72e513" cid="ELEM044" name="setPincode" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="p185edf558eb144b8acdd77e2d083aa65" name="newPincode" type="hwlib::string&lt;pinSize&gt;" type-id="hwlib::string&lt;pinSize&gt;" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+            </operations>
+            <source-codes>
+              <source-code language="ActionScript" />
+            </source-codes>
+          </item>
+        </abstract-items>
+        <layer id="02fb9b81c92a4864ba09fcd965df2eec" name="Default" visible="true" enabled="true" locked="false">
+          <item id="di421526414548198939" iid="4080de522114416d8e1d074fddea192d" creation-date="05/13/2018 22:04:36" order-index="0" type="entity">
+            <layout ax="181" ay="10" awidth="589" aheight="570" x="181" y="10" width="589" height="570" />
+            <class />
+          </item>
+        </layer>
+      </diagram>
+    </model>
+  </models>
+</sim-project>
