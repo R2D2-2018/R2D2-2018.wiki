@@ -17,7 +17,7 @@ It also needs an emergency stop for safety reasons.
 - Emergency stop
 
 ## Class diagram
-![Class diagram](https://i.gyazo.com/04d1b790600b48f9ac637acadd893644.png)
+![Class diagram](https://i.imgur.com/XwWMNfa.png)
 ## Required Hardware
 - uArm Swift Pro
 - Arduino due
@@ -42,6 +42,8 @@ The following user stories were planned for this sprint:
 - Determine G-Codes for desired actions
 - Sending variable coordinates to the uArm
 - Sending variable actions to the uArm
+
+Finally, a lot of refactoring was done of the existing codebase.
 
 ## Sprint 3:
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
