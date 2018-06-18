@@ -20,11 +20,60 @@ None
 
 # Development Log
 ## Sprint 1
-Due to the problems with this module, sprint 1 started in week 4.
 
-We've researched live video streaming codecs and network programming because the R.T. was unable to finish their research. Sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, a class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to finish the first sprint.
+We've created the repository and started working on a base64 class. This class is used for encoding and decoding with the base64 codec. The class also has support for padding, this can be turned on or off in the settings. The way base64 works is by turning 3 bytes into 4. Below is an example of encoding the string "Man". Binary value of 6 bits is compared to the base64 LUT which contains the encoded chars.
 
-The class diagram and the idea behind it can be found [here](https://trello.com/c/pZk8NYM2).
+<table>
+<thead>
+  <tr>
+    <th colspan="8">M</th>
+    <th colspan="8">a</th> 
+    <th colspan="8">n</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+<td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td>
+</tr>
+<tr>
+<td colspan="6" align="center">T</td>
+<td colspan="6" align="center">W</td>
+<td colspan="6" align="center">F</td>
+<td colspan="6" align="center">u</td>
+</tr>
+</tbody>
+</table>
+
+Decoding is usually done by converting the 4 bytes back into 3.
+
+More information can be found [here](https://en.wikipedia.org/wiki/Base64).
+
+## Sprint 2
+
+Not much has been done this sprint due to problems with the build environment and the confusing description of this module. During this sprint we've done more research on live video streaming techniques and implementations and we've discussed problems with the module and its description. 
+
+We've also decided that base64 is rather ineffective for live video streaming due to the way the codec works. After doing some research on video streaming codecs we've decided to go for H.264. OpenCV can be used to implement this codec, although changes have to be made because OpenCV does not support live video streaming.
+
+## Sprint 3
+
+This sprint, we've met up with the teams who are working on the camera and object recognition modules. We've also researched the H.264 codec and live video streaming communication methods. The link to the sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). 
+
+We met up to talk about the compatibility between our modules. This was deemed necessary because the camera module was being developed for the Arduino, which doesn't have the hardware to support live video streaming. We were also approached by object recognition due to some confusion, this was resolved after contact with the board.
+
+After the contact with the board, we've also decided to have a meeting to discuss the functionality and goal of the LVF module.
+
+## Sprint 4
+*Due to the problems with this module, slice 1 started in sprint 4.
+
+After the meeting with the board on Monday, we started updating the documentation of this module.
+
+We've done research on network programming. From the research we've concluded that UDP multicast can best be used for the live video feed due to the ability to easily send to one or multiple clients at once.
+
+We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, an early version class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to finish this slice.
+
+![Class diagram LVF unfinished](https://drive.google.com/open?id=1LkdoZlvhmOp1tG-yxtbaK7Z3BeQ9SHu9)
+
+The class diagram and the idea behind it can also be found [here](https://trello.com/c/pZk8NYM2).
 
 # Research Summary
 The chart below shows all gathered data for face recognition tested on different bit rates. It can been seen that the average performance is best at 1000 kbps and slightly decreases at 3000 and 7000 kbps. This is because of deficiencies in the face recognition algorithm that tests the performance.
