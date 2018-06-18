@@ -59,6 +59,17 @@ This sprint we had some discussions with other teams that worked on other module
 
 We did some research to the Raspberry Pi camera module. This module can be used in combination with opencv that the some other modules are using. This would lead to a camera module that is easier for the other modules to use than the OV7670. The Raspberry Pi camera module also has a higher quality the OV7670. The downside is that the price of the Raspberry Pi camera module is a lot higher then that of the OV7670. But we would suggest to use the Raspberry pi module for the implementation of this module.
 
+## Sprint5(team 6)
+With the knowledge of the previous team (team5) we figured out that the OV7670 required a hardware interrupt to be functional. The register REG_PIOC_PDSR is responsible for the IO of the xCLK pin that is connected to the camera. The pin will provide a 12bit value which is stored insides this register. The first 4 bits are used as a status indicator (image has been taken, corrupt image, etc..). For some reason it is not possible to read the first 4 bits out of the register. This causes the output result to the default of (ASCII 129). See end result:
+![fail 1](https://user-images.githubusercontent.com/22615455/41534426-d73e32ca-72fe-11e8-806a-11a9ac4c4c17.jpeg)
+
+You also need a hardware interrupt on the falling edge of the pxCLK to ensure the VSYNC task does not intervene with the buffer write task of the camera. `HWLIB` does not provide the functionality of a hardware interrupt.
+
+We also tested the register to see if we are not experiencing an hardware failure. We used a register/hardware test from a [webblog](http://privateblog.info/chtenie-registrov-arduino-due-i-ov7670/). The results are as followed: 
+![fail2](https://user-images.githubusercontent.com/22615455/41534463-f012abc8-72fe-11e8-9d2c-f6e1ad5bc68e.jpeg)
+     
+As you can see from the results, the registers on the OV7670 can not be addressed which means the camera is likely broken. This can be because of the high clock frequency of 10Mhz which was required by the datasheet, but discouraged by multiple sources on arduino and mbed forums.  
+ 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 
