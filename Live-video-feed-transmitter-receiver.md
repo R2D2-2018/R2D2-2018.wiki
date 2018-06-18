@@ -71,7 +71,7 @@ We've done research on network programming. From the research we've concluded th
 
 We've updated the description of the Wiki and Trello card, created the first slice, an initial set-up, an early version class diagram and implemented some dummy classes and methods. Due to time constraints we've not been able to finish this slice.
 
-![Class diagram LVF unfinished](https://drive.google.com/open?id=1LkdoZlvhmOp1tG-yxtbaK7Z3BeQ9SHu9)
+![Class diagram LVF unfinished](https://lh3.googleusercontent.com/DkFpKRlO79kdHCNYOsfrXc_9w-IGbKFkVz4N7kWPkZY77y_g3BKZLvF5h4LDYXOgwXEs1BTNPFk6W0fjjh-Y=w1920-h947-rw)
 
 The class diagram and the idea behind it can also be found [here](https://trello.com/c/pZk8NYM2).
 
