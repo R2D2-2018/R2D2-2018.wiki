@@ -19,7 +19,10 @@ With the use of this library, users are able to:
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
 
-## Class diagram
+## Class structure
+Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTCommunication```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a UARTCommunication object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
+```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
+
 [Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
 
 ![Class Diagram](https://i.imgur.com/dcJGvvW.png)
