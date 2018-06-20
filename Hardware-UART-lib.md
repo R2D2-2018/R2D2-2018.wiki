@@ -25,6 +25,11 @@ With the use of this library, users are able to:
 ![](https://i.imgur.com/6NkXOtK.png)
 
 ## Example code
+The following piece of code gives a simple example of how to send a message using the hardware UART controller.
+Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
+
+An extended example, with the use of the UART library within classes (dependency injection) can be found [here](https://github.com/R2D2-2018/UART_LIB/blob/master/src/main.cpp)
+
 ```cpp
 #include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
@@ -45,8 +50,6 @@ int main() {
     UARTLib::HardwareUART connHw(115200, UARTLib::UARTController::ONE);
     ///< Initiailze a mock/fake UART connection. Use this one in your tests.
     UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
-
-    char availableRealUART = 0, availableFakeUART = 0;
 
     while (true) {
         connHw << "Hello World!\n";
