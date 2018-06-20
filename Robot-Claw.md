@@ -18,6 +18,15 @@ The Uarm and the arduino should be connected in the following way:
 - Arduino RX1(19) -> uArm TX2)(D16) 
 - Arduino GND     -> uArm GND
 
+## Documentation
+The documentation for the claw is located in the same document as the documentation for the uArm:
+[Documentation](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf) (Please see page 41 for details about the actual commands).
+
+### Flaw in the documentation
+As it turns out, the documentation is flawed. The error responses are not what they should be according ot the documentation. The error codes are listed on page 44, with a description about their meaning. The issue is, that this isn't actually what is returned. The uArm doens't just return codes, it returns error messages. These full statements are much harder to catch and handle, since they are full sentences.
+
+_Note: More research is necessary to fully confirm this flaw_
+
 # Class Diagram
 ![](https://i.imgur.com/oxVHitF.png)
 
