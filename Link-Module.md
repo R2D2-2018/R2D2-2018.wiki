@@ -58,6 +58,9 @@ During development of the proof of concept developed by Julian it was found out 
 ### Short Term Solution
 For now, UART will be used to communicate between the master and slaves. The link module’s interface is designed for expansion with, for example, I2C.
 
+### RSC
+Wrote a detailed explanation about RSC and how it should function. It can be read under heading "RSC - R2D2 Simple Config"
+
 # Research Summary
 
 Het doel van de Link module is om het mogelijk te maken om de andere modules, die binnen het R2D2 vallen, op een ‘Plug ‘N Play’ manier aan elkaar te kunnen koppelen zodat er een ‘complete’ robot ontstaat die voor een bepaald doel ingezet kan worden. Dit maakt het mogelijk om geheel modulair een robot op te stellen.  
