@@ -3,7 +3,7 @@
 The Linkmodule is the core module for communications. It is designed to handle all wired communications between modules in R2D2. It is the de-facto communications standard for sending and retrieving commands in R2D2.
 
 ### Commands:
-> These commands are sent to the master module from slave modules
+> These commands are sent to the master module from slave modules<br> 
 > The master module represents the link module
 
 `waitForAddress(): void`
