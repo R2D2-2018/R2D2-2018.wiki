@@ -34,7 +34,7 @@ RSC is the protocol used to distribute addresses to slaves of an assembly of mod
 
 ![R2D2 Simple Config Lifeline Diagram](img/r2d2-simple-config-lifeline-diagram.png)
 
-The above lifeline diagram explains how this procedure goes.
+<sup>The above lifeline diagram explains how the RSC procedure works.</sup>
 
 #### Link module
 The link module periodically broadcasts an available address, until all required modules have been configured by the technician.
