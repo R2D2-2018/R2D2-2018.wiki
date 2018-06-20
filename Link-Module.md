@@ -29,6 +29,11 @@ Polls the I2C bus until the provided amount of frames with incremental frame id'
 - Arduino Due
 - Slaves (any other module)
 
+# RSC - R2D2 Simple Config
+RSC is the protocol used to distribute addresses to slaves of an assembly of modules. In the final product, modules have to obtain a unique address. This address cannot be hardcoded into the modules since this would create collisions when a robot uses, for example, multiple distance sensors. It also cannot be configured at only the link module's side, since each module must know its own address. Thats when RSC comes into place.
+
+![R2D2 Simple Config Lifeline Diagram](img/r2d2-simple-config-lifeline-diagram.png)
+
 # Development Log
 
 ## Sprint 1
