@@ -5,6 +5,8 @@
 As UART communication is necessarily for at least two modules (robotic arm and robotic claw), scrum master Sam decided in cooperation with the board that the UART communication library should be available within the entire build environment.
 In this way, the developers of other modules would not need to write there own UART libraries and thus save a lot of time.
 
+The UART library is maintained by Wiebe ([@wvanbreukelen](https://github.com/wvanbreukelen)). If you have any questions concerning the use of this library, feel free to ask him.
+
 ## Features
 
 With the use of this library, users are able to:
@@ -55,10 +57,6 @@ int main() {
     }
 }
 ```
-
-## Contact
-
-The UART library is developed by Wiebe. If you have any questions concerning the library, feel free to ask him.
 
 
 
