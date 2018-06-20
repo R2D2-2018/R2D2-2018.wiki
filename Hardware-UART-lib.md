@@ -10,12 +10,14 @@ In this way, the developers of other modules would not need to write there own U
 ## Features
 
 With the use of this library, users are able to:
-- send single bytes.
-- send multiple bytes.
-- send strings.
-- receive bytes.
-- select multiple (high-speed) baudrates for different applications.
-- use all three dedicated UART controllers available on the Arduino Due.
+- Send single bytes.
+- Send multiple bytes.
+- Send strings.
+- Receive bytes.
+- Use all available operators within ```hwlib::ostream``` and ```hwlib::istream```.
+- Select multiple (high-speed) baudrates for different applications.
+- Use all three dedicated UART controllers available on the Arduino Due.
+- Fake a UART hardware implementation for unit testing purposes.
 
 ## Class design
 [Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
