@@ -34,6 +34,17 @@ RSC is the protocol used to distribute addresses to slaves of an assembly of mod
 
 ![R2D2 Simple Config Lifeline Diagram](img/r2d2-simple-config-lifeline-diagram.png)
 
+The above lifeline diagram explains how this procedure goes.
+
+#### Link module
+The link module periodically broadcasts an available address, until all required modules have been configured by the technician.
+#### Slave
+The slave places the most recently broadcasted address into temporary memory. Once the address select pin is pulled down, the slave receives a confirmation signal for the broadcasted address and finalizes the address. Finalization is done by putting the temporarily stored address into EEPROM or flash memory. Once finalization is done this module is configured and ready to work with its assigned bus address, even after being fully powered down.
+#### Address Select Pin
+In order for the slave to know whether to use the last broadcasted address, a pin must be pulled down. That pin is the Address Select Pin or ASP. This pin can be pulled down to ground using a button or using a piece of hardware configuring the slaves.
+#### Technician
+This is the configuring unit for the link module. Since the link module cannot tell slaves with colliding addresses what address to use, the technician is required to do this. The role of the technician can also be done by a machine in mass production environments.
+
 # Development Log
 
 ## Sprint 1
