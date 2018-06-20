@@ -14,7 +14,7 @@ With the use of this library, users are able to:
 - Send multiple bytes.
 - Send strings.
 - Receive bytes.
-- Use all available operators within ```hwlib::ostream``` and ```hwlib::istream```.
+- Use all available operators within ```hwlib::ostream``` and ```hwlib::istream``` classes.
 - Select multiple (high-speed) baudrates for different applications.
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
@@ -26,49 +26,31 @@ With the use of this library, users are able to:
 
 ## Example code
 ```cpp
-/**
- * @file
- * @brief     main.cpp for ROBOT_CLAW module
- * @author    Wiebe
- * @license   See LICENSE
- */
-
+#include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
 
-#include "claw.hpp"
-#include "uart_connection.hpp"
-
-
+/**
+ * @brief Example for using the UART library, with and without real hardware access.
+ * Use the one without hardware access (mock) for tests.
+ */
 int main() {
     WDT->WDT_MR = WDT_MR_WDDIS;
 
     namespace target = hwlib::target;
 
+    ///< Wait a litle bit for proper initialization.
     hwlib::wait_ms(500);
 
-    hwlib::cout << "Initialized transceiver" << hwlib::endlRet;
+    ///< Initialize a hardware UART connection, with a baudrate of 115200 and using RX1 and TX1 on the Arduino Due.
+    UARTLib::HardwareUART connHw(115200, UARTLib::UARTController::ONE);
+    ///< Initiailze a mock/fake UART connection. Use this one in your tests.
+    UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 
-
-    /// Initialize UART controller 3. Use a 115200 baudrate to send and receive (used by the uArm Swift Pro to send Gcode commands).
-    UARTConnection conn(115200, UARTController::THREE);
-    hwlib::wait_ms(500);
-
-    long startMsReceive = hwlib::now_us() / 1000;
-    long startMsSend = hwlib::now_us() / 1000;
+    char availableRealUART = 0, availableFakeUART = 0;
 
     while (true) {
-        if ((hwlib::now_us() / 1000) - startMsSend > 2500) {
-            startMsSend = hwlib::now_us() / 1000;
-            conn << "Hello World!";
-        }
-
-        if (conn.available() > 0 && (hwlib::now_us() / 1000) - startMsReceive > 30) {
-            startMsReceive = hwlib::now_us() / 1000;
-
-            for (unsigned int i = 0; i < conn.available(); i++) {
-                hwlib::cout << conn.receive();
-            }
-        }
+        connHw << "Hello World!\n";
+        connMock << "Hello World!\n";
     }
 }
 ```
