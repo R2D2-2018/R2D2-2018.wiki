@@ -78,19 +78,19 @@ After we managed to make it work, we decided to port it over to C++. We encounte
 In the previous python code, you were not able to apply the recorded fps to the h264 file which was generated. To do this we used a library called [MP4Box](https://gpac.wp.imt.fr/mp4box/) made by [GPAC](https://gpac.wp.imt.fr/). To use the ported C++ correctly you need to go through the installation process:
 
 **install gpac**
-`cd /home/pi/{direction of R2D2 folder}`
-`sudo apt-get install subversion`
-`svn co https://svn.code.sf.net/p/gpac/code/trunk/gpac gpac`
+* `cd /home/pi/{direction of R2D2 folder}`
+* `sudo apt-get install subversion`
+* `svn co https://svn.code.sf.net/p/gpac/code/trunk/gpac gpac`
 
 **Configure MP4Box**
-`cd gpac`
-`./configure --disable-opengl --use-js=no --use-ft=no --use-jpeg=no --use-png=no --use-faad=no --use-mad=no --use-xvid=no --use-ffmpeg=no --use-ogg=no --use-vorbis=no --use-theora=no --use-openjpeg=no`
-`make`
-`make install`
-`cp bin/gcc/libgpac.so /usr/lib`
+* `cd gpac`
+* `./configure --disable-opengl --use-js=no --use-ft=no --use-jpeg=no --use-png=no --use-faad=no --use-mad=no --use-xvid=no --use-ffmpeg=no --use-ogg=no --use-vorbis=no --use-theora=no --use-openjpeg=no`
+* `make`
+* `make install`
+* `cp bin/gcc/libgpac.so /usr/lib`
  
 **Check if MP4Box is installed correctly**
-`MP4Box -version`
+* `MP4Box -version`
 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
