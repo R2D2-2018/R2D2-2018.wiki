@@ -19,10 +19,10 @@ With the use of this library, users are able to:
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
 
-## Class design
+## Class diagram
 [Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
 
-![](https://i.imgur.com/6NkXOtK.png)
+![Class Diagram](https://i.imgur.com/dcJGvvW.png)
 
 ## Example code
 The following piece of code gives a simple example of how to send a message using the hardware UART controller.
