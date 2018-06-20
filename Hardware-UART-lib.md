@@ -1,5 +1,3 @@
-*Under construction.*
-
 **Github repository:** [link](https://github.com/R2D2-2018/UART_LIB)
 
 ## Note
