@@ -51,12 +51,13 @@ We changed the class layout to accomodate a second ultrasonic (HCSR04) sensor. W
 ## Sprint 5
 We refactored the Distance and Filter classes to allow easier interfacing with either of them.
 Any filter used in this module will now inherit the Filter interface class, which contains the function get(int *values, int size) : int. By entering an array of integers of arbitrary length into the parameter of this function, the program will return a 'filtered' int value. The functionality for a Median filter was already implemented in a previous sprint, so I refactored this function to fit the current class design as well. The Kalman filter class only contains dummy functionality, as it simply returns the first element from the array given in the parameter. We plan on researching the possibilities for implementing this filter in the next sprint.
+The Distance class has also been refactored, giving us a `getDistance(): Integer` function from which to get the measured distance. Furthermore, some new functions have been declared (namely `setSensor(Sensor: Auto | Lidar | Ultrasonic)`, `setUnit(Unit: cm | inch)` & `setFilter(Filter: Median | Kalman, Size: Integer)`. These functions change the behaviour of the Distance class and the way in which getDistance calculates its values. One issue we stumbled upon was that testing was seemingly impossible in Travis, given the fact that no physical hardware can be tested this way. We solved this by creating a Test Bench, emulating the functionality of the SONAR-sensor in software. This test bench can be constructed using a delay as parameter which depicts the amount of delay between the trigger- and echo pins in microseconds. We also used the UART Test Bench, created by Wiebe, to test the LIDAR.
 
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
 * https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
 * http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx
-
+time
 # Research Summary
 
 In this subquestion we looked at the different methods that are used to measure distance in the domain which is relevant for the purpose of this project. The domain is defined as follows: "Using the given method, it needs to be possible to accurately measure distance between the measuring sensor itself and a foreign object that is within a range of one centimeter and ten meters away from the sensor. In this definition, the word accurately refers to a maximal error margin of 1 centimeter."
