@@ -1,18 +1,46 @@
 # Link Module
 ## Description
-This module will be the brains of the robot, it will take multiple other modules and create a specialiced robot for a specifiek job. 
+The Linkmodule is the core module for communications. It is designed to handle all wired communications between modules in R2D2. It is the de-facto communications standard for sending and retrieving commands in R2D2.
+
+### Commands:
+> These commands are sent to the master module from slave modules<br> 
+> The master module represents the link module
+
+`waitForAddress(): void`
+Blocks operations of the calling slave until the linkmodule dispatches an integer for the slave to use as identifier. This function must exit successfully before a module may begin operation.
+
+`pushData(data: DataFrames): void`
+Puts the array of DataFrames on the I2C bus with recipient ID of the link module. 
+
+`pullData(frames: Integer, timeout: Milliseconds = 100): DataFrames`
+Polls the I2C bus until the provided amount of frames with incremental frame id's with the slave MCU's ID were provided by the master.
 
 ## Functionalities
-* Can perform pre-programmed tasks by utilizing other modules
+- Dispatches addresses to slave modules
+- Tunnels communication between modules
 
+## Final Product Required Hardware
+- I2C Bus
+- Arduino Due
+- Slaves (any other module)
 
-## Required Hardware
-* Raspberry Pi v3
+## Currently Required Hardware
+- UART Line
+- Arduino Due
+- Slaves (any other module)
 
 # Development Log
 
 ## Sprint 1
 In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
+
+## Sprint 6
+### I2C Hwlib Limitation
+During development of the proof of concept developed by Julian it was found out that the hwlib used by R2D2 developed by W. van Ooijen does not support I2C as a slave. This means it is not directly possible for the link module to use I2C as the communications protocol.
+(Source: Wouter van Ooijen)
+
+### Short Term Solution
+For now, UART will be used to communicate between the master and slaves. The link module’s interface is designed for expansion with, for example, I2C.
 
 # Research Summary
 

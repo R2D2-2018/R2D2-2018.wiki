@@ -46,7 +46,7 @@ In this sprint, a calibration function should have been implemented, however, th
 What was added is the getDeltaResistance() function, which returns the resistance difference with the resistance of the strain gauge in unstrained condition.
 
 ## Sprint 5
-In this sprint we decided to use a flex sensor instead of the not-arriving strain gauge. The StrainGauge class has ben rebuilt a bit to mostly measure resistance and calibrating to a resistance 0 point. A FlexSensor class is inherited by the StrainGauge class and features a getAngle function. Using the measured resistance and mapping it to degrees, the angle of the flex sensor can be measured.
+In this sprint we decided to use a flex sensor instead of the not-arriving strain gauge. The StrainGauge class has been rebuilt a bit to mostly measure resistance and calibrating to a resistance 0 point. A FlexSensor class is inherited by the StrainGauge class and features a getAngle function. Using the measured resistance and mapping it to degrees, the angle of the flex sensor can be measured.
 
 ![Class Diagram](https://i.imgur.com/Riwi3y1.png)
 

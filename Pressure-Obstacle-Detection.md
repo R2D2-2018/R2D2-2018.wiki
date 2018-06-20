@@ -21,8 +21,8 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 * Detect objects within a short range of the system, and the distance to these objects
 * Send out a warning signal when an object is too close to or touching the system
 ## Required Hardware
-* Ultrasonic Distance Sensor: HC-SRO4
-* Pressure Sensor: Flex Sensor 2.2"
+* Ultrasonic Distance Sensor: HC-SRO4 (Owned by Wouter)
+* Pressure Sensor: Flex Sensor 2.2" (Owned by Wouter)
 
 # Class Diagram
 Updated 17-6-2018

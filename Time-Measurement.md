@@ -22,6 +22,10 @@ The TimeManager class is also able to set an alarm and timer.
 
 [[img/TimeManager.png]]
 
+Envisioned STD:
+
+[[img/TimeMeasurementSTD.png]]
+
 ## Functionalities
 - Get current time on RTC module.
 - Set time on RTC module to desired time.
