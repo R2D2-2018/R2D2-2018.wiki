@@ -19,6 +19,100 @@ With the use of this library, users are able to:
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
 
+## Install the library
+### Step 1
+To use the library, you will have to include it within your build environment. To do this, open a shell and execute the following commands within your build environment folder.
+- ```git pull``` : updates the build environment itself.
+- ```git submodule update --init``` : loads the submodules.
+
+### Step 2 
+In your module, add the following to Sources.cmake
+```
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+```
+
+Append the following lines to the file sources:
+
+```
+${uart_lib}/src/mock_uart.cpp
+${uart_lib}/src/uart_connection.cpp
+```
+Your Sources.cmake file will look something like this:
+
+```
+# Libraries:
+
+link_libraries (gcc)
+
+set (hwlib ${build_environment}/libraries/hwlib)
+include_directories (${hwlib}/library)
+
+set (catch ${build_environment}/libraries/Catch2)
+include_directories (${catch}/single_include)
+
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+
+# Source Files:
+
+set (sources
+    ${uart_lib}/src/mock_uart.cpp
+    ${uart_lib}/src/uart_connection.cpp
+    src/wrap-hwlib.cpp
+)
+```
+
+Then, again add the following statement to BuildModule.cmake
+```
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+```
+
+
+Append the following file to the file sources:
+```
+${uart_lib}/src/hardware_uart.cpp
+```
+
+Your BuildModule.cmake file will look something like this:
+```
+include (${build_environment}/flags.cmake)
+
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+
+set (sources ${sources}
+    src/main.cpp
+    src/wrap-hwlib.cpp
+    src/libc-stub.cpp
+    ${uart_lib}/src/hardware_uart.cpp
+)
+
+add_definitions (-DBMPTK_TARGET_arduino_due
+                 -DBMPTK_TARGET=arduino_due
+                 -DBMPTK_BAUDRATE=19200)
+
+set (cxxflags
+    "-Os"
+    "-ffunction-sections"
+    "-fdata-sections"
+    "-fno-exceptions"
+    "-fno-rtti"
+    "-fno-threadsafe-statics")
+
+string (REGEX REPLACE ";" " " cxxflags "${cxxflags}")
+set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${cxxflags}")
+set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -nostartfiles -nostdlib -Wl,--defsym=STACK_SIZE=92160")
+
+# The target chip that is compiled for:
+include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake)
+
+# The flashscript used to flash the binary (optional):
+include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino_due.cmake)
+```
+
+
 ## Class structure
 Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
 ```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
