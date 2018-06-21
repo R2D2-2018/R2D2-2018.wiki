@@ -54,7 +54,7 @@ This example prints the current temperature to the serial output of an Arduino D
 ```C++
 auto pin_dht22 = hwlib::target::pin_in_out(hwlib::target::pins::a4);
 DHT22 dht22 = DHT22(pin_dht22);
-hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
 ``` 
  
 # Development Log
