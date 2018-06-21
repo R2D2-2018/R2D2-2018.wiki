@@ -27,6 +27,19 @@ Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UAR
 
 ![Class Diagram](https://i.imgur.com/dcJGvvW.png)
 
+## Development Log
+#### Sprint 6
+Fixed issues with unit testing capabilities. Including ```uart_connection``` within the testing environment ended up with a error like: ```Usart not defined```. In this sprint, I've addressed this issue. I've refactored the codebase, see the [latest class diagram]().
+
+#### Sprint 2
+Written library. User is able to:
+- Send single bytes.
+- Send multiple bytes.
+- Send strings.
+- Receive bytes.
+- Select multiple (high-speed) baudrates for different applications.
+- Use all three dedicated UART controllers available on the Arduino Due.
+
 ## Example code
 The following piece of code gives a simple example of how to send a message using the hardware UART controller.
 Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
