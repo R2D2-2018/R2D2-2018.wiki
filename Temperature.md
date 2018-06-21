@@ -15,7 +15,7 @@ The following hardware is required/used for this module:
 - A DHT22 and/or DHT11 Temperature(and Humidity) Sensor, for environmental temperature sensing.
 
 ## Examples
-# DHT11
+### DHT11
 Print the current temperature to the serial output of an Arduino Due once.
 
 ```C++
@@ -46,7 +46,7 @@ while (true) {
 }
 ```
 
-# DHT22
+### DHT22
 The DTH22 is used the same way as the DHT11 except the name of course.
 
 This example prints the current temperature to the serial output of an Arduino Due once.
