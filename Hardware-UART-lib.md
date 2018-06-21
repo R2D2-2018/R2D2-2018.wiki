@@ -127,7 +127,7 @@ class ExampleUARTUser {
 
 We can inject a ```UartLib::MockUART``` instance into the constructor:
 ```cpp
-///< Initiailze a mock/fake UART connection. Use this one in your tests.
+///< Initialize a mock/fake UART connection. Use this one in your tests.
 UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 ```
 
