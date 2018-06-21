@@ -111,28 +111,26 @@ include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake)
 # The flashscript used to flash the binary (optional):
 include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino_due.cmake)
 ```
+## Unit tests
+You may use the UART library within your unit tests.
+Both the real UART implemention (```UARTLib::HardwareUART```) and the mock UART implementation (```UARTLib::MockUART```) share the same superclass, ```UARTLib::UARTConnection```.
+A class would expect a ```UartLib::UARTConnection``` reference:
+```cpp
+class ExampleUARTUser {
+  private:
+    UARTLib::UARTConnection &conn;
 
+  public:
+    ExampleUARTUser(UARTLib::UARTConnection &conn) : conn(conn){};
+};
+```
 
-## Class structure
-Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
-```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
+We can inject a ```UartLib::MockUART``` instance into the constructor:
+```cpp
+///< Initiailze a mock/fake UART connection. Use this one in your tests.
+UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
+```
 
-[Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
-
-![Class Diagram](https://i.imgur.com/dcJGvvW.png)
-
-## Development Log
-#### Sprint 6
-Fixed issues with unit testing capabilities. Including ```uart_connection``` within the testing environment ended up with a error like: ```Usart not defined```. In this sprint, I've addressed this issue. I've refactored the codebase, see the [latest class diagram]().
-
-#### Sprint 2
-Written library. User is able to:
-- Send single bytes.
-- Send multiple bytes.
-- Send strings.
-- Receive bytes.
-- Select multiple (high-speed) baudrates for different applications.
-- Use all three dedicated UART controllers available on the Arduino Due.
 
 ## Example code
 The following piece of code gives a simple example of how to send a message using the hardware UART controller.
@@ -167,6 +165,29 @@ int main() {
     }
 }
 ```
+
+## Class structure
+Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
+```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
+
+[Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
+
+![Class Diagram](https://i.imgur.com/dcJGvvW.png)
+
+## Development Log
+#### Sprint 6
+Fixed issues with unit testing capabilities. Including ```uart_connection``` within the testing environment ended up with a error like: ```Usart not defined```. In this sprint, I've addressed this issue. I've refactored the codebase, see the [latest class diagram]().
+
+#### Sprint 2
+Written library. User is able to:
+- Send single bytes.
+- Send multiple bytes.
+- Send strings.
+- Receive bytes.
+- Select multiple (high-speed) baudrates for different applications.
+- Use all three dedicated UART controllers available on the Arduino Due.
+
+
 
 
 
