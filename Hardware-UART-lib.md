@@ -34,13 +34,13 @@ include_directories (${uart_lib}/src)
 
 Append the following lines to the file sources:
 
-```
+```make
 ${uart_lib}/src/mock_uart.cpp
 ${uart_lib}/src/uart_connection.cpp
 ```
 Your Sources.cmake file will look something like this:
 
-```
+```make
 # Libraries:
 
 link_libraries (gcc)
@@ -64,19 +64,19 @@ set (sources
 ```
 
 Then, again add the following statement to BuildModule.cmake
-```
+```make
 set (uart_lib ${build_environment}/libraries/UART_LIB)
 include_directories (${uart_lib}/src)
 ```
 
 
 Append the following file to the file sources:
-```
+```make
 ${uart_lib}/src/hardware_uart.cpp
 ```
 
 Your BuildModule.cmake file will look something like this:
-```
+```make
 include (${build_environment}/flags.cmake)
 
 set (uart_lib ${build_environment}/libraries/UART_LIB)
