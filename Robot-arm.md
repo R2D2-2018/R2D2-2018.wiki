@@ -17,7 +17,7 @@ It also needs an emergency stop for safety reasons.
 - Emergency stop
 
 ## Class diagram
-![Class diagram](https://i.imgur.com/XwWMNfa.png)
+![Class diagram](https://i.imgur.com/v1QaLPV.png)
 
 ## Sample code
 ```cpp
@@ -55,13 +55,19 @@ while (true) {
 - uArm Swift Pro
 - Arduino due
 - Some connector cables male to female
+- Button
 
 ## Connections
 - Arduino TX1(18) -> uArm RX2(D17)
 - Arduino RX1(19) -> uArm TX2(D16)
 - Arduino GND -> uArm GND
+- Arduino GND -> Button GND
+- Arduino D50 -> Button Positive
 
 # Development Log
+## Sprint 6
+In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement. Wiebe implemented the updated UART lib.
+
 ## Sprint 5 (module switch):
 In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
 Also, we are able to receive the position of the arm expressed in coordinates. To be able to do this, we did parse the GCode responses send from the uArm ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9)).
