@@ -14,6 +14,49 @@ The following hardware is required/used for this module:
 - An Arduino DUE, used as microcontroller.
 - A DHT22 and/or DHT11 Temperature(and Humidity) Sensor, for environmental temperature sensing.
 
+## Examples
+# DHT11
+Print the current temperature to the serial output of an Arduino Due once.
+
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+``` 
+Print the temperature every 2s to the serial output.
+
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+while (true) {
+    hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+}
+``` 
+
+Check if a threshold is passed.
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+// Set the threshold
+dht11.setTreshold(15);
+while (true) {
+    hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+    // Check if the current value is above the set threshold.
+    hwlib::cout << "Above Treshold?" << dht11.checkTreshold() << '\r' << '\n';
+}
+```
+
+# DHT22
+The DTH22 is used the same way as the DHT11 except the name of course.
+
+This example prints the current temperature to the serial output of an Arduino Due once.
+
+```C++
+auto pin_dht22 = hwlib::target::pin_in_out(hwlib::target::pins::a4);
+DHT22 dht22 = DHT22(pin_dht22);
+hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+``` 
+ 
 # Development Log
 
 ## Sprint 1/2, Team 2
