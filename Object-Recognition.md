@@ -2,26 +2,7 @@ See the modules [Trello card](https://trello.com/c/McHxLivF/67-object-recognitio
 ## Description
 This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation and position the object might have, in respect to the orientation found in the sample image.
 
-Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
-
-## Functionalities
-`loadImage(image: image): imageObject`
-Loads in an image or image feed path
-
-`getResults(): image`
-Returns the object recognized image
-
-`extractFeatures(image: SampleImage): FeatureList`
-Extracts the features of the sample image and creates a feature list.
-
-`detectFeatures(features: FeatureList): image`
-detects given features of the loaded image or image feed path.
-
-`getResultsMetaData(): MetaData`
-Returns the metadata such as position, orientation ect. of the recognised result image.
-
-`displayFeatures(image: image)`
-Displays the current recognised features on-screen.
+Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
  
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
