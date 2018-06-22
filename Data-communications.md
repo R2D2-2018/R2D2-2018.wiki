@@ -20,6 +20,7 @@ TIP: The documentation of this code is very bad and most error messages are hard
 
 ## Functionalities
 **I2C on the Arduino Due:** 
+
 *I2C class in `src/I2C.hpp` and uses hwlib so needs to be build in the BMPTK toolchain*
 * **Read**:
   * An I2C object can use the read() functions to read a single byte or multiple bytes of data from the connected device(s).
@@ -38,6 +39,7 @@ SCL is mapped on SCL1
 SDA is mapped on SDA1
 
 **I2C on the ESP32:**
+
 *I2cEsp class is in `ESP/I2C_ESP32/main/I2C_ESP.hpp` and uses the ESP32 toolchain*
 * **Master and slave mode**: 
   * When creating an I2cEsp object you have the option to set the operation mode to master. It is slave by default. Code for the master and the slave are separated from each other.
