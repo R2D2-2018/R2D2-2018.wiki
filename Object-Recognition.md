@@ -10,7 +10,7 @@ By including `open_cv.hpp` it's possible to use the openCV library.
 Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
 ### Sample images
-You can make SampleImage objects which hold a openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
+You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
 * **Including:**
   * `#include `sample_image.hpp`
 * **Instantiating:**
