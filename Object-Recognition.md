@@ -1,41 +1,34 @@
-Trello link: https://trello.com/c/McHxLivF/67-object-recognition
-
-# Module
+See the modules [Trello card](https://trello.com/c/McHxLivF/67-object-recognition) and [Trello board](https://trello.com/b/wFDaN4Xj/object-recognition).
 ## Description
 This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation and position the object might have, in respect to the orientation found in the sample image.
 
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
 
-## NOTE: THE INSTALLATION GUIDE IS DEPRECATED!
-In order for users of this module to install OpenCV correctly, I (Dylan) have made an install script which must be ran from the repository folder. This install script is called: opencv_install.sh. It can currently be found here: https://github.com/R2D2-2018/OBJECT_RECOGNITION/blob/feature-image-viewer/opencv_install.sh
-Please do note that this script has been made for and tested on Ubuntu alone. If you have a different Linux distro and the build fails, please contact me on Telegram to resolve all issues.
-
 ## Functionalities
-- Loading in Image or Image feed with (user input) image path
-- Displaying Image results in a GUI (OpenCV High GUi)
-- Detecting FeatureList of Image
-- Computing DescriptorList of Image
-- Comparing DescriptorLists to find a match
-- Provide meta data belonging to a match
-    - position, orientation, etc
-- Finding features and descriptors in a live video feed (in different types of formats)
-    - Image lists
-    - file name 
-    - attached usb camera
-- Displaying features and descriptors of a live video feed inside a window
-- Comparing features and descriptors from a live video feed with a sample image
-    - Showing this live inside a window
-- Ability to run tasks along side video feed
-- Ability to change frame content with an inserted function 
-- Calculating Homograph matrix 
+`loadImage(image: image): imageObject`
+Loads in an image or image feed path
+
+`getResults(): image`
+Returns the object recognized image
+
+`extractFeatures(image: SampleImage): FeatureList`
+Extracts the features of the sample image and creates a feature list.
+
+`detectFeatures(features: FeatureList): image`
+detects given features of the loaded image or image feed path.
+
+`getResultsMetaData(): MetaData`
+Returns the metadata such as position, orientation ect. of the recognised result image.
+
+`displayFeatures(image: image)`
+Displays the current recognised features on-screen.
  
 ## Required Hardware
-- PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
-- Nvidea Jetson Tx2 (only if greater realtime performance is required)
+- PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
+- Camera (simple USB webcam)
 
-## Class Diagram 
-This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1nuZ6DfSztIkhYvd8pzGA3oSvWwHZDH1K) 
-![inital class diagram](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png)
+## Class Diagram
+The code is currently being "repaired" which means that the code will be partially rewritten. A new class diagram will be created, but for an indication about the previous state of the code the old class diagram can be seen [here](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png), with extended diagrams on Google Drive ([link](https://drive.google.com/open?id=1nuZ6DfSztIkhYvd8pzGA3oSvWwHZDH1K)).
 
 # Development Log
 
