@@ -172,7 +172,7 @@ Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UAR
 
 [Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
 
-![Class Diagram](https://i.imgur.com/A3CsfQK.png)
+![Class Diagram](https://i.imgur.com/dcJGvvW.png)
 
 ## Development Log
 #### Sprint 6
