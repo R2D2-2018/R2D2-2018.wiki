@@ -9,6 +9,21 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
 By including `open_cv.hpp` it's possible to use the openCV library.
 Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
+### Sample images
+You can make SampleImage objects which hold a openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
+* **Including:**
+  * `#include `sample_image.hpp`
+* **Instantiating:**
+  * `SampleImage sampleImage0;` : initialise without image path.
+  * `SampleImage sampleImage1("/aap/noot/foo/sample.jpg");` : initialise with image path.
+* **Setters**
+  * `sampleImage1.setPath("/aap/noot/food/sample.jpg");` : set the image path.
+  * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
+* **Getters**
+  * `sampleImage1.getPath();` : Get the path from the SampleImage.
+  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage.
+  * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
@@ -75,7 +90,8 @@ In this sprint the module was transferred from team 6 to team 2. Initially we ha
 
 ## Sprint 6, team 2 (18-06-18 till 25-06-18)
 The board announced that his sprint will be the last one where we can work on new features.
-We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV.
+We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV. Vertical slice 7 was completed.
+We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
 
 # Research Summary
 ### Method
