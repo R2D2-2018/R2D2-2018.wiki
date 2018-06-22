@@ -79,7 +79,14 @@ During the fourth sprint we were finally able to fully integrate OpenCV into the
 In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
 
 We further managed to calculate the [homograph](https://en.wikipedia.org/wiki/Homography_(computer_vision)) matrix of an object by first detecting it and then applying a algorithm to find [this](https://docs.opencv.org/3.4.1/d9/dab/tutorial_homography.html). There were many complications and errors which occurred. If you get an error like "floating-point-exception-core-dump",
-this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times 
+this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times.
+
+## Sprint 5, team 2 (04-06-18 till 17-06-18)
+In this sprint the module was transferred from team 6 to team 2. Initially we had to review the code. Because of the scale of this module, the code review took up a relative large amount of time. We came to the conclusion that we'd need to "repair" the code, meaning that we have to review every file and rewrite parts where necessary. Because the module's git repository and trello board are much behind and no vertical slice (product) has ever been delivered properly, we suggested starting over in a clean branch while using the old code (found in the most recent feature branch) as reference. We put this in a request ([document](https://docs.google.com/document/d/1QkB4mX2FE5P9gjh-uYmvHx_dWXWaRObBgKOV6nj4sEI/edit?usp=sharing)) which has been submitted to and later approved by the board. The reparation process has been split up in vertical slices (see [module board](https://trello.com/b/wFDaN4Xj/object-recognition)) which will be worked on in the coming sprints.
+
+## Sprint 6, team 2 (18-06-18 till 25-06-18)
+_Ongoing_
+The board announced that his sprint will be the last one where we can work on new features.
 
 # Research Summary
 ### Method
