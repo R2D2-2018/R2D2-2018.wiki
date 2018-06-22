@@ -1,4 +1,3 @@
-# Link Module
 ## Description
 The Linkmodule is the core module for communications. It is designed to handle all wired communications between modules in R2D2. It is the de-facto communications standard for sending and retrieving commands in R2D2.
 
