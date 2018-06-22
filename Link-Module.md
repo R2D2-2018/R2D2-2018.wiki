@@ -5,7 +5,7 @@ The Linkmodule is the core module for communications. It is designed to handle a
 > These commands are sent to the master module from slave modules<br> 
 > The master module represents the link module
 
-`waitForAddress(): void`
+`waitForAddress(): bool`
 Blocks operations of the calling slave until the linkmodule dispatches an integer for the slave to use as identifier. This function must exit successfully before a module may begin operation.
 
 `pushData(data: DataFrames): void`
