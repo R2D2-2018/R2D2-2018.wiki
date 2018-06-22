@@ -5,7 +5,7 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
 
 ## Functionalities
-'sh opencv_install.sh' Install OpenCV in the build environment (Debian based Linux only).
+`sh opencv_install.sh` Install OpenCV in the build environment (Debian based Linux only).
 
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
