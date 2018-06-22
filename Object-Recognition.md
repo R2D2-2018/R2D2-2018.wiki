@@ -90,6 +90,7 @@ In this sprint the module was transferred from team 6 to team 2. Initially we ha
 ## Sprint 6, team 2 (18-06-18 till 25-06-18)
 _Ongoing_
 The board announced that his sprint will be the last one where we can work on new features.
+We wrote a shell script which allows Linux users to install opencv.
 
 # Research Summary
 ### Method
