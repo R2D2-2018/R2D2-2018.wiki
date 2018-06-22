@@ -24,6 +24,9 @@ You can make SampleImage objects which hold a openCV cv::Mat image, source path 
   * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage.
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
+## Class diagram
+![](https://i.imgur.com/Hupa4HI.png)
+
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
