@@ -5,7 +5,9 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
 
 ## Functionalities
-`sh opencv_install.sh` Install OpenCV in the build environment (Debian based Linux only).
+### OpenCV
+By including `open_cv.hpp` it's possible to use the openCV library.
+Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
@@ -72,9 +74,8 @@ this is because of the frame memory of opencv when using a webcam. just unplug t
 In this sprint the module was transferred from team 6 to team 2. Initially we had to review the code. Because of the scale of this module, the code review took up a relative large amount of time. We came to the conclusion that we'd need to "repair" the code, meaning that we have to review every file and rewrite parts where necessary. Because the module's git repository and trello board are much behind and no vertical slice (product) has ever been delivered properly, we suggested starting over in a clean branch while using the old code (found in the most recent feature branch) as reference. We put this in a request ([document](https://docs.google.com/document/d/1QkB4mX2FE5P9gjh-uYmvHx_dWXWaRObBgKOV6nj4sEI/edit?usp=sharing)) which has been submitted to and later approved by the board. The reparation process has been split up in vertical slices (see [module board](https://trello.com/b/wFDaN4Xj/object-recognition)) which will be worked on in the coming sprints.
 
 ## Sprint 6, team 2 (18-06-18 till 25-06-18)
-_Ongoing_
 The board announced that his sprint will be the last one where we can work on new features.
-We wrote a shell script which allows Linux users to install opencv.
+We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV.
 
 # Research Summary
 ### Method
