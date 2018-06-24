@@ -12,7 +12,7 @@ Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian bas
 ### Sample images
 You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
 * **Including:**
-  * `#include `sample_image.hpp`
+  * `#include sample_image.hpp`
 * **Instantiating:**
   * `SampleImage sampleImage0;` : initialise without image path.
   * `SampleImage sampleImage1("/aap/noot/foo/sample.jpg");` : initialise with image path.
