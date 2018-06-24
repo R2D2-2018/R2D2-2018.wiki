@@ -96,6 +96,8 @@ The board announced that his sprint will be the last one where we can work on ne
 We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV. Vertical slice 7 was completed.
 We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
 
+An attempt to install openCV on the Jetson TX2 was made, however, the currently available Jetson is bricked. The decision has been made to make this module work on a linux environment instead. For the next sprint the things that are left to do is to (re-)implement the code to extract the features from a SampleImage and a SourceImage. And the code to compare these two images. Both these things are basic functions that are available in openCV.
+
 # Research Summary
 ### Method
 The object recognition could be done with 2 different methods. 
