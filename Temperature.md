@@ -56,7 +56,20 @@ auto pin_dht22 = hwlib::target::pin_in_out(hwlib::target::pins::a4);
 DHT22 dht22 = DHT22(pin_dht22);
 hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
 ``` 
- 
+
+# Evaluation
+Proof that the module is working correctly and does measure a real temeperature. 
+## Comparison with example code
+We tested our implementation with example code from the Arduino IDE. This code shows the same output as our sensor and therefore it can be concluded that our implementation is working.
+![](https://i.imgur.com/mYx6Kge.jpg)
+
+## Real temperature comparison
+The measured temperature measured with the DHT sensors is within sensor margin (2 degrees) the same as that of a real thermometer. Based on this measurement we can conclude that our sensor is measuring the real temperature.
+![](https://i.imgur.com/szexBQl.jpg)
+
+## Unit tests
+To test the thresholding functionality a test class is made. In that test class a value that will be returned by the temperature sensor can be set. Using the catch framework unit test a written to test if the thresholding works correctly on postive,negative and near 0 temperature values. 
+
 # Development Log
 
 ## Sprint 1/2, Team 2
