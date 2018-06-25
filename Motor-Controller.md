@@ -3,7 +3,7 @@ Trello link: https://trello.com/c/oA6qrFln/61-motor-controller
 # Module
 ## Description
 ## Classdiagram
-[[img/motorcontroller-class-diagram.png]]
+![image](https://user-images.githubusercontent.com/22635990/41880963-3730c14c-78e1-11e8-99cc-ef83564dc7d4.png)
 
 ## Functionalities
 
