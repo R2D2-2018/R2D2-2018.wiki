@@ -17,7 +17,7 @@ It also needs an emergency stop for safety reasons.
 - Emergency stop
 
 ## Class diagram
-![Class diagram](https://i.imgur.com/A3CsfQK.png)
+![Class diagram](https://i.imgur.com/gr597es.png)
 
 ## Sample code
 ```cpp
