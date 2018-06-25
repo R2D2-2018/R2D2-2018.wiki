@@ -92,6 +92,8 @@ Memory addresses are mapped out specifically for this particular module in the f
 
 # Development Log
 ## Sprint 6:
+In this sprint we started with testing Wifi on an ESP with the example code, and converting this code to object oriented cpp code. This caused lots of errors because the example code was using malloc and this had to be converted to the new keyword, sadly this causes memory leaks and we have yet to figure out where this is caused and how to fix this issue.
+We also worked on I2C ESP to ESP communication and got sending data between two ESPs to work reliably.
 UML Class Diagram:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
