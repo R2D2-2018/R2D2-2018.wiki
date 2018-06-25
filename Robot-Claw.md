@@ -28,7 +28,7 @@ As it turns out, the documentation is flawed. The error responses are not what t
 _Note: More research is necessary to fully confirm this flaw_
 
 # Class Diagram
-![](https://i.imgur.com/oxVHitF.png)
+![](https://imgur.com/a/Qii4OGj.png)
 
 # Development Log
 
