@@ -75,6 +75,9 @@ We've updated the description of the Wiki and Trello card, created the first sli
 
 The class diagram and the idea behind it can also be found [here](https://trello.com/c/pZk8NYM2).
 
+## Sprint 5
+This sprint was more of a information gathering sprint. There was a lot of talking with the previous owner because there was a lot of confusion. After these meetings it became clear what the real purpose of this module is. Get an image, encode the image and send it over a UDP socket. Then decode the image again and show is on a screen. The module has been split into two separate parts. There is a networking part and a codec part. After some research it became clear the class diagram wasn't really optimal. The first priority will be creating an UDP network between a client and a server. Because this module run on both, a Linux operating system and a Windows operating system it will be necessary to research how to use sockets on both systems. 
+
 # Research Summary
 The chart below shows all gathered data for face recognition tested on different bit rates. It can been seen that the average performance is best at 1000 kbps and slightly decreases at 3000 and 7000 kbps. This is because of deficiencies in the face recognition algorithm that tests the performance.
 A wall can been seen between 250 and 1000 kbps. This is the barrier where the video quality becomes unstable and false recognitions occur.
