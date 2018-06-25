@@ -91,31 +91,15 @@ Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
 Memory addresses are mapped out specifically for this particular module in the form of enumeration lists. Using these with something else besides the ESP-WROOM-32 may result in undefined behavior, or something that doesn't work at all.
 
 # Development Log
+## Sprint 6:
+UML Class Diagram:
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
-## Scrum sprint 1:
-The first sprint has been very short. This means that not a lot has been done in reality.
-First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself. 
-Later, I got parts of the GPIO working, including the LED.
-The only real progress of this sprint is the LED class.
+## Scrum sprint 5:
+The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi. So instead an empty class is created to at least have a full class hiargy
 
-UML class diagram of the current classes:
-
-![](https://i.imgur.com/76vcxW5.png)
-
-## Scrum sprint 2:
-Two new enumeration lists have been made to map out the ESP32's memory blocks and registers, called MemoryBlock and Register respectively.
-
-The Enumeration lists have not been fully written out in the class diagram as that would make them too long. It is a long list of memory addresses with their corresponding names as is described in the technical datasheet of the ESP-WROOM-32. In the case of the MemoryBlock enum the listed memory addresses are those of the starting and ending addresses of the available memory spaces. Reserved addresses are not listed.
-
-UML class diagram of the current classes:
-
-![](https://i.imgur.com/9QRiDgN.png)
-
-## Scrum sprint 3:
-Working on the SPI bus has brought up the conclusion that the SPI bus it too unreliable for usage in this module.
-The vertical slice has been scraped in favor of researching a more usable bus. 
-
-After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
+UML class diagram of ESP to ESP communication:
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
 ## Scrum sprint 4:
 We have been working on implementing an I2C class for both the Arduino and the ESP32.
@@ -131,17 +115,30 @@ UML class diagram of current classes:
 
 ![](https://i.imgur.com/0OABhs4.png)
 
-## Scrum sprint 5:
-The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi. So instead an empty class is created to at least have a full class hiargy
+## Scrum sprint 3:
+Working on the SPI bus has brought up the conclusion that the SPI bus it too unreliable for usage in this module.
+The vertical slice has been scraped in favor of researching a more usable bus. 
 
-UML class diagram of ESP to ESP communication:
-<a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
+After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
 
-## Sprint 6:
-UML Class Diagram:
-<a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
+## Scrum sprint 2:
+Two new enumeration lists have been made to map out the ESP32's memory blocks and registers, called MemoryBlock and Register respectively.
 
+The Enumeration lists have not been fully written out in the class diagram as that would make them too long. It is a long list of memory addresses with their corresponding names as is described in the technical datasheet of the ESP-WROOM-32. In the case of the MemoryBlock enum the listed memory addresses are those of the starting and ending addresses of the available memory spaces. Reserved addresses are not listed.
 
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/9QRiDgN.png)
+
+## Scrum sprint 1:
+The first sprint has been very short. This means that not a lot has been done in reality.
+First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself. 
+Later, I got parts of the GPIO working, including the LED.
+The only real progress of this sprint is the LED class.
+
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/76vcxW5.png)
 
 # Research Summary
 
