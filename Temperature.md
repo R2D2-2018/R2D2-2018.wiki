@@ -1,5 +1,24 @@
 Trello link: https://trello.com/c/sS2CtCCr/76-temperature
 
+# Table of Contents
+* [Module](#module)
+   * [Description](#description)
+   * [Functionalities](#functionalities)
+   * [Required Hardware](#required-hardware)
+   * [Examples](#examples)
+     * [DHT11](#dht11)
+     * [DHT22](#dht22)
+   * [Evaluation](#evaluation)
+      * [Comparison with example code](#comparison-with-example-code)
+      * [Real temperature comparison](#real-temperature-comparison)
+      * [Unit tests](#unit-tests)
+   * [Development Log](#development-log)
+      * [Sprint 1/2, Team 2](#sprint-12-team-2)
+      * [Sprint 3, Team 2](#sprint-3-team-2)
+      * [Sprint 4, Team 2](#sprint-4-team-2)
+      * [Sprint 5, team 5](#sprint-5-team-5)
+   * [Research Summary](#research-summary)
+
 # Module
 ## Description
 This module will be able to measure the environmental temperature in Celsius. It should do so at given intervals. It sends a warning signal when the temperature reaches the given threshold.
@@ -127,6 +146,8 @@ Also the implementation for the DHT22 is new in this sprint, the code is verry s
 The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, the left one is ground, middle right is data and right is VCC(3.3V).
 ![](https://i.imgur.com/hkjHgOW.jpg)
 
+## Sprint 6, team 5
+This sprint the thresholding is implemented and a lot of documentation is written to finish this module. The module is tested and described in the [Evaluation](#evaluation) section. The class diagram and the connection scheme are not changed. 
 # Research Summary
 There were four sensor candidates.
 
