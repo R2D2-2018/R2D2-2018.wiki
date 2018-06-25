@@ -1,5 +1,8 @@
 Trello link: https://trello.com/c/yQT8ARSN/64-data-communications
+
 Drive link: https://drive.google.com/drive/u/0/folders/1pzCBwN_h3DW226BdS8IEgRoNCh5zDlb1?ths=true
+
+UML Class Diagram: https://drive.google.com/file/d/1o1BQQRucO1uXNlToAE3YVkknAxLFNfE5/view?usp=sharing
 
 # Module
 ## Description
@@ -134,8 +137,11 @@ The modules has been given to new people! We first had to get the tool chain to 
 UML class diagram of ESP to ESP communication:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
-uml class diagram arduino to esp:
-https://www.draw.io/?state=%7B%22ids%22:%5B%221PkRkmwy75yZFuYU7Tm7VBz7wo0TfWj0a%22%5D,%22action%22:%22open%22,%22userId%22:%22100960495459562135357%22%7D#G1PkRkmwy75yZFuYU7Tm7VBz7wo0TfWj0a
+## Sprint 6:
+UML Class Diagram:
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
+
+
 
 # Research Summary
 
