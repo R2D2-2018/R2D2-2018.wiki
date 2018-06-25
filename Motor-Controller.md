@@ -24,10 +24,10 @@ This sprint the [VS2 slice](https://trello.com/c/SSCXmvDL/18-vs2-vertical-slice)
 The previous slice is still not approved by the board.
 ## Sprint 5 (team 3)
 This sprint the https://trello.com/c/kEzHfqC5/23-vs3-setspeed-2 was implemented. The set direction is changed to an negative value for backwards. 
-The overhead is removed by switching to a visitor pattern. New functions dont have to be created in every interface anymore.
+The overhead is removed by switching to a visitor pattern. New functions don't have to be created in every interface anymore.
 Feedback form last pull request to master has been processed. 
 ## Sprint 6 (team 3)
-This sprint the PWMcontroller was implemented. This controller enables the hardware PWM functionality. Hardware pwm is achieved with the following code:
+This sprint the PWMcontroller (https://trello.com/c/5ikvk9Kg/24-vs3-movemotor-6) was implemented. This controller enables the hardware PWM functionality. Hardware pwm is achieved with the following code:
 `
         
         REG_PMC_PCER1 |= PMC_PCER1_PID36; // Enable PWM
