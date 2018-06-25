@@ -16,12 +16,12 @@ If the HC06 is connected to Bluetooth all data send via the UART connection will
 The module currently has finished all functionality described in the should do on the Trello board, once the Link/Behavior module has decided on a protocol for sending data an interface can be created to create better communication between modules. For now the module has a [demo branch](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) with a example how to connect the module to an other module. The example uses the Bluetooth module to move the Moving platform module. 
 
 Input:
-	AT commands for settings
-	Data to be sent to the other device
+- AT commands for settings
+- Data to be sent to the other device
 
 Output:
-	Received data from other modules
-	Success messages (if setting the settings was successful)
+- Received data from other modules
+- Success messages (if setting the settings was successful)
 
 ## Classdiagram
 [[img/ClassDiagramBluetooth2.png]]
