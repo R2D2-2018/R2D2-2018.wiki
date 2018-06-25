@@ -54,6 +54,9 @@ This sprint the connection with the HC06 Bluetooth device was worked on. Because
 The HC06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
 [[img/ClassDiagramBluetooth.png]]
 
+sprint 6 (team 4):
+This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string 
+
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
