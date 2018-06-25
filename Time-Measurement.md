@@ -39,6 +39,7 @@ Envisioned STD:
 - DS3231
 
 # Development Log
+
 ##Sprint 6 - Team 3:
 Added a container for alarms. Put the entire thing into a State Machine, so now it's possible to set the system time, set alarms, set timers, and all other implied functionality, and do all of that through a User Interface. The State Transition Diagram above is not completely up to date, but it should give you a general idea of how the system works. 
 
