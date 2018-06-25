@@ -24,9 +24,6 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
   * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage.
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
-## Class diagram
-![](https://i.imgur.com/j5QXiUS.png)
-
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
@@ -35,7 +32,7 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
 This module requires OpenCV to be installed in the build environment. We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module.
 
 ## Class Diagram
-The code is currently being "repaired" which means that the code will be partially rewritten. A new class diagram will be created, but for an indication about the previous state of the code the old class diagram can be seen [here](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png), with extended diagrams on Google Drive ([link](https://drive.google.com/open?id=1nuZ6DfSztIkhYvd8pzGA3oSvWwHZDH1K)).
+![](https://i.imgur.com/j5QXiUS.png)
 
 # Development Log
 
