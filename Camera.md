@@ -1,6 +1,8 @@
 Trello link: https://trello.com/c/oz1JZAKU/68-camera
 
-# OV7670 arduino camera is not being used anymore, please ignore Development log items Sprint 1 to 5 !!!
+# !!! OV5650 / OV7670 arduino camera is not being used anymore, please ignore: 
+* Development log items Sprint 1 to 5
+* Research Summary
 
 ## Module Raspberry Pi Camera
 ![connetion](https://user-images.githubusercontent.com/22615455/41874047-07eb1848-78c7-11e8-9311-a2ad73d63c48.jpg)
@@ -106,9 +108,4 @@ To answer these questions we researched a variety of camera sensors to find out 
 The biggest difference would be CSI and CPI, but there were no CPI modules within our selection of camera sensors. What did stand out was the flexibility of the cameras. Flexibility turned out to be quite important for certain applications and uses of said camera, thus the advice is based around this.
 
 All of the camera modules researched in our scope returned bit arrays back and all of them were capable of RGB or YUV(an older PAL format, which can be converted to RGB) color modes.
-## Advice
-Following the advice, a newer CSI camera sensor would be recommended. the OV5640 sensor in our case. It is highly flexible in terms of quality control and framerate. A cheaper alternative would be the OV7670 which has a set frame rate and quality output that would suffice for most standard applications. It is also recommended to start within the default parameters of video, which is 30fps or 60fps and a decent quality (720p for 30fps, VGA for 60fps) and to build around the subject/context you're trying to record.
-There were unfortunately no specific day/night functionality within the cameras based on the research.
 
-source:
-http://embeddedprogrammer.blogspot.nl/2012/07/hacking-ov7670-camera-module-sccb-cheat.html
