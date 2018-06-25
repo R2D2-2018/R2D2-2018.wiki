@@ -24,7 +24,7 @@ Output:
 	Success messages (if setting the settings was successful)
 
 ## Classdiagram
-[[img/ClassDiagramBluetoothv2.png]]
+[[img/ClassDiagramBluetooth2.png]]
 
 ## Required Hardware
 HC06 (Owned by Laurens, currently in possession of team 4)
