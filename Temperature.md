@@ -17,6 +17,7 @@ Trello link: https://trello.com/c/sS2CtCCr/76-temperature
       * [Sprint 3, Team 2](#sprint-3-team-2)
       * [Sprint 4, Team 2](#sprint-4-team-2)
       * [Sprint 5, team 5](#sprint-5-team-5)
+      * [Sprint 6, team 5](#sprint-6-team-5)
    * [Research Summary](#research-summary)
 
 # Module
