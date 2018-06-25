@@ -20,7 +20,7 @@ This module measures distance to an object. The module supports the use of a dis
 ## Functionalities
 * Returns distance in CM and inches
 * Option to chose which sensor is used (HCSR04 Ultrasonic or TF MINI LiDAR sensor)
-* Filter distance values by getting a median
+* Filter distance values by either averaging some values, getting a median or applying an FIR-filter.
 
 ## Required Hardware
 * TF Mini LiDAR (owned by Ruben)
@@ -53,6 +53,8 @@ We refactored the Distance and Filter classes to allow easier interfacing with e
 Any filter used in this module will now inherit the Filter interface class, which contains the function get(int *values, int size) : int. By entering an array of integers of arbitrary length into the parameter of this function, the program will return a 'filtered' int value. The functionality for a Median filter was already implemented in a previous sprint, so I refactored this function to fit the current class design as well. The Kalman filter class only contains dummy functionality, as it simply returns the first element from the array given in the parameter. We plan on researching the possibilities for implementing this filter in the next sprint.
 The Distance class has also been refactored, giving us a `getDistance(): Integer` function from which to get the measured distance. Furthermore, some new functions have been declared (namely `setSensor(Sensor: Auto | Lidar | Ultrasonic)`, `setUnit(Unit: cm | inch)` & `setFilter(Filter: Median | Kalman, Size: Integer)`. These functions change the behaviour of the Distance class and the way in which getDistance calculates its values. One issue we stumbled upon was that testing was seemingly impossible in Travis, given the fact that no physical hardware can be tested this way. We solved this by creating a Test Bench, emulating the functionality of the SONAR-sensor in software. This test bench can be constructed using a delay as parameter which depicts the amount of delay between the trigger- and echo pins in microseconds. We also used the UART Test Bench, created by Wiebe, to test the LIDAR.
 
+## Sprint 6
+I created an average class, derived from the Filter class, to calculate an average given a set of values. I also created an FIR class (derived from Filter) which, given a kernel and a set of values, will apply said kernel to the values and return a filtered value. The Filter class is now being used by `getDistance()` so regardless of which filter is used, we can call filter.get(). Something we stumbled upon is the problem of how and where to store our previous values. I chose to create a `CyclicQueue` container class which contains a C-style array which loops around on itself. Enqueueing a new value while the queue is full will result in the first added value being overridden. This `CyclicQueue` also yields the capability to pop the last added value from the queue, effectively making it a half-stack. The reason for creating this functionality is that we must have the possibility to add a raw value to the list of filtered values, calculate a new filtered value using that, pop the raw value back out and add the filtered value in. In this manner we can utilise memory very efficiently while not being constrained by the functionalities of std::queue or std::stack.
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
 * https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
