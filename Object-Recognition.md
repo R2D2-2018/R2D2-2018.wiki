@@ -25,7 +25,7 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
 ## Class diagram
-![](https://i.imgur.com/Hupa4HI.png)
+![](https://i.imgur.com/j5QXiUS.png)
 
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
@@ -97,6 +97,11 @@ We wrote a shell script which allows Linux users to install opencv and there is 
 We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
 
 An attempt to install openCV on the Jetson TX2 was made, however, the currently available Jetson is bricked. The decision has been made to make this module work on a linux environment instead. For the next sprint the things that are left to do is to (re-)implement the code to extract the features from a SampleImage and a SourceImage. And the code to compare these two images. Both these things are basic functions that are available in openCV.
+
+VS8 was completed: the SampleImage dummy class was already completed. A second class called ImageObject was created; a simple dummy class with dummy functions. ImageObject holds SampleImages and an image (also a SampleImage object for simplicity). In the future the image will be compared with the sample images and see if the object(s) in the sample images can be detected in the image. Image can be a single image, or an image feed.
+
+Class diagram:
+![](https://i.imgur.com/j5QXiUS.png)
 
 # Research Summary
 ### Method
