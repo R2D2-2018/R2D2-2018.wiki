@@ -67,6 +67,12 @@ while (true) {
 # Development Log
 ## Sprint 6
 In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement. Wiebe implemented the updated UART lib.
+Also, we made the arm movement concurrent. In the previous implementation, the arm was moved to the target coordinate immediately. However, we could not immediately stop the arm in case of an emergency. As it turned out the arm do not respond to serial commands while moving.
+We've fixed this issue by incrementing the position for each axis by one step every move command. In this way, we are still be able to communicate with the arm, as there are really small delays (< 3 ms) between the move commands. Unfortunately, there were two drawbacks:
+
+1. Arm will not always reach the target position
+(ADD IMAGE SAM)
+2. Arm movement will be a little bit slower. However the arn stopped and started very rapidly, it's less a smooth movement (thus decreasing the velocity).
 
 ## Sprint 5 (module switch):
 In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
