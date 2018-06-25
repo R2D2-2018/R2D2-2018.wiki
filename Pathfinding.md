@@ -67,9 +67,9 @@ Completed cards:
 - [Path Source Selection](https://trello.com/c/3pmoNwzl/34-vs2-path-source-selection-1)
 ## Sprint 5
 - No finished cards. However, there has been a start at the following VS.
-[A star algorithm](https://trello.com/c/ZLwhPCs5/29-vs4-find-path-with-varying-algorithm)
+- [A star algorithm](https://trello.com/c/ZLwhPCs5/29-vs4-find-path-with-varying-algorithm)
 - A start has been made for a Path class and a Vector class. The Vector class was to replace the std::vector, in order to make the Path class of changable size. This idea is cancelled, because it ended up being too difficult too complete.
-[Vector class](https://trello.com/c/xNW7zarL/44-vs5-save-path)
+- [Vector class](https://trello.com/c/xNW7zarL/44-vs5-save-path)
 ## Spring 6
 
 # Research Summary
