@@ -98,8 +98,12 @@ Memory addresses are mapped out specifically for this particular module in the f
 
 # Development Log
 ## Sprint 6:
-In this sprint we started with testing Wifi on an ESP with the example code, and converting this code to object oriented cpp code. This caused lots of errors because the example code was using malloc and this had to be converted to the new keyword, sadly this causes memory leaks and we have yet to figure out where this is caused and how to fix this issue.
-We also worked on I2C ESP to ESP communication and got sending data between two ESPs to work reliably.
+In this sprint we started with testing Wifi on an ESP with the example code, and converting this code to object oriented cpp code. This caused lots of errors because the example code was using malloc and this had to be converted to the new keyword, sadly this causes memory leaks and we have yet to figure out where this is caused and how to fix this issue. The code (https://github.com/R2D2-2018/DATA_COMMUNICATIONS/tree/feature-vs4-wifi) compiles but when it is started it quickly enters some sort of bootloop.
+
+We worked on I2C ESP to ESP communication and got sending data between two ESPs to work reliably. The class hierarchy has been changed, and lots of files/variables/classes have been renamed. Added doxygen documentation to reflect the new class hierarchy.
+
+We had a backlog item to test the I2C protocol between an ESP32 and an arduino. We had to use code written by the last team for this, which wasn't documented extensively enough for us to understand the code properly. We tried to get their code to run but did not succeed. When ran it did seem to clear the buffer on the ESP32, but we didn't actually manage to print data to the screen. This probably has something to do with the template paramater required by the TWI template. 
+
 UML Class Diagram:
 <a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
