@@ -9,25 +9,41 @@
     <entity-names>
       <counter>
         <item-type type-id="class" type="UmlClass" />
-        <value>2</value>
+        <value>3</value>
       </counter>
       <counter>
         <item-type stereotype="interface" type-id="class" type="UmlClass" />
         <value>1</value>
       </counter>
+      <counter>
+        <item-type stereotype="enumeration" type-id="enumeration" type="UmlEnumeration" />
+        <value>3</value>
+      </counter>
     </entity-names>
     <entity-ids>
       <counter>
         <item-type type-id="class" type="UmlClass" />
-        <value>4</value>
+        <value>5</value>
       </counter>
       <counter>
         <item-type type-id="relationship" type="UmlAssociation" />
-        <value>4</value>
+        <value>9</value>
       </counter>
       <counter>
         <item-type type-id="" type="AbstractElementGroup" />
-        <value>13</value>
+        <value>89</value>
+      </counter>
+      <counter>
+        <item-type type-id="enumeration" type="UmlEnumeration" />
+        <value>4</value>
+      </counter>
+      <counter>
+        <item-type type-id="universal-connector" type="UniversalConnector" />
+        <value>6</value>
+      </counter>
+      <counter>
+        <item-type type-id="comment" type="UmlComment" />
+        <value>2</value>
       </counter>
     </entity-ids>
     <diagrams>
@@ -39,11 +55,15 @@
     <fields>
       <counter>
         <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.AttributeField</type>
-        <value>40</value>
+        <value>55</value>
       </counter>
       <counter>
         <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.OperationField</type>
-        <value>45</value>
+        <value>60</value>
+      </counter>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.EnumerationItemField</type>
+        <value>52</value>
       </counter>
     </fields>
   </counters>
@@ -95,6 +115,9 @@
       <type id=":string&lt;maxNameSize&gt; name" tid="" name=":string&lt;maxNameSize&gt; name" description="" />
       <type id="uint32_t" tid="" name="uint32_t" description="" />
       <type id="hw" tid="" name="hw" description="" />
+      <type id="hwlib::string&lt;parityModeSize&gt;[3]" tid="" name="hwlib::string&lt;parityModeSize&gt;[3]" description="" />
+      <type id="hwlib::string&lt;0&gt;" tid="" name="hwlib::string&lt;0&gt;" description="" />
+      <type id="Class:di432111106604638429" tid="" name="ParityModes" description="" class-ref="di432111106604638429" />
     </custom-types>
   </types>
   <items />
@@ -112,7 +135,7 @@
       </meta>
       <abstract-items />
       <sub-models />
-      <diagram type="uml-class" id="pbce69ffc0f5743b7a09d5b4b7d6e7305_750819422" name="Class Diagram Bluetooth" order-index="1" uid="" show-id="false" show-name="true" show-parent-name="false" show-stereotypes="true" show-tagged-values="false" show-template-parameters="true" show-fields="true" show-empty-compartments="true" show-special-indicators="false" show-attributes="true" show-attribute-visibility="true" show-operations="true" show-operation-parameters="true" show-operation-visibility="true" show-nullability="true" show-sequence-number="false" show-extension-points="false" show-relationship-texts="true" show-description="false" show-field-description="false" auto-routed-paths="false" view-location="123,-84" zoom="0.9">
+      <diagram type="uml-class" id="pbce69ffc0f5743b7a09d5b4b7d6e7305_750819422" name="Class Diagram Bluetooth" order-index="1" uid="" show-id="false" show-name="true" show-parent-name="false" show-stereotypes="true" show-tagged-values="false" show-template-parameters="true" show-fields="true" show-empty-compartments="true" show-special-indicators="false" show-attributes="true" show-attribute-visibility="true" show-operations="true" show-operation-parameters="true" show-operation-visibility="true" show-nullability="true" show-sequence-number="false" show-extension-points="false" show-relationship-texts="true" show-description="false" show-field-description="false" auto-routed-paths="false" view-location="0,-248" zoom="0.9">
         <style>
           <background-color index="1" color="#FFFFFFFF" />
           <background-color index="2" color="#FFFFFFFF" />
@@ -124,7 +147,7 @@
           </authors>
           <description />
           <creation-date>05/13/2018 21:59:34</creation-date>
-          <change-date>06/18/2018 09:23:39</change-date>
+          <change-date>06/25/2018 23:50:03</change-date>
           <revision-count>0</revision-count>
           <version />
         </meta>
@@ -132,82 +155,91 @@
           <item id="di421526414548198939" cid="C001" type="class" name="HC06" style-class="" visibility="package" change-tracking-state="added" creator="Pdd9c94f250424e5a8781e02a167ad75c" creation-date="05/13/2018 22:04:36">
             <style class="default" />
             <attributes>
-              <attribute id="aa011106b9ed9445888f75771c6f0ead93" cid="ELEM001" name="BaudRates" creation-date="01/01/0001 00:00:00" type="Enum" type-id="Enum" visibility="private" multiplicity="32">
+              <attribute id="adb77e19290d342bfbeed31351c34f910636" cid="ELEM002" name="maxNameSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" default-value="50">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-c38863c7-d48c-49d8-b5bb-6e303f29cbc5" />
+                  <source-code language="ActionScript" uid="scs-62201e9a-971b-44cd-8319-2e46ea8b1d5e" />
                 </source-codes>
               </attribute>
-              <attribute id="adb77e19290d342bfbeed31351c34f910636" cid="ELEM002" name="maxNameSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" multiplicity="32">
+              <attribute id="acef1fbca79bc48249e9f49cbecd071a6901" cid="ELEM030" name="pinSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" default-value="4">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-adbd7f83-35d3-4747-a742-ab0b6e0fc73c" />
+                  <source-code language="ActionScript" uid="scs-4707a538-3386-4ca8-890c-3b01154bfd6b" />
                 </source-codes>
               </attribute>
-              <attribute id="acef1fbca79bc48249e9f49cbecd071a6901" cid="ELEM030" name="pinSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private">
+              <attribute id="ac1186804dd1841f88dfd274838c95c50595" cid="ELEM045" name="baudrateSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" default-value="1">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-5b76dfe9-6d93-43c7-b0a4-0307bccfce5d" />
+                  <source-code language="ActionScript" uid="scs-1a353840-9d8a-41d5-b353-cce5aa7f29ea" />
                 </source-codes>
               </attribute>
-              <attribute id="a29a34a37ac9746debe4d01f6e2577e9c133" cid="ELEM031" name="CommandTypes" creation-date="01/01/0001 00:00:00" type="Enum" type-id="Enum" visibility="private">
+              <attribute id="a4b0ac75276b847d3924e7afb0cefae0b683" cid="ELEM046" name="parityModeSize" creation-date="01/01/0001 00:00:00" type="uint8_t" type-id="uint8_t" visibility="private" default-value="4">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-3df8c7e1-8ec3-4f97-9743-967f598c5606" />
+                  <source-code language="ActionScript" uid="scs-e0d3e61d-9d55-4dbe-8b4b-ba9b6ff54894" />
                 </source-codes>
               </attribute>
               <attribute id="a0fedf5f5e8a048359c6ec0728f19ebac768" cid="ELEM032" name="BaudRateValues" creation-date="01/01/0001 00:00:00" type="uint8_t[12]" type-id="uint8_t[12]" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-5472e115-fc81-4d44-a2fc-f2a3c41b9b0e" />
+                  <source-code language="ActionScript" uid="scs-72e10dd3-a535-4ad7-a209-324612417e26" />
                 </source-codes>
               </attribute>
               <attribute id="a69e90525f94c4fc49de7fe905c86375c231" cid="ELEM033" name="BaudRateStrings" creation-date="01/01/0001 00:00:00" type="hwlib::srting&lt;1&gt;[12]" type-id="hwlib::srting&lt;1&gt;[12]" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-7aaea752-f221-4895-9726-345fc8695081" />
+                  <source-code language="ActionScript" uid="scs-5142a7a8-8342-48f0-a171-82903f375292" />
+                </source-codes>
+              </attribute>
+              <attribute id="aa65bc86a252e46a78445fe8b2d5f46ef403" cid="ELEM052" name="parityStrings" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;parityModeSize&gt;[3]" type-id="hwlib::string&lt;parityModeSize&gt;[3]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-65f5cb3e-8589-482a-93cd-53ab00681470" />
+                </source-codes>
+              </attribute>
+              <attribute id="a5d1f0e4c9dcf438eb14aeb822e067a65956" cid="ELEM053" name="parityResponseStrings" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;parityModeSize&gt;[3]" type-id="hwlib::string&lt;parityModeSize&gt;[3]" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-34dc681c-78eb-43f8-86b3-1e84a61cf6b3" />
                 </source-codes>
               </attribute>
               <attribute id="a2736565f140440fc9510f16d2395179a261" cid="ELEM034" name="commands" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNamesize&gt;[4]" type-id="hwlib::string&lt;maxNamesize&gt;[4]" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-f9731ca7-3762-40f8-b342-b26c2cf9397b" />
+                  <source-code language="ActionScript" uid="scs-9cd8b736-b81a-49f7-95aa-cdd329f55c6c" />
                 </source-codes>
               </attribute>
               <attribute id="afd719d85d366444197aa392ccf79cda4725" cid="ELEM035" name="responses" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNamesize&gt;[4]" type-id="hwlib::string&lt;maxNamesize&gt;[4]" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-bb3d86d3-5dc2-425f-b114-20599c152ba0" />
-                </source-codes>
-              </attribute>
-              <attribute id="aa712abd6d5bd4d309bed466be316dc9f961" cid="ELEM036" name="discoveredDevices" creation-date="01/01/0001 00:00:00" type="uint8_t[32]" type-id="uint8_t[32]" visibility="private">
-                <style class="default" />
-                <source-codes>
-                  <source-code language="ActionScript" uid="scs-22112abe-d567-423d-8dae-9dc9f2ecc24c" />
-                </source-codes>
-              </attribute>
-              <attribute id="a0c506310a72e4ea186f2121c92e05f97438" cid="ELEM037" name="baudrate" creation-date="01/01/0001 00:00:00" type="BaudRates" type-id="BaudRates" visibility="private">
-                <style class="default" />
-                <source-codes>
-                  <source-code language="ActionScript" uid="scs-79cae341-7f48-4bb1-9f95-eaa19e29aeb4" />
+                  <source-code language="ActionScript" uid="scs-5ca55350-121c-4e6f-9e68-55a7306f3555" />
                 </source-codes>
               </attribute>
               <attribute id="a58f7f43d01fd41cc9dc0326377f3549237" cid="ELEM038" name="name" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNameSize&gt;" type-id="hwlib::string&lt;maxNameSize&gt;" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-036058cb-b180-44fd-877e-01b053922685" />
+                  <source-code language="ActionScript" uid="scs-368eefeb-3fa7-4a0c-afd1-5faaaa4e5608" />
                 </source-codes>
               </attribute>
               <attribute id="a36b9b33bfdbd46f18339b0cc9e6e9691884" cid="ELEM039" name="pincode" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;pinSize&gt;" type-id="hwlib::string&lt;pinSize&gt;" visibility="private">
                 <style class="default" />
                 <source-codes>
-                  <source-code language="ActionScript" uid="scs-1bd9cf05-dfa4-4fc5-bb21-afb1e3de0eca" />
+                  <source-code language="ActionScript" uid="scs-b5be96c9-9b32-4a26-877c-477c951c0730" />
+                </source-codes>
+              </attribute>
+              <attribute id="a674e57ccae7b4c8b909864bb42ea976a73" cid="ELEM054" name="connectedToDevice" creation-date="01/01/0001 00:00:00" type="Boolean" type-id="Uml.Boolean" visibility="private">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" uid="scs-5b876cff-93c3-4d0a-807e-f21a22cea9c5" />
                 </source-codes>
               </attribute>
             </attributes>
             <operations>
-              <operation id="o17c652c1c4f942f988bff08ed65cfa7f83" cid="ELEM040" name="testConnection" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+              <operation id="o11b2c6386e044bedafdfa6a024fc82e1739" cid="ELEM055" name="uint32_tToString" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;0&gt;" type-id="hwlib::string&lt;0&gt;" visibility="private">
                 <style class="default" />
+                <parameters>
+                  <parameter id="p6ca790dcdc5f43959c333a5df93c6394" name="number" type="uint32_t" type-id="uint32_t" />
+                </parameters>
                 <source-codes>
                   <source-code language="ActionScript" />
                 </source-codes>
@@ -227,76 +259,23 @@
                 <parameters>
                   <parameter id="pba6d4f24933f4e6eb767767f6eb5596f" name="commandType" type="CommandType" type-id="CommandType" />
                   <parameter id="pd3d9deddfcb44756940d8ac41744e0d4" name="data" type="hwlib::string&lt;size&gt;" type-id="hwlib::string&lt;size&gt;" />
+                  <parameter id="p4f445373866e4a69969747da5ff437ae" name="baurdrate" type="uint32_t" type-id="uint32_t" default-value="0" />
                 </parameters>
                 <source-codes>
                   <source-code language="ActionScript" />
                 </source-codes>
               </operation>
-              <operation id="od929bf3c78a64bfc9fc508cd17a1b6db818" cid="ELEM003" name="connect" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="pbfbf5c5835ea44e5b27cda12c445cee6" name="int deviceID" type="" type-id="" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="oea9e1670f3f2498fabf12d7bcc87274a548" cid="ELEM004" name="disconnect" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+              <operation id="o376cc9b8a302464ebac6ac4d719a38fb380" cid="ELEM056" name="isConnectedToBlueTooth" creation-date="01/01/0001 00:00:00" type="Boolean" type-id="Uml.Boolean" visibility="public">
                 <style class="default" />
                 <source-codes>
                   <source-code language="ActionScript" />
                 </source-codes>
               </operation>
-              <operation id="o870f1ec0542549c4b193e84c642865dc170" cid="ELEM006" name="getStatus" creation-date="01/01/0001 00:00:00" type="int" type-id="int" visibility="public">
+              <operation id="oe9602ed8b1b846b0b5d428d27f240117544" cid="ELEM057" name="testConnection" creation-date="01/01/0001 00:00:00" type="Boolean" type-id="Uml.Boolean" visibility="public">
                 <style class="default" />
                 <source-codes>
                   <source-code language="ActionScript" />
                 </source-codes>
-              </operation>
-              <operation id="o958f070410fa41458f7fcf3b8f99c6dc619" cid="ELEM007" name="pair" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="pe60751ee2fa64133bd468759fca71bfc" name="int deviceID" type="" type-id="" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="o6e8aa7ee2bb0462ab46691d8002ca0c0251" cid="ELEM008" name="template&lt;szie_t size&gt; receive" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="pd8700721ae3d4036a4e894baff4480c5" name="timeOut" type="uint_fast64_t" type-id="uint_fast64_t" default-value="1'000'000" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="o8477fc82d3bd4a659b52a7e1535d8901787" cid="ELEM009" name="search" creation-date="01/01/0001 00:00:00" type="uint8_t*" type-id="uint8_t*" visibility="public">
-                <style class="default" />
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="oa4c87d816b0c4db1b5727b51098d239a684" cid="ELEM010" name="send" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="pcb939367681c45b2a70a78fbb4211053" name="uint8_t *data" type="" type-id="" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="o1a279fc381f241d59c4d92425dfaa9b2618" cid="ELEM011" name="setBaud" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="pa9e245c81a7b4055b7d1f621faa5e1b0" name="BaudRates baud" type="" type-id="" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="o6d121eede21c4906885727a13d09b3c7943" cid="ELEM015" name="getBaud" creation-date="01/01/0001 00:00:00" type="uint32_t" type-id="uint32_t" visibility="public">
-                <style class="default" />
               </operation>
               <operation id="o74d94b57567f4bd998e6d31f2ec75d96994" cid="ELEM005" name="getName" creation-date="01/01/0001 00:00:00" type="hwlib::string&lt;maxNameSize&gt;" type-id="hwlib::string&lt;maxNameSize&gt;" visibility="public">
                 <style class="default" />
@@ -308,15 +287,6 @@
                 <style class="default" />
                 <parameters>
                   <parameter id="p59ecc4f920ec48d48f9d0e8089ca3359" name="hwlib" type=":string&lt;maxNameSize&gt; name" type-id=":string&lt;maxNameSize&gt; name" />
-                </parameters>
-                <source-codes>
-                  <source-code language="ActionScript" />
-                </source-codes>
-              </operation>
-              <operation id="o0527572c5b6c4733b4772f1413bc79fe259" cid="ELEM013" name="setVisibility" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
-                <style class="default" />
-                <parameters>
-                  <parameter id="p3664b8d84b934ae0a7b82ac957aeb286" name="bool visible" type="" type-id="" />
                 </parameters>
                 <source-codes>
                   <source-code language="ActionScript" />
@@ -337,16 +307,226 @@
                   <source-code language="ActionScript" />
                 </source-codes>
               </operation>
+              <operation id="o6e8aa7ee2bb0462ab46691d8002ca0c0251" cid="ELEM008" name="template&lt;szie_t size&gt; receive" creation-date="01/01/0001 00:00:00" type="" type-id="" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pd8700721ae3d4036a4e894baff4480c5" name="timeOut" type="uint_fast64_t" type-id="uint_fast64_t" default-value="1'000'000" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o6d121eede21c4906885727a13d09b3c7943" cid="ELEM015" name="getBaud" creation-date="01/01/0001 00:00:00" type="uint32_t" type-id="uint32_t" visibility="public">
+                <style class="default" />
+              </operation>
+              <operation id="o1a279fc381f241d59c4d92425dfaa9b2618" cid="ELEM011" name="setBaud" creation-date="01/01/0001 00:00:00" type="bool" type-id="bool" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pa9e245c81a7b4055b7d1f621faa5e1b0" name="BaudRates baud" type="" type-id="" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o726c382cde104578bdcce2d75026e80b746" cid="ELEM058" name="getParityCheckMode" creation-date="01/01/0001 00:00:00" type="ParityModes" type-id="Class:di432111106604638429" visibility="public">
+                <style class="default" />
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
+              <operation id="o805bd9c3fd6548f7b2e1e31c1976838a856" cid="ELEM059" name="setParityCheckMode" creation-date="01/01/0001 00:00:00" type="Boolean" type-id="Uml.Boolean" visibility="public">
+                <style class="default" />
+                <parameters>
+                  <parameter id="pdca0018778e24db086157be27dcf350a" name="newParityMode" type="ParityModes" type-id="Class:di432111106604638429" />
+                </parameters>
+                <source-codes>
+                  <source-code language="ActionScript" />
+                </source-codes>
+              </operation>
             </operations>
             <source-codes>
               <source-code language="ActionScript" />
             </source-codes>
           </item>
+          <item id="di614276440638328368" cid="E001" type="enumeration" name="BaudRates" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:45:32">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <style class="default" />
+            <enumeration-items>
+              <enumeration-item id="a300246914b064bb9bf6c9ff9129a168f242" cid="ELEM023" name="ONE" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="abeae971eafd146c2b16a7265067d2649407" cid="ELEM024" name="TWO" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a587e1acc68044e0f81a98c7e3f034f31198" cid="ELEM025" name="THREE" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="ab8a6bbc1c81f48ffae8da28635f24453811" cid="ELEM026" name="FOUR" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="afa3f427ecb6d49858ac2964e52f9fc71327" cid="ELEM027" name="FIVE" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a4535395c318c4e1aaa8c81331f76790e670" cid="ELEM028" name="SIX" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="aa2500d99529448168e266cdbae233d27728" cid="ELEM029" name="SEVEN" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a27c92bc2b3774ba08a42cde9f1a72117271" cid="ELEM047" name="EIGHT" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="aaed1f20723974e1b81d4902e3c63c1ea242" cid="ELEM048" name="NINE" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a6686feed8ce346fb8ebf93f79178295c296" cid="ELEM049" name="A" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="ac8b35f9dd65e4a0899e8fd1d094a8efe252" cid="ELEM050" name="B" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a199a0784a20346e7a54001905fc7d367515" cid="ELEM051" name="C" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+            </enumeration-items>
+          </item>
+          <item id="di287634034659369220" cid="REL004" type="relationship" name="- baudrate" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:45:45" from="di614276440638328368" to="di421526414548198939">
+            <style class="default" />
+            <relation from="di614276440638328368" to="di421526414548198939">
+              <start-role id="umlar-0825a809-aea0-4a90-9049-046f7927ad33" name="" navigability="" association-type="association" visibility="private" />
+              <end-role id="umlar-de00224b-ce19-4c8c-9a7f-86e04fa67e08" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di432111106604638429" cid="E002" type="enumeration" name="ParityModes" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:46:01">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <style class="default" />
+            <enumeration-items>
+              <enumeration-item id="a21698e13e533407fa5797fed6a6920df712" cid="ELEM020" name="NONE" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a69548e4710cf43929518fc6cfe9c9be2714" cid="ELEM021" name="ODD" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a04acbf3b7fb04e4ba570dc381fe3f33b732" cid="ELEM022" name="EVEN" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+            </enumeration-items>
+          </item>
+          <item id="di804225291902993221" cid="REL005" type="relationship" name="- parityMode" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:46:11" from="di432111106604638429" to="di421526414548198939">
+            <style class="default" />
+            <relation from="di432111106604638429" to="di421526414548198939">
+              <start-role id="umlar-7e6b0663-565c-494b-bba8-aecb33c9f522" name="" navigability="" association-type="association" visibility="private" />
+              <end-role id="umlar-d0b923c7-4871-4921-8a8c-c8217cd31ce5" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di530490427850891827" cid="C004" type="class" name="IOStream connection" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:46:22">
+            <style class="default" />
+          </item>
+          <item id="di634622710298776859" cid="CMT001" type="comment" name="" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:46:26">
+            <style class="default" />
+            <comment>Wiebe's UART LIB</comment>
+          </item>
+          <item id="di267129677908872073" cid="REL007" type="relationship" name="- connection" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:47:09" from="di421526414548198939" to="di530490427850891827">
+            <style class="default" />
+            <relation from="di421526414548198939" to="di530490427850891827">
+              <start-role id="umlar-dead3454-a713-400f-95a5-86a7e70c02ae" name="" navigability="" association-type="aggregation" visibility="private" />
+              <end-role id="umlar-20680b68-a7e4-4093-8d93-01b04507eaa6" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
+          <item id="di290323062792756740" cid="E003" type="enumeration" name="CommandTypes" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:49:17">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <style class="default" />
+            <enumeration-items>
+              <enumeration-item id="a00ce3f223db64339bac5358eb688c2c1643" cid="ELEM014" name="test" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a350220cad5714b7e86c5e661d357eea7446" cid="ELEM016" name="name" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="af0faa14d9d0d4c728e104d19b586b969866" cid="ELEM017" name="pin" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a4f1619aaa66241fba0f4da4e01ddf806670" cid="ELEM018" name="baud" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+              <enumeration-item id="a2af8dfcb712543718f7fc2612727ae56480" cid="ELEM019" name="parity" creation-date="01/01/0001 00:00:00">
+                <style class="default" />
+              </enumeration-item>
+            </enumeration-items>
+          </item>
+          <item id="di224226792256805243" cid="REL008" type="relationship" name="" style-class="" visibility="package" change-tracking-state="added" creation-date="06/25/2018 23:50:03" from="di290323062792756740" to="di421526414548198939">
+            <style class="default" />
+            <relation from="di290323062792756740" to="di421526414548198939">
+              <start-role id="umlar-eef2a1dc-cc67-4e0f-b247-ee795ed9bb4b" name="" navigability="" association-type="association" visibility="private" />
+              <end-role id="umlar-da782843-cb50-491a-9682-fac8dcd72f9c" name="" navigability="" association-type="association" visibility="private" />
+            </relation>
+          </item>
         </abstract-items>
         <layer id="02fb9b81c92a4864ba09fcd965df2eec" name="Default" visible="true" enabled="true" locked="false">
           <item id="di421526414548198939" iid="4080de522114416d8e1d074fddea192d" creation-date="05/13/2018 22:04:36" order-index="0" type="entity">
-            <layout ax="181" ay="10" awidth="589" aheight="570" x="181" y="10" width="589" height="570" />
+            <layout ax="181" ay="10" awidth="519" aheight="530" x="181" y="10" width="519" height="530" />
             <class />
+          </item>
+          <item id="di614276440638328368" iid="ad6273e5983c4439b77ec1f27c477c5f" creation-date="06/25/2018 23:45:32" order-index="1" type="entity">
+            <layout ax="800" ay="-70" awidth="140" aheight="254" x="800" y="-70" width="140" height="254" />
+            <enumeration />
+          </item>
+          <item id="di287634034659369220" iid="8f99365c1cfc4a8aa6b524e4b03ac110" creation-date="06/25/2018 23:45:45" order-index="2" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="800" y1="57" x2="700" y2="56" start-border-pos="0.875" end-border-pos="0.271929824561404" name-position="0,0">
+              <points>
+                <point x="800" y="57" />
+                <point x="700" y="56" />
+              </points>
+            </layout>
+            <relation from="di614276440638328368" from-iid="ad6273e5983c4439b77ec1f27c477c5f" to="di421526414548198939" to-iid="4080de522114416d8e1d074fddea192d" />
+          </item>
+          <item id="di432111106604638429" iid="d33b169585f24472ab5bc27a84b7316c" creation-date="06/25/2018 23:46:01" order-index="3" type="entity">
+            <layout ax="800" ay="210" awidth="140" aheight="100" x="800" y="210" width="140" height="100" />
+            <enumeration />
+          </item>
+          <item id="di804225291902993221" iid="84dc39bf3d0a48279e8d9d8efe7d3b65" creation-date="06/25/2018 23:46:11" order-index="4" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="800" y1="260" x2="700" y2="84" start-border-pos="0.875" end-border-pos="0.285087719298246" name-position="0,0">
+              <points>
+                <point x="800" y="260" />
+                <point x="700" y="84" />
+              </points>
+            </layout>
+            <relation from="di432111106604638429" from-iid="d33b169585f24472ab5bc27a84b7316c" to="di421526414548198939" to-iid="4080de522114416d8e1d074fddea192d" />
+          </item>
+          <item id="di290323062792756740" iid="6c6b226e96924dd5a70d4449a9d88866" creation-date="06/25/2018 23:49:17" order-index="8" type="entity">
+            <layout ax="800" ay="380" awidth="140" aheight="160" x="800" y="380" width="140" height="160" />
+            <enumeration />
+          </item>
+          <item id="di224226792256805243" iid="f9ad32aa25254583998f3598fd9a7705" creation-date="06/25/2018 23:50:03" order-index="9" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="true" auto-path="" x1="800" y1="460" x2="700" y2="171" start-border-pos="0.875" end-border-pos="0.32609649122807" name-position="0,0">
+              <points>
+                <point x="800" y="460" />
+                <point x="700" y="171" />
+              </points>
+            </layout>
+            <relation from="di290323062792756740" from-iid="6c6b226e96924dd5a70d4449a9d88866" to="di421526414548198939" to-iid="4080de522114416d8e1d074fddea192d" />
+          </item>
+          <item id="di530490427850891827" iid="7d6dacaa5500400e9b147e288b7b5124" creation-date="06/25/2018 23:46:22" order-index="5" type="entity">
+            <layout ax="370" ay="-220" awidth="140" aheight="160" x="370" y="-220" width="140" height="160" />
+            <class />
+          </item>
+          <item id="di634622710298776859" iid="49e3cd54bfd94ee3908706a256277866" creation-date="06/25/2018 23:46:26" order-index="6" type="entity">
+            <layout ax="470" ay="-260" awidth="140" aheight="100" x="470" y="-260" width="140" height="100" />
+          </item>
+          <item id="di267129677908872073" iid="85b7ec66877c46e1b0a538482382d1fc" creation-date="06/25/2018 23:47:09" order-index="7" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="441" y1="10" x2="440" y2="-60" start-border-pos="0.125212222337723" end-border-pos="0.625" name-position="0,0">
+              <points>
+                <point x="441" y="10" />
+                <point x="440" y="-60" />
+              </points>
+            </layout>
+            <relation from="di421526414548198939" from-iid="4080de522114416d8e1d074fddea192d" to="di530490427850891827" to-iid="7d6dacaa5500400e9b147e288b7b5124" />
           </item>
         </layer>
       </diagram>
