@@ -61,10 +61,12 @@ hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
 Proof that the module is working correctly and does measure a real temeperature. 
 ## Comparison with example code
 We tested our implementation with example code from the Arduino IDE. This code shows the same output as our sensor and therefore it can be concluded that our implementation is working.
+
 ![](https://i.imgur.com/mYx6Kge.jpg)
 
 ## Real temperature comparison
 The measured temperature measured with the DHT sensors is within sensor margin (2 degrees) the same as that of a real thermometer. Based on this measurement we can conclude that our sensor is measuring the real temperature.
+
 ![](https://i.imgur.com/szexBQl.jpg)
 
 ## Unit tests
