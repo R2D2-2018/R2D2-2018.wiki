@@ -1,37 +1,39 @@
 Trello link: https://trello.com/c/oz1JZAKU/68-camera
 
-Drive link:  https://drive.google.com/open?id=1TplZiOqZuZE6w5JjpI51hNo5luRDwqzc
+# OV7670 arduino camera is not being used anymore, please ignore Development log items Sprint 1 to 5 !!!
 
-DataShee link: https://www.voti.nl/docs/OV7670.pdf
+## Module Raspberry Pi Camera
+![connetion](https://user-images.githubusercontent.com/22615455/41874047-07eb1848-78c7-11e8-9311-a2ad73d63c48.jpg)
 
-# Module
+### Class diagrams
+Initial Class Diagram:
+![initial class diagram](https://user-images.githubusercontent.com/22615455/41874146-4c6f7c48-78c7-11e8-8e01-d31da13e9ae0.png)
 
-![](https://imgur.com/lM0oYf4.png)
+Complete Class Diagram:
+![class diagram](https://user-images.githubusercontent.com/22615455/41874171-624de446-78c7-11e8-982f-7eedcd58bceb.png)
 
-## Description
-The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: quality, size and the amount of pictures taken per second. The camera has to have different modes for night and day. 
+### Description
+The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: folder path, size and the amount of pictures taken per second. The camera has to also be able to convert a recording to a mp4 file using the MP4Box library. At last the camera needs to able to record in a live video feed and translate frame data to base64 code
 
-## reading data
-the camera has 10.5MHZ clock input from the due and the due polls two signals from the camera. The HREF will rise when the camera start with sending 1 horizontal line and will fall when it finished the line. The PLCK will fall when it`s sending 1 byte. in short: the due needs do read the data when the HREF is high and poll a byte when the PLCK is low.
-The camera sends 1 byte parallel through D0-D7 at every falling edge of the PLCK
+### Reading data
+the camera has a build in library called `raspistill` and `raspivid`. These library can be called inside a terminal in the form of a commando. Data can either be read in the form of a pipeline output or a image file can be made directly 
 
-## YCbCR
-by default the camera sends it`s data in the YCbCr422 format. the YCbCr422 containts 3 channel: red, blue and the grayscale channel. 2 pixel share one red and blue channel but every pixel has his own Grayscale channel.
-the camera sends its data in this order:
-channel blue 0,Gray scale Channel 0,channel red 0, Gray scale Channel 1,channel blue 2, Gray scale Channel 3
-
-
-## Functionalities
+### Functionalities
 The module should be able to control the following things:
-- Image quality
-- Image size
-- Day night indicator
+- Frame size
+- Folder location
+- FPS
+- base64 encoding 
+- live (local) transition 
 
 and its output should be as followed:
 - Digital image from the current view
+- Digital video file
+- Frame data
+- Encoded base64 frama data
 
-## Required Hardware
-* OV7670 (kiet)
+### Required Hardware
+* Raspberry pi Noir camera [link](https://www.conrad.nl/p/raspberry-pi-camera-module-raspberry-pi-622959?WT.mc_id=gshop&gclid=Cj0KCQjwpcLZBRCnARIsAMPBgF1JqfrjKHnO4d5PaCi86CPEat-KYuAwlzrjKQ1bdZ8gumylLrMz1XEaAqZfEALw_wcB&tid=958584211_49293497018_pla-374549779363_pla-622959&WT.srch=1&vat=true&insert_kz=8J)
 
 # Development Log
 ### Sprint 1
@@ -91,6 +93,11 @@ In the previous python code, you were not able to apply the recorded fps to the 
  
 **Check if MP4Box is installed correctly**
 * `MP4Box -version`
+
+### Live video feed transmition
+To be able to link our module with others (for ex Live Video feed) we decided it was necessary to create set "communication functions". The main purpose of these functions is to a provide low level data output in fast way to ensure other libraries could utilize this. When discussing with some project owners who might use out library, the encoding of image frame data to base64 was a must. With some clever programming we managed to retrieve the pipeline output of the raspivid commando and convert this locally to base64. Another library can call the function `startVideoFeed(std::function<bool(std::string)>&)` to retrieve a base64 frame and use a lambda function to then perform some needed processing task. 
+
+We also gave the user the opportunity to only retrieve one frame in base64. But sadly this function takes at least 1 second to perform its tasks so it could not be used in real-time applications 
 
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
