@@ -15,7 +15,7 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 The Uarm and the arduino should be connected in the following way:
 
 - Arduino TX1(18) -> uArm RX2(D17) 
-- Arduino RX1(19) -> uArm TX2)(D16) 
+- Arduino RX1(19) -> uArm TX2(D16) 
 - Arduino GND     -> uArm GND
 
 ## Documentation
@@ -31,6 +31,10 @@ _Note: More research is necessary to fully confirm this flaw_
 ![](https://i.imgur.com/oxVHitF.png)
 
 # Development Log
+
+## Sprint 6, team 2 (18-06-18 to 26-06-18)
+In the sixth sprint, the module has been developed to a point where it could be marked as complete.
+The error detection has been finished. For both debug mode and normal use. A lot of tests have been written to confirm correct behaviour.
 
 ## Sprint 5, team 2 (04-06-18 to 18-06-18)
 In the fifth sprint, this module has been moved from team 6 to team 2. We have set out this sprint to implement a way for the claw itself to rotate.
