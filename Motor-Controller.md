@@ -26,7 +26,40 @@ The previous slice is still not approved by the board.
 This sprint the https://trello.com/c/kEzHfqC5/23-vs3-setspeed-2 was implemented. The set direction is changed to an negative value for backwards. 
 The overhead is removed by switching to a visitor pattern. New functions dont have to be created in every interface anymore.
 Feedback form last pull request to master has been processed. 
+## Sprint 6 (team 3)
+This sprint the PWMcontroller was implemented. This controller enables the hardware PWM functionality. Hardware pwm is achieved with the following code:
+`
+        
+        REG_PMC_PCER1 |= PMC_PCER1_PID36; // Enable PWM
 
+        pointerPIO->PIO_ABSR |= pin; // PWM is always on b
+        pointerPIO->PIO_PDR |= pin;  // enable pin for pwm
+
+        PWM->PWM_CLK = PWM_CLK_PREA(0) | PWM_CLK_DIVA(42);                      // default 2mhz 84 / 42 = 2Mhz
+        PWM->PWM_CH_NUM[channel_id].PWM_CMR = PWM_CMR_CALG | PWM_CMR_CPRE_CLKA; // enable clock a for channel x
+        PWM->PWM_CH_NUM[channel_id].PWM_CPRD = 20000;                           // default 50hz
+        PWM->PWM_CH_NUM[channel_id].PWM_CDTY = 2000;                            // default 10% dutycycle
+        PWM->PWM_ENA = (PWM->PWM_SR | mask);                                    // enable channel x`
+
+PEG_PMC_PCER1 |= PMC_PCER1_PID36: Enables the PWM controller on the arduino due.
+
+pointerPIO: Is either PIOA, PIOB, PIOC or PIOD and determines which multiplex is needs to correctly set the pin. 
+
+PIO_ABSR |= pin: Enables the B peripheral. PWM functionality is always located on the B peripheral on the arduino due.
+
+PIO_PDR |= pin: Enables the PWM functionality of said pin.
+
+PWM->PWM_CLK = PWM_CLK_PREA(0) | PWM_CLK_DIVA(42): Sets the PWM clock. The clock is divided by a factor ranging from 1 to 255. In this case the clock is divided by 42. The base clock is 84 000 000hz so the result is 2 000 000 hz clock.
+
+PWM->PWM_CH_NUM[channel_id].PWM_CMR = PWM_CMR_CALG | PWM_CMR_CPRE_CLKA: Enables the the clock previously set on the channel we are currently using.
+
+PWM->PWM_CH_NUM[channel_id].PWM_CPRD = 20000: Sets the frequency to 50hz. This is calculated with the following formula; freq = clock/(2 x value). In this example; 50 = 2 000 000 / (2 * 20000).
+
+PWM->PWM_CH_NUM[channel_id].PWM_CDTY = 2000: This sets the duty cycle. The duty cycle is calculated using 100 / (PWM_CPRD/ value)
+
+PWM->PWM_ENA = (PWM->PWM_SR | mask): Enables the channel, providing the PWM signal to the pin.
+
+For more detailed information about these registers take a look at the datasheet: http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-11057-32-bit-Cortex-M3-Microcontroller-SAM3X-SAM3A_Datasheet.pdf
 # Research Summary
 
 ## Types of Electric motors
