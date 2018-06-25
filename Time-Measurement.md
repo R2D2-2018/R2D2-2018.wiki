@@ -65,6 +65,11 @@ Officially delivered the methods for timers (setting, stopping, resetting, clear
 Added in a container for timers, so that multiple timers can be set and individually accessed, reset, stopped and cleared. This is currently implemented using an std::array containing RTCTime structs with a size of TIMER_AMOUNT, which is a const static variable member of the TimeManager class. The amount of timers, as such, can easily be changed by the programmer.
 I looked into implementing Julian's Object Pool in order to allocate timers dynamically (this pool mimics a heap), but it seemed unnecessarily complicated for something relatively simple. This may be revisited in a later sprint.
 
+##Sprint 6 - Team 3:
+Added a container for alarms. Put the entire thing into a State Machine, so now it's possible to set the system time, set alarms, set timers, and all other implied functionality, and do all of that through a User Interface. The State Transition Diagram above is not completely up to date, but it should give you a general idea of how the system works. 
+
+Some of the functionality of the STM should ideally still be divided into more seperate methods, and if this module were to be made into a 'real' module it would need a display and button to replace the cout and cin calls. 
+
 # Research Summary
 There is no “best” method to measure and keep time synchronized. Each method has its advantages and disadvantages. These advantages and disadvantages makes one method more suitable than the other, depending on the implementation. Defining the right method for the implementation is important.
 
