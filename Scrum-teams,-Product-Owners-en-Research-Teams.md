@@ -29,23 +29,23 @@
 # Product owners per sprint
 |Module            |R.T.| Sprint # 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 
 |------------------|:--:|:----------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|Pressure/obs. det.|1   |2            |2  |2  |2  |5  |  |  |  |
-|Temperature       |3   |2            |2  |2  |2  |5  |  |  |  |
-|Navigation        |5   |2            |2  |2  |2  |5  |  |  |  |
-|Data comm         |6   |2            |2  |2  |2  |5  |  |  |  |
-|Moving platform   |1   |3            |3  |3  |3  |4  |  |  |  |
-|Mapping           |5   |3            |3  |3  |3  |4  |  |  |  |
-|Bluetooth         |6   |3            |3  |3  |3  |4  |  |  |  |
-|Motor Controller  |1   |4            |4  |4  |4  |3  |  |  |  |
-|3D obj. pos. pred.|2   |4            |4  |4  |4  |3  |  |  |  |
-|Time              |3   |4            |4  |4  |4  |3  |  |  |  |
-|Live video feed   |6   |4            |4  |4  |4  |3  |  |  |  |
-|Camera            |2   |5            |5  |5  |5  |6  |  |  |  |
-|Distance          |3   |5            |5  |5  |5  |6  |  |  |  |
-|Robot arm         |4   |5            |5  |5  |5  |6  |  |  |  |
-|Obj. recognition  |2   |6            |6  |6  |6  |2  |  |  |  |
-|Strain            |3   |6            |6  |6  |6  |2  |  |  |  |
-|Robot claw        |4   |6            |6  |6  |6  |2  |  |  |  |
-|Pathfinding       |5   |6            |6  |6  |6  |2  |  |  |  |
+|Pressure/obs. det.|1   |2            |2  |2  |2  |5  |5 |  |  |
+|Temperature       |3   |2            |2  |2  |2  |5  |5  |  |  |
+|Navigation        |5   |2            |2  |2  |2  |5  |5  |  |  |
+|Data comm         |6   |2            |2  |2  |2  |5  |5  |  |  |
+|Moving platform   |1   |3            |3  |3  |3  |4  |4  |  |  |
+|Mapping           |5   |3            |3  |3  |3  |4  |4  |  |  |
+|Bluetooth         |6   |3            |3  |3  |3  |4  |4  |  |  |
+|Motor Controller  |1   |4            |4  |4  |4  |3  |3  |  |  |
+|3D obj. pos. pred.|2   |4            |4  |4  |4  |3  |3  |  |  |
+|Time              |3   |4            |4  |4  |4  |3  |3  |  |  |
+|Live video feed   |6   |4            |4  |4  |4  |3  |3  |  |  |
+|Camera            |2   |5            |5  |5  |5  |6  |6  |  |  |
+|Distance          |3   |5            |5  |5  |5  |6  |6  |  |  |
+|Robot arm         |4   |5            |5  |5  |5  |6  |6  |  |  |
+|Obj. recognition  |2   |6            |6  |6  |6  |2  |2  |  |  |
+|Strain            |3   |6            |6  |6  |6  |2  |2  |  |  |
+|Robot claw        |4   |6            |6  |6  |6  |2  |2  |  |  |
+|Pathfinding       |5   |6            |6  |6  |6  |2  |2  |  |  |
 
 

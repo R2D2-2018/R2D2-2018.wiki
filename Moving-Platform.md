@@ -2,10 +2,32 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
 # Module
 ## Description
+This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelsize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module.
+
+### Motor controller submodule
+The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
+When you pull the repository, you can pull the submodule by executing the following command: `git submodule update --init --recursive`  
+Make sure to keep the submodule up to date by using `git pull origin master` inside the submodule, or using `git submodule foreach git pull origin master` in the moving platform repo.  
+For this to work, some cmake have been modified, so when updating the build environment, make sure to do the following:  
+In the `BuildModule.cmake`, make sure to include `include_directories (modules/MOTOR_CONTROLLER/src/)`  
+In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` in the `include_directories`  
+And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
+If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
 ## Functionalities
+* Move in a direction (forward or backward) for a distance in cm.
+* Adjust smoothing factor
+* Adjust speed
+* Rotate the platform for a certain degrees.
 
 ## Required Hardware
+
+## Class Diagram
+![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
+
+Link to the class diagram on draw.io, editable for everyone: 
+
+https://drive.google.com/file/d/1FBoHjlTP7IrSLqvJDskM-EGZDYgGyu2Z/view?usp=sharing
 
 # Development Log
 ## Sprint 1
@@ -46,9 +68,8 @@ initial and [Class diagrams updated](https://drive.google.com/drive/folders/1NZh
 Completed cards:
 - VS1 https://trello.com/c/Avnecwds/5-vs1-classes-and-functions
 
-Note:
-Waiting for link module for the implementation;
-I know there isn't much. This module depends on a few things that were not accessible.
+## Sprint 5 (scrum team 4)
+This sprint the interface of the module has been changed a bit (see new class diagram). The module MotorController has been added to the git repo as a submodule. Unfortunately our module uses the master branch on the MotorController module, and the pull request for that module to master had not been approved. This sprint all the methods showed in the class diagram have been defined but they print dummy messages, or do nothing, instead of calling the MotorController submodule.
 
 ## Configuration
 For a small platform, two small motors (i.e. servo, stepper or DC motor) should be enough. When wanting a bigger platform that could support more weight we recommend using four omni-directional wheels, with four wheel drive. By using separate motors to control the individual wheels the platform will become more agile and could turn 360 degrees. To ensure stability ball casters should be used to evenly distribute the weight.

@@ -33,6 +33,20 @@ In this sprint we worked on the map class, that has been redesigned quite a bit 
 ![classdg4](https://image.ibb.co/ktLeiJ/Classdiagram1.png)
 
 Some of the classes wouldn't compile in the test environment, so they are not officially tested yet. (However they did just fine when used in the main project. This is definitely some issue with the test build environment.)
+
+## Sprint 6 (scrum team 4)
+In this sprint some safety checks have been added to the following methods:
+* setRelativePointAsImpassable
+* setSensorPosition
+* moveSensorCm
+
+The safety guards prevent the map class from writing outside the boundaries of its internal map, or setting the sensorPosition outside of the internal map.
+Two private methods have been added to achieve this without code duplication:
+* pointWithinMap
+* calculateRelativePosition
+
+
+
 ### What is left to do?
 The function Map2d::map() uses code from two different modules. First, the sensor needs to be rotated around by using a servo motor. This will be made by the team responsible for the motor controller. For every angle of rotation, the distance value of the lidar sensor needs to be read out. This will be done using the lidar library of the module distance measurement. Furthermore, Map2D::getGraph() function needs to be fully implemented. This should produce a Graph object based on the grid map. The exact data type can be found in the path finding repo. Unfortunately, it wasn't possible to link it, since it uses a different platform (it is made for desktop at the moment, but it will change). There has been made a mock class of the Graph to allow us to begin the integration of the code, but this is not the actual code that is being worked on by the path finding team, just a current state copy-paste. Therefore it is important to keep updating it whenever the original code changes.
 # Research Summary

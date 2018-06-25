@@ -15,13 +15,32 @@ A robot claw, capable of opening and closing by moving its fingers outwards and 
 The Uarm and the arduino should be connected in the following way:
 
 - Arduino TX1(18) -> uArm RX2(D17) 
-- Arduino RX1(19) -> uArm TX2)(D16) 
+- Arduino RX1(19) -> uArm TX2(D16) 
 - Arduino GND     -> uArm GND
+
+## Documentation
+The documentation for the claw is located in the same document as the documentation for the uArm:
+[Documentation](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf) (Please see page 41 for details about the actual commands).
+
+### Flaw in the documentation
+As it turns out, the documentation is flawed. The error responses are not what they should be according ot the documentation. The error codes are listed on page 44, with a description about their meaning. The issue is, that this isn't actually what is returned. The uArm doens't just return codes, it returns error messages. These full statements are much harder to catch and handle, since they are full sentences.
+
+_Note: More research is necessary to fully confirm this flaw_
 
 # Class Diagram
 ![](https://i.imgur.com/oxVHitF.png)
 
 # Development Log
+
+## Sprint 6, team 2 (18-06-18 to 26-06-18)
+In the sixth sprint, the module has been developed to a point where it could be marked as complete.
+The error detection has been finished. For both debug mode and normal use. A lot of tests have been written to confirm correct behaviour.
+
+## Sprint 5, team 2 (04-06-18 to 18-06-18)
+In the fifth sprint, this module has been moved from team 6 to team 2. We have set out this sprint to implement a way for the claw itself to rotate.
+We haven't been successful in this. The claw can be rotated with servo 3. Sadly when we ask the arm to move this servo, nothing happens. We wanted to find out why this happend, but as it turned out, there is no propper error catching yet for the uArm. This will be implemented in VS6.
+
+Detecting objects that are smaller 2 centimeters was a backlog item for this sprint. We haven't been able to figure out a way to get this to work properly. We will continue working on it.
 
 ## Sprint 4, team 6 (28-05-18 to 01-06-18)
 In the fourth sprint, we have researched methods to further improve the reliability of the gripper. As it turned out, the uArm Swift Pro claw enables the user to receive three position states of the claw:

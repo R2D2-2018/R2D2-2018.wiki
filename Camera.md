@@ -59,6 +59,39 @@ This sprint we had some discussions with other teams that worked on other module
 
 We did some research to the Raspberry Pi camera module. This module can be used in combination with opencv that the some other modules are using. This would lead to a camera module that is easier for the other modules to use than the OV7670. The Raspberry Pi camera module also has a higher quality the OV7670. The downside is that the price of the Raspberry Pi camera module is a lot higher then that of the OV7670. But we would suggest to use the Raspberry pi module for the implementation of this module.
 
+## Sprint5(team 6)
+With the knowledge of the previous team (team5) we figured out that the OV7670 required a hardware interrupt to be functional. The register REG_PIOC_PDSR is responsible for the IO of the xCLK pin that is connected to the camera. The pin will provide a 12bit value which is stored insides this register. The first 4 bits are used as a status indicator (image has been taken, corrupt image, etc..). For some reason it is not possible to read the first 4 bits out of the register. This causes the output result to the default of (ASCII 129). See end result:
+![fail 1](https://user-images.githubusercontent.com/22615455/41534426-d73e32ca-72fe-11e8-806a-11a9ac4c4c17.jpeg)
+
+You also need a hardware interrupt on the falling edge of the pxCLK to ensure the VSYNC task does not intervene with the buffer write task of the camera. `HWLIB` does not provide the functionality of a hardware interrupt.
+
+We also tested the register to see if we are not experiencing an hardware failure. We used a register/hardware test from a [webblog](http://privateblog.info/chtenie-registrov-arduino-due-i-ov7670/). The results are as followed: 
+![fail2](https://user-images.githubusercontent.com/22615455/41534463-f012abc8-72fe-11e8-9d2c-f6e1ad5bc68e.jpeg)
+     
+As you can see from the results, the registers on the OV7670 can not be addressed which means the camera is likely broken. This can be because of the high clock frequency of 10Mhz which was required by the datasheet, but discouraged by multiple sources on arduino and mbed forums.  
+
+## Sprint6 (Team 6)
+Due to hardware failures in sprint 5 we decided to switch over to the Raspberry Noir Pi camera. This is a digital camera which connects to the CSI Camera Port. By using the standalone raspivid/raspistill library you are able to capture video frames or images. This is done in the form of a terminal command. To ensure the library works we first made a python mock class which runs commandos hard coded.  
+
+After we managed to make it work, we decided to port it over to C++. We encountered some unexpected difficulties with setting up the makefile. To ensure we do not have to manually create object files we decided to scrap our previous custom makefile and opt for a general one. When the makefile difficulties were set, the rest of the porting process went smoothly. 
+
+In the previous python code, you were not able to apply the recorded fps to the h264 file which was generated. To do this we used a library called [MP4Box](https://gpac.wp.imt.fr/mp4box/) made by [GPAC](https://gpac.wp.imt.fr/). To use the ported C++ correctly you need to go through the installation process:
+
+**install gpac**
+* `cd /home/pi/{direction of R2D2 folder}`
+* `sudo apt-get install subversion`
+* `svn co https://svn.code.sf.net/p/gpac/code/trunk/gpac gpac`
+
+**Configure MP4Box**
+* `cd gpac`
+* `./configure --disable-opengl --use-js=no --use-ft=no --use-jpeg=no --use-png=no --use-faad=no --use-mad=no --use-xvid=no --use-ffmpeg=no --use-ogg=no --use-vorbis=no --use-theora=no --use-openjpeg=no`
+* `make`
+* `make install`
+* `cp bin/gcc/libgpac.so /usr/lib`
+ 
+**Check if MP4Box is installed correctly**
+* `MP4Box -version`
+
 # Research Summary
 To aid this module, research was done in the form of a research paper. In it we translated this module into two questions. The questions are as followed: "What characteristics of images are suited for recognising objects of 1dm3 within a 10 meter distance" and "What characteristics of images are suited for object recognition and prediction of fist-sized objects within a 10 meter distance?". 
 

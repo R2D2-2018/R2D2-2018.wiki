@@ -1,5 +1,3 @@
-*Under construction.*
-
 **Github repository:** [link](https://github.com/R2D2-2018/UART_LIB)
 
 ## Note
@@ -7,73 +5,189 @@
 As UART communication is necessarily for at least two modules (robotic arm and robotic claw), scrum master Sam decided in cooperation with the board that the UART communication library should be available within the entire build environment.
 In this way, the developers of other modules would not need to write there own UART libraries and thus save a lot of time.
 
+The UART library is maintained by Wiebe ([@wvanbreukelen](https://github.com/wvanbreukelen)). If you have any questions concerning the use of this library, feel free to ask him.
+
 ## Features
 
 With the use of this library, users are able to:
-- send single bytes.
-- send multiple bytes.
-- send strings.
-- receive bytes.
-- select multiple (high-speed) baudrates for different applications.
-- use all three dedicated UART controllers available on the Arduino Due.
+- Send single bytes.
+- Send multiple bytes.
+- Send strings.
+- Receive bytes.
+- Use all available operators within ```hwlib::ostream``` and ```hwlib::istream``` classes.
+- Select multiple (high-speed) baudrates for different applications.
+- Use all three dedicated UART controllers available on the Arduino Due.
+- Fake a UART hardware implementation for unit testing purposes.
 
-## Class design
-[Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
+## Install the library
+### Step 1
+To use the library, you will have to include it within your build environment. To do this, open a shell and execute the following commands within your build environment folder.
+- ```git pull``` : updates the build environment itself.
+- ```git submodule update --init``` : loads the submodules.
 
-![](https://i.imgur.com/6NkXOtK.png)
+### Step 2 
+In your module, add the following to Sources.cmake
+```
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+```
+
+Append the following lines to the file sources:
+
+```make
+${uart_lib}/src/mock_uart.cpp
+${uart_lib}/src/uart_connection.cpp
+```
+Your Sources.cmake file will look something like this:
+
+```make
+# Libraries:
+
+link_libraries (gcc)
+
+set (hwlib ${build_environment}/libraries/hwlib)
+include_directories (${hwlib}/library)
+
+set (catch ${build_environment}/libraries/Catch2)
+include_directories (${catch}/single_include)
+
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+
+# Source Files:
+
+set (sources
+    ${uart_lib}/src/mock_uart.cpp
+    ${uart_lib}/src/uart_connection.cpp
+    src/wrap-hwlib.cpp
+)
+```
+
+Then, again add the following statement to BuildModule.cmake
+```make
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+```
+
+
+Append the following file to the file sources:
+```make
+${uart_lib}/src/hardware_uart.cpp
+```
+
+Your BuildModule.cmake file will look something like this:
+```make
+include (${build_environment}/flags.cmake)
+
+set (uart_lib ${build_environment}/libraries/UART_LIB)
+include_directories (${uart_lib}/src)
+
+set (sources ${sources}
+    src/main.cpp
+    src/wrap-hwlib.cpp
+    src/libc-stub.cpp
+    ${uart_lib}/src/hardware_uart.cpp
+)
+
+add_definitions (-DBMPTK_TARGET_arduino_due
+                 -DBMPTK_TARGET=arduino_due
+                 -DBMPTK_BAUDRATE=19200)
+
+set (cxxflags
+    "-Os"
+    "-ffunction-sections"
+    "-fdata-sections"
+    "-fno-exceptions"
+    "-fno-rtti"
+    "-fno-threadsafe-statics")
+
+string (REGEX REPLACE ";" " " cxxflags "${cxxflags}")
+set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${cxxflags}")
+set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -nostartfiles -nostdlib -Wl,--defsym=STACK_SIZE=92160")
+
+# The target chip that is compiled for:
+include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake)
+
+# The flashscript used to flash the binary (optional):
+include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino_due.cmake)
+```
+## Unit tests
+You may use the UART library within your unit tests.
+Both the real UART implemention (```UARTLib::HardwareUART```) and the mock UART implementation (```UARTLib::MockUART```) share the same superclass, ```UARTLib::UARTConnection```.
+A class would expect a ```UartLib::UARTConnection``` reference:
+```cpp
+class ExampleUARTUser {
+  private:
+    UARTLib::UARTConnection &conn;
+
+  public:
+    ExampleUARTUser(UARTLib::UARTConnection &conn) : conn(conn){};
+};
+```
+
+We can inject a ```UartLib::MockUART``` instance into the constructor:
+```cpp
+///< Initialize a mock/fake UART connection. Use this one in your tests.
+UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
+```
+
 
 ## Example code
-```cpp
-/**
- * @file
- * @brief     main.cpp for ROBOT_CLAW module
- * @author    Wiebe
- * @license   See LICENSE
- */
+The following piece of code gives a simple example of how to send a message using the hardware UART controller.
+Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
 
+An extended example, with the use of the UART library within classes (dependency injection) can be found [here](https://github.com/R2D2-2018/UART_LIB/blob/master/src/main.cpp)
+
+```cpp
+#include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
 
-#include "claw.hpp"
-#include "uart_connection.hpp"
-
-
+/**
+ * @brief Example for using the UART library, with and without real hardware access.
+ * Use the one without hardware access (mock) for tests.
+ */
 int main() {
     WDT->WDT_MR = WDT_MR_WDDIS;
 
     namespace target = hwlib::target;
 
+    ///< Wait a litle bit for proper initialization.
     hwlib::wait_ms(500);
 
-    hwlib::cout << "Initialized transceiver" << hwlib::endlRet;
-
-
-    /// Initialize UART controller 3. Use a 115200 baudrate to send and receive (used by the uArm Swift Pro to send Gcode commands).
-    UARTConnection conn(115200, UARTController::THREE);
-    hwlib::wait_ms(500);
-
-    long startMsReceive = hwlib::now_us() / 1000;
-    long startMsSend = hwlib::now_us() / 1000;
+    ///< Initialize a hardware UART connection, with a baudrate of 115200 and using RX1 and TX1 on the Arduino Due.
+    UARTLib::HardwareUART connHw(115200, UARTLib::UARTController::ONE);
+    ///< Initiailze a mock/fake UART connection. Use this one in your tests.
+    UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 
     while (true) {
-        if ((hwlib::now_us() / 1000) - startMsSend > 2500) {
-            startMsSend = hwlib::now_us() / 1000;
-            conn << "Hello World!";
-        }
-
-        if (conn.available() > 0 && (hwlib::now_us() / 1000) - startMsReceive > 30) {
-            startMsReceive = hwlib::now_us() / 1000;
-
-            for (unsigned int i = 0; i < conn.available(); i++) {
-                hwlib::cout << conn.receive();
-            }
-        }
+        connHw << "Hello World!\n";
+        connMock << "Hello World!\n";
     }
 }
 ```
 
-## Contact
+## Class structure
+Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
+```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
 
-The UART library is developed by Wiebe. If you have any questions concerning the library, feel free to ask him.
+[Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
+
+![Class Diagram](https://i.imgur.com/dcJGvvW.png)
+
+## Development Log
+#### Sprint 6
+Fixed issues with unit testing capabilities. Including ```uart_connection``` within the testing environment ended up with a error like: ```Usart not defined```. In this sprint, I've addressed this issue. I've refactored the codebase, see the [latest class diagram]().
+
+#### Sprint 2
+Written library. User is able to:
+- Send single bytes.
+- Send multiple bytes.
+- Send strings.
+- Receive bytes.
+- Select multiple (high-speed) baudrates for different applications.
+- Use all three dedicated UART controllers available on the Arduino Due.
+
+
 
 
 

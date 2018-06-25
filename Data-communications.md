@@ -1,5 +1,9 @@
 Trello link: https://trello.com/c/yQT8ARSN/64-data-communications
 
+Drive link: https://drive.google.com/drive/u/0/folders/1pzCBwN_h3DW226BdS8IEgRoNCh5zDlb1?ths=true
+
+UML Class Diagram: https://drive.google.com/file/d/1o1BQQRucO1uXNlToAE3YVkknAxLFNfE5/view?usp=sharing
+
 # Module
 ## Description
 The communication of data between one hardware component and another hardware component. Data is sent as a packet - also called a frame - consisting of a header, data payload and a trailer. Frames must be send reliably and they must be checked on corruption. Corrupted frames must be discarded.
@@ -13,8 +17,14 @@ Source: Trello
 ## Installing the ESP32 toolchain
 To compile, flash and monitor data on the ESP-WROOM-32 you need to have the ESP32 toolchain installed. A Link to the install guide can be found here: `http://esp-idf.readthedocs.io/en/latest/get-started/index.html#get-started-setup-toolchain`.
 
+NOTE: When using widows the commands need to be executed in the mingw32.exe window.
+
+TIP: The documentation of this code is very bad and most error messages are hard to look up. It's a good idea to use the documentation in the code it's still not perfect but it's workable.
+
 ## Functionalities
-**I2C on the Arduino Due:**
+**I2C on the Arduino Due:** 
+
+*I2C class in `src/I2C.hpp` and uses hwlib so needs to be build in the BMPTK toolchain*
 * **Read**:
   * An I2C object can use the read() functions to read a single byte or multiple bytes of data from the connected device(s).
 * **Write**:
@@ -31,7 +41,15 @@ These pins are mapped on the Arduino due:
 SCL is mapped on SCL1
 SDA is mapped on SDA1
 
+**Wifi on the ESP32:**
+
+*Wifi class is in `ESP/I2C_ESP32/main/wifi.hpp` and uses the ESP32 toolchain*
+* **B**
+  * 
+
 **I2C on the ESP32:**
+
+*I2cEsp class is in `ESP/I2C_ESP32/main/I2C_ESP.hpp` and uses the ESP32 toolchain*
 * **Master and slave mode**: 
   * When creating an I2cEsp object you have the option to set the operation mode to master. It is slave by default. Code for the master and the slave are separated from each other.
   * Master object : `I2cEsp master(sda, scl, portNum, true);`
@@ -79,31 +97,21 @@ Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
 Memory addresses are mapped out specifically for this particular module in the form of enumeration lists. Using these with something else besides the ESP-WROOM-32 may result in undefined behavior, or something that doesn't work at all.
 
 # Development Log
+## Sprint 6:
+In this sprint we started with testing Wifi on an ESP with the example code, and converting this code to object oriented cpp code. This caused lots of errors because the example code was using malloc and this had to be converted to the new keyword, sadly this causes memory leaks and we have yet to figure out where this is caused and how to fix this issue. The code (https://github.com/R2D2-2018/DATA_COMMUNICATIONS/tree/feature-vs4-wifi) compiles but when it is started it quickly enters some sort of bootloop.
 
-## Scrum sprint 1:
-The first sprint has been very short. This means that not a lot has been done in reality.
-First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself. 
-Later, I got parts of the GPIO working, including the LED.
-The only real progress of this sprint is the LED class.
+We worked on I2C ESP to ESP communication and got sending data between two ESPs to work reliably. The class hierarchy has been changed, and lots of files/variables/classes have been renamed. Added doxygen documentation to reflect the new class hierarchy.
 
-UML class diagram of the current classes:
+We had a backlog item to test the I2C protocol between an ESP32 and an arduino. We had to use code written by the last team for this, which wasn't documented extensively enough for us to understand the code properly. We tried to get their code to run but did not succeed. When ran it did seem to clear the buffer on the ESP32, but we didn't actually manage to print data to the screen. This probably has something to do with the template paramater required by the TWI template. 
 
-![](https://i.imgur.com/76vcxW5.png)
+UML Class Diagram:
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/iqcNVT/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
-## Scrum sprint 2:
-Two new enumeration lists have been made to map out the ESP32's memory blocks and registers, called MemoryBlock and Register respectively.
+## Scrum sprint 5:
+The modules has been given to new people! We first had to get the tool chain to work on windows. We had some trouble with this be cause the tutorial given on the wiki doesn't fully work for windows. We spend some time in cleaning up the classes of I2cEsp because a lot of the code devilered by the last team was still in the development fase. We wanted to focus on getting started on the wifi functionality of this module but be cause we are working with a new toolchain the luring curve was to high to get stared with programming the wifi. So instead an empty class is created to at least have a full class hiargy
 
-The Enumeration lists have not been fully written out in the class diagram as that would make them too long. It is a long list of memory addresses with their corresponding names as is described in the technical datasheet of the ESP-WROOM-32. In the case of the MemoryBlock enum the listed memory addresses are those of the starting and ending addresses of the available memory spaces. Reserved addresses are not listed.
-
-UML class diagram of the current classes:
-
-![](https://i.imgur.com/9QRiDgN.png)
-
-## Scrum sprint 3:
-Working on the SPI bus has brought up the conclusion that the SPI bus it too unreliable for usage in this module.
-The vertical slice has been scraped in favor of researching a more usable bus. 
-
-After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
+UML class diagram of ESP to ESP communication:
+<a href="https://imgbb.com/"><img src="https://image.ibb.co/gyBXhy/data_communicatie.png" alt="data_communicatie" border="0"></a>
 
 ## Scrum sprint 4:
 We have been working on implementing an I2C class for both the Arduino and the ESP32.
@@ -118,6 +126,31 @@ A Two-Wire-Interface (TWI) has been written in `src/TWI.hpp' which must be integ
 UML class diagram of current classes:
 
 ![](https://i.imgur.com/0OABhs4.png)
+
+## Scrum sprint 3:
+Working on the SPI bus has brought up the conclusion that the SPI bus it too unreliable for usage in this module.
+The vertical slice has been scraped in favor of researching a more usable bus. 
+
+After researching for a while, the I2C bus has been selected for usage in the module. Next slice will be used to write an interface and abstraction for the bus. There will be a seperate interface for the Arduino and ESP32.
+
+## Scrum sprint 2:
+Two new enumeration lists have been made to map out the ESP32's memory blocks and registers, called MemoryBlock and Register respectively.
+
+The Enumeration lists have not been fully written out in the class diagram as that would make them too long. It is a long list of memory addresses with their corresponding names as is described in the technical datasheet of the ESP-WROOM-32. In the case of the MemoryBlock enum the listed memory addresses are those of the starting and ending addresses of the available memory spaces. Reserved addresses are not listed.
+
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/9QRiDgN.png)
+
+## Scrum sprint 1:
+The first sprint has been very short. This means that not a lot has been done in reality.
+First tasks were to setup the toolchain (ESP-IDF) and the ESP32 itself. 
+Later, I got parts of the GPIO working, including the LED.
+The only real progress of this sprint is the LED class.
+
+UML class diagram of the current classes:
+
+![](https://i.imgur.com/76vcxW5.png)
 
 # Research Summary
 

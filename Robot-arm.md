@@ -10,23 +10,76 @@ It also needs an emergency stop for safety reasons.
 
 
 ## Functionalities
-- Move in 3 dimensions
+- Move in three dimensions
 - Move to a 3D coordinate location
 - Move at a custom speed
+- Check current position (expressed in coordinates) of the arm.
+- Emergency stop
 
 ## Class diagram
-![Class diagram](https://i.gyazo.com/04d1b790600b48f9ac637acadd893644.png)
+![Class diagram](https://i.imgur.com/A3CsfQK.png)
+
+## Sample code
+```cpp
+RobotArm::RobotArm uarmSwiftPro;
+
+/// Check if the arm is connected.
+if (!uarmSwiftPro.isConnected()) {
+    hwlib::cout << "Please connect the uArm Swift Pro" << hwlib::endl;
+
+    /// Wait until the arm is connected using a UART connection.
+    while (!uarmSwiftPro.isConnected())
+        hwlib::wait_ms(200);
+}
+
+hwlib::cout << "uArm Swift Pro is connected!" << hwlib::endl;
+
+/// Little delay to let the uArm Swift Pro boot properly.
+hwlib::wait_ms(2000);
+
+/// Move the arm to a 3D coordinate.
+uarmSwiftPro.move(RobotArm::Coordinate3D(200, 200, 100), 5000);
+
+while (true) {
+    hwlib::wait_ms(500);
+
+    /// Receive the position.
+    RobotArm::Coordinate3D coordinate = uarmSwiftPro.getPosition();
+
+    /// Display the position.
+    hwlib::cout << coordinate.x << ", " << coordinate.y << ", " << coordinate.z << hwlib::endl;
+}
+```
+
 ## Required Hardware
 - uArm Swift Pro
 - Arduino due
-- Some connector cables male>female
+- Some connector cables male to female
+- Button
 
 ## Connections
 - Arduino TX1(18) -> uArm RX2(D17)
-- Arduino RX1(19) -> uArm TX2)(D16)
+- Arduino RX1(19) -> uArm TX2(D16)
 - Arduino GND -> uArm GND
+- Arduino GND -> Button GND
+- Arduino D50 -> Button Positive
 
 # Development Log
+## Sprint 6
+In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement. Wiebe implemented the updated UART lib.
+Also, we made the arm movement concurrent. In the previous implementation, the arm was moved to the target coordinate immediately. However, we could not immediately stop the arm in case of an emergency. As it turned out the arm do not respond to serial commands while moving.
+We've fixed this issue by incrementing the position for each axis by one step every move command. In this way, we are still be able to communicate with the arm, as there are really small delays (< 3 ms) between the move commands. Unfortunately, there were two drawbacks:
+
+1. Arm will not always reach the target position
+(ADD IMAGE SAM)
+2. Arm movement will be a little bit slower. However the arn stopped and started very rapidly, it's less a smooth movement (thus decreasing the velocity).
+
+## Sprint 5 (module switch):
+In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
+Also, we are able to receive the position of the arm expressed in coordinates. To be able to do this, we did parse the GCode responses send from the uArm ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9)).
+
+For example, the Gcode response ```$n ok X100 Y100 Z100\n``` is split into the integers ```x = 100``` ```y = 100``` ```z = 100``` and put into a ```Coordinate3D``` abstract data type (ADT). This involves casting a string type into an integer, [commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9).
+
 ## Sprint 4:
 This sprint we worked on creating a char array containing variables for sending to the robot arm. We are now able to send coordinates to the move function and let the move function make the correct g-code. Also is it possible to send actions to the robot arm, like resetting the position.
 
@@ -34,6 +87,8 @@ The following user stories were planned for this sprint:
 - Determine G-Codes for desired actions
 - Sending variable coordinates to the uArm
 - Sending variable actions to the uArm
+
+Finally, a lot of refactoring was done of the existing codebase.
 
 ## Sprint 3:
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.

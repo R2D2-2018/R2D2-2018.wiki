@@ -22,7 +22,44 @@ A new motor need to be ordered because the team member that owned it no longer w
 ## Sprint 4 (team 4)
 This sprint the [VS2 slice](https://trello.com/c/SSCXmvDL/18-vs2-vertical-slice) was implemented. The motorInterface was refactored. The motor interface now is an abstract super class that is used by the controller class to control a motor interface. Currently the DcInterface and the StepperInterface classes can be selected as interface for the controller class. The DcInterface class can only set it's direction, angle and speed member variables at the moment and the StepperInterface is an empty template with no implementation.
 The previous slice is still not approved by the board.
+## Sprint 5 (team 3)
+This sprint the https://trello.com/c/kEzHfqC5/23-vs3-setspeed-2 was implemented. The set direction is changed to an negative value for backwards. 
+The overhead is removed by switching to a visitor pattern. New functions don't have to be created in every interface anymore.
+Feedback form last pull request to master has been processed. 
+## Sprint 6 (team 3)
+This sprint the PWMcontroller (https://trello.com/c/5ikvk9Kg/24-vs3-movemotor-6) was implemented. This controller enables the hardware PWM functionality. Hardware pwm is achieved with the following code:
+`
+        
+        REG_PMC_PCER1 |= PMC_PCER1_PID36; // Enable PWM
 
+        pointerPIO->PIO_ABSR |= pin; // PWM is always on b
+        pointerPIO->PIO_PDR |= pin;  // enable pin for pwm
+
+        PWM->PWM_CLK = PWM_CLK_PREA(0) | PWM_CLK_DIVA(42);                      // default 2mhz 84 / 42 = 2Mhz
+        PWM->PWM_CH_NUM[channel_id].PWM_CMR = PWM_CMR_CALG | PWM_CMR_CPRE_CLKA; // enable clock a for channel x
+        PWM->PWM_CH_NUM[channel_id].PWM_CPRD = 20000;                           // default 50hz
+        PWM->PWM_CH_NUM[channel_id].PWM_CDTY = 2000;                            // default 10% dutycycle
+        PWM->PWM_ENA = (PWM->PWM_SR | mask);                                    // enable channel x`
+
+PEG_PMC_PCER1 |= PMC_PCER1_PID36: Enables the PWM controller on the arduino due.
+
+pointerPIO: Is either PIOA, PIOB, PIOC or PIOD and determines which multiplex is needs to correctly set the pin. 
+
+PIO_ABSR |= pin: Enables the B peripheral. PWM functionality is always located on the B peripheral on the arduino due.
+
+PIO_PDR |= pin: Enables the PWM functionality of said pin.
+
+PWM->PWM_CLK = PWM_CLK_PREA(0) | PWM_CLK_DIVA(42): Sets the PWM clock. The clock is divided by a factor ranging from 1 to 255. In this case the clock is divided by 42. The base clock is 84 000 000hz so the result is 2 000 000 hz clock.
+
+PWM->PWM_CH_NUM[channel_id].PWM_CMR = PWM_CMR_CALG | PWM_CMR_CPRE_CLKA: Enables the the clock previously set on the channel we are currently using.
+
+PWM->PWM_CH_NUM[channel_id].PWM_CPRD = 20000: Sets the frequency to 50hz. This is calculated with the following formula; freq = clock/(2 x value). In this example; 50 = 2 000 000 / (2 * 20000).
+
+PWM->PWM_CH_NUM[channel_id].PWM_CDTY = 2000: This sets the duty cycle. The duty cycle is calculated using 100 / (PWM_CPRD/ value)
+
+PWM->PWM_ENA = (PWM->PWM_SR | mask): Enables the channel, providing the PWM signal to the pin.
+
+For more detailed information about these registers take a look at the datasheet: http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-11057-32-bit-Cortex-M3-Microcontroller-SAM3X-SAM3A_Datasheet.pdf
 # Research Summary
 
 ## Types of Electric motors
@@ -34,7 +71,28 @@ Stepper motors, are very precise and give a relatively good torque compared to s
 ## Hardware electric motors
 To control the speed of DC based motors its most effective to adjust the voltage. With a method called closed loop control the torque and speed is measured which is then calculated into a right voltage output value which can be used by the DC based motor. By far the most common configuration for sequentially applying current to both brushless and brushed DC motors, is to use pairs of power MOSFETs arranged in a bridge structure. In other words, the use of H-bridges drivers is acquired. 
 
-For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825. 
+For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825.
+
+Update:
+A L293D motorcontroller is currently in use 
+The L293D is a 16 pin IC, with eight pins, on each side, dedicated to the controlling of a motor. There are 2 INPUT pins, 2 OUTPUT pins and 1 ENABLE pin for each motor. L293D consist of two H-bridge. H-bridge is the simplest circuit for controlling a low current rated motor.
+
+* Pin No. - Pin Characteristics
+
+* 1 - Enable 1-2, when this is HIGH the left part of the IC will work and when it is low the left part won’t work.
+* 2 - INPUT 1, when this pin is HIGH the current will flow though output 1
+* 3 - OUTPUT 1, this pin should be connected to one of the terminal of motor
+* 4,5 - GND, ground pins
+* 6 - OUTPUT 2, this pin should be connected to one of the terminal of motor
+* 7 - INPUT 2, when this pin is HIGH the current will flow though output 2
+* 8 - VCC2, this is the voltage which will be supplied to the motor.
+* 16 - VCC1, this is the power source to the IC. So, this pin should be supplied with 5 V
+* 15 - INPUT 4, when this pin is HIGH the current will flow though output 4
+* 14 - OUTPUT 4, this pin should be connected to one of the terminal of motor
+* 13,12 - GND, ground pins
+* 11 - OUTPUT 3, this pin should be connected to one of the terminal of motor
+* 10 - INPUT 3, when this pin is HIGH the current will flow though output 3
+* 9 - Enable 3-4, when this is HIGH the right part of the IC will work and when it is low the right part won’t work.low the right part won’t work.
 
 ## Software electric motors
 In regards to a stepper motor, I would recommend two methods. Both half-stepping and microstepping serve their specific purpose. If this purpose is the highest resolution possible; the best method is microstepping. If the purpose is the highest amount of torque; the best method is half-stepping (and increasing the flow of current when just a single phase is energised). For a servo motor, I would recommend using the very simple method; pulse width modulation.

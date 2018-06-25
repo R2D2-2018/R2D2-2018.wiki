@@ -8,7 +8,7 @@ This module measures distance to an object. The module supports the use of a dis
 
 ## Class diagram
 
-<a href="https://imgbb.com/"><img src="https://drive.google.com/open?id=1VWFNZ6xctiYK5Z6HBjvtjo_2lyr7VZLs" alt="Screenshot_2" border="0"></a>
+![Distance Class Diagram](img/distance-class-diagram.png)
 
 ## Set up
 <a href="https://ibb.co/eCkpHd"><img src="https://preview.ibb.co/i3Eicd/Screenshot_1.png" alt="Screenshot_1" border="0"></a>
@@ -48,11 +48,16 @@ In this sprint we wanted to get more functionality out of the empty functions in
 ## Sprint 4
 We changed the class layout to accomodate a second ultrasonic (HCSR04) sensor. We now have a class Distance which includes both the LIDARmini and HCSR04 class. A distance object can be constructed in three ways; with an ultrasonic object, a lidar object or both. Implementation for the HCSR04 sensor has been added. Calling the getDistance function the Distance class requires two parameters; a sensor type (automatic, ultrasonic or lidar) and a scale (centimeters or inches). Using the ultrasonic sensor type only uses the ultrasonic sensor, using the lidar sensor type only uses the lidar sensor and using the automatic type will use a combination of both. If the lidar sensor reads a distance less than 35 centimeters, it will switch to the ultrasonic sensor. There is a new way to request the registers you want from the laser sensor which can be accessed with enums and bytes to tell which registers you want. Work has been done on making this function into a template function(branch: feature-register-acces) so the array is not a set size but the template is not fully functional yet.
 
+## Sprint 5
+We refactored the Distance and Filter classes to allow easier interfacing with either of them.
+Any filter used in this module will now inherit the Filter interface class, which contains the function get(int *values, int size) : int. By entering an array of integers of arbitrary length into the parameter of this function, the program will return a 'filtered' int value. The functionality for a Median filter was already implemented in a previous sprint, so I refactored this function to fit the current class design as well. The Kalman filter class only contains dummy functionality, as it simply returns the first element from the array given in the parameter. We plan on researching the possibilities for implementing this filter in the next sprint.
+The Distance class has also been refactored, giving us a `getDistance(): Integer` function from which to get the measured distance. Furthermore, some new functions have been declared (namely `setSensor(Sensor: Auto | Lidar | Ultrasonic)`, `setUnit(Unit: cm | inch)` & `setFilter(Filter: Median | Kalman, Size: Integer)`. These functions change the behaviour of the Distance class and the way in which getDistance calculates its values. One issue we stumbled upon was that testing was seemingly impossible in Travis, given the fact that no physical hardware can be tested this way. We solved this by creating a Test Bench, emulating the functionality of the SONAR-sensor in software. This test bench can be constructed using a delay as parameter which depicts the amount of delay between the trigger- and echo pins in microseconds. We also used the UART Test Bench, created by Wiebe, to test the LIDAR.
+
 ## Useful links
 * http://www.circuitbasics.com/basics-uart-communication/
 * https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
 * http://statics3.seeedstudio.com/assets/file/bazaar/product/LiDAR_TF_mini_Datasheet.docx
-
+time
 # Research Summary
 
 In this subquestion we looked at the different methods that are used to measure distance in the domain which is relevant for the purpose of this project. The domain is defined as follows: "Using the given method, it needs to be possible to accurately measure distance between the measuring sensor itself and a foreign object that is within a range of one centimeter and ten meters away from the sensor. In this definition, the word accurately refers to a maximal error margin of 1 centimeter."

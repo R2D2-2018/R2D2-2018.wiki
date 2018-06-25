@@ -15,6 +15,9 @@ The following link shows an image of the hardware set-up of the module with the 
 
 [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 
+# Class Diagram
+![](https://i.imgur.com/dmPEgdZ.png)
+
 # Development Log
 
 ## Sprint 1/2/3
@@ -26,7 +29,6 @@ The following link shows an image of the hardware set-up of the module with the 
 The first two sprints are described as one, as they are done by the same group. The first slice is small due to technical problems with the workspace. 
 
 The chosen sensor for the navigation is a MPU9250, which is represented as a class. Slice 1 is finished and the results are seen in the UML and the development branch of the module. The code currently consists of an abstract interface and returns a vector as dummy starting coordinate.
-![](https://i.imgur.com/ikBUihE.png)
 
 ### Slice 2
 [Vertical slice 2](https://trello.com/c/fcLwPy7y/13-vs2-abstract-sensor-path-class) 
@@ -44,7 +46,26 @@ This slice was about reading and callibrating the data of (almost all) the senso
 
 There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
 
-**Examples pin assignment:**
+## Sprint 5
+
+### Slice 4
+[Link to slice](https://trello.com/c/xhFVjIc9/27-vs4-refactoring-and-calibrating)
+
+The main thing done this sprint was trying to understand the code that was given to us by the other team. We also had to read up on the MPU-9250 sensor. We get how most of it works now. We will learn more about this sensor as we work with it.
+
+We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
+
+## Sprint 6
+
+### Slice 5
+[Link to slice](https://trello.com/c/NwSp2TAL/23-vs5-setting-up-the-mpu-data-reading-to-the-correct-registers)
+
+This week we worked on calibrating data we receive from the MPU9250 and reading data from the AK8963 module onboard of the MPU9250. We didn't succeed in doing the latter. We're 
+
+Halfway during the sprint, we heard we had to create a "Path" class. When we created the Vertical Slice, we were not aware we had to do this. We still put it the time to make it, since we think it's an essential part of this module.
+
+
+## Pin setup:
 
 As seen in the image under **Required Hardware**;
 
@@ -53,9 +74,7 @@ As seen in the image under **Required Hardware**;
 * Vcc: 3.3 V
 * Gnd: Gnd
 
-For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-callibration-complete).
-
-_Note: current UML is not up-to-date._
+For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-ca
 
 # Research Summary
 

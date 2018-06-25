@@ -1,18 +1,64 @@
-# Link Module
 ## Description
-This module will be the brains of the robot, it will take multiple other modules and create a specialiced robot for a specifiek job. 
+The Linkmodule is the core module for communications. It is designed to handle all wired communications between modules in R2D2. It is the de-facto communications standard for sending and retrieving commands in R2D2.
+
+### Commands:
+> These commands are sent to the master module from slave modules<br> 
+> The master module represents the link module
+
+`waitForAddress(): bool`
+Blocks operations of the calling slave until the linkmodule dispatches an integer for the slave to use as identifier. This function must exit successfully before a module may begin operation.
+
+`pushData(data: DataFrames): void`
+Puts the array of DataFrames on the I2C bus with recipient ID of the link module. 
+
+`pullData(frames: Integer, timeout: Milliseconds = 100): DataFrames`
+Polls the I2C bus until the provided amount of frames with incremental frame id's with the slave MCU's ID were provided by the master.
 
 ## Functionalities
-* Can perform pre-programmed tasks by utilizing other modules
+- Dispatches addresses to slave modules
+- Tunnels communication between modules
 
+## Final Product Required Hardware
+- I2C Bus
+- Arduino Due
+- Slaves (any other module)
 
-## Required Hardware
-* Raspberry Pi v3
+## Currently Required Hardware
+- UART Line
+- Arduino Due
+- Slaves (any other module)
+
+# RSC - R2D2 Simple Config
+RSC is the protocol used to distribute addresses to slaves of an assembly of modules. In the final product, modules have to obtain a unique address. This address cannot be hardcoded into the modules since this would create collisions when a robot uses, for example, multiple distance sensors. It also cannot be configured at only the link module's side, since each module must know its own address before it can receive messages. That is when RSC comes into place.
+
+![R2D2 Simple Config Lifeline Diagram](img/r2d2-simple-config-lifeline-diagram.png)
+
+<sup>The above lifeline diagram explains how the RSC procedure works.</sup>
+
+#### Link module
+The link module periodically broadcasts an available address, until all required modules have been configured by the technician.
+#### Slave
+The slave places the most recently broadcasted address into temporary memory. Once the address select pin is pulled down, the slave receives a confirmation signal for the broadcasted address and finalizes the address. Finalization is done by putting the temporarily stored address into EEPROM or flash memory. Once finalization is done this module is configured and ready to work with its assigned bus address, even after being fully powered down.
+#### Address Select Pin
+In order for the slave to know whether to use the last broadcasted address, a pin must be pulled down. That pin is the Address Select Pin or ASP. This pin can be pulled down to ground using a button or using a piece of hardware configuring the slaves.
+#### Technician
+This is the configuring unit for the link module. Since the link module cannot tell slaves with colliding addresses what address to use, the technician is required to do this. The role of the technician can also be done by a machine in mass production environments.
 
 # Development Log
 
 ## Sprint 1
 In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
+
+## Sprint 6
+### I2C Hwlib Limitation
+During development of the proof of concept developed by Julian it was found out that the hwlib used by R2D2 developed by W. van Ooijen does not support I2C as a slave. This means it is not directly possible for the link module to use I2C as the communications protocol.
+(Source: Wouter van Ooijen)
+
+### Short Term Solution
+For now, UART will be used to communicate between the master and slaves. The link module’s interface is designed for expansion with, for example, I2C.
+
+### RSC
+Wrote a detailed explanation about RSC and how it should function. It can be read under heading "RSC - R2D2 Simple Config"
 
 # Research Summary
 

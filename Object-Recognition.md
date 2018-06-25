@@ -1,39 +1,38 @@
-Trello link: https://trello.com/c/McHxLivF/67-object-recognition
-
-# Module
+See the modules [Trello card](https://trello.com/c/McHxLivF/67-object-recognition) and [Trello board](https://trello.com/b/wFDaN4Xj/object-recognition).
 ## Description
 This module detects and recognizes objects in a 2D image using a sample image. A sample image of the object we wish to detect is taken and cropped accordingly. It is then used as input for the object recognition software, which attempts to detect features in said image. The software will then try to match these features with a live video feed, allowing us to detect whether or not that object is contained within the video feed, as well as the orientation and position the object might have, in respect to the orientation found in the sample image.
 
-Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.  
-
-## NOTE: INSTALLATION GUIDE IS DEPRECATED!
+Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
 
 ## Functionalities
-- Loading in Image or Image feed with (user input) image path
-- Displaying Image results in a GUI (OpenCV High GUi)
-- Detecting FeatureList of Image
-- Computing DescriptorList of Image
-- Comparing DescriptorLists to find a match
-- Provide meta data belonging to a match
-    - position, orientation, etc
-- Finding features and descriptors in a live video feed (in different types of formats)
-    - Image lists
-    - file name 
-    - attached usb camera
-- Displaying features and descriptors of a live video feed inside a window
-- Comparing features and descriptors from a live video feed with a sample image
-    - Showing this live inside a window
-- Ability to run tasks along side video feed
-- Ability to change frame content with an inserted function 
-- Calculating Homograph matrix 
- 
-## Required Hardware
-- PC with minimum requirements OpenCV (see: [link](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html) )
-- Nvidea Jetson Tx2 (only if greater realtime performance is required)
+### OpenCV
+By including `open_cv.hpp` it's possible to use the openCV library.
+Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
-## Class Diagram 
-This is only the initial class diagram. See link for full diagrams [class diagram folder](https://drive.google.com/open?id=1nuZ6DfSztIkhYvd8pzGA3oSvWwHZDH1K) 
-![inital class diagram](https://user-images.githubusercontent.com/31725766/40577182-a48a8b26-6101-11e8-8592-bdbadd0aa658.png)
+### Sample images
+You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
+* **Including:**
+  * `#include sample_image.hpp`
+* **Instantiating:**
+  * `SampleImage sampleImage0;` : initialise without image path.
+  * `SampleImage sampleImage1("/aap/noot/foo/sample.jpg");` : initialise with image path.
+* **Setters**
+  * `sampleImage1.setPath("/aap/noot/food/sample.jpg");` : set the image path.
+  * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
+* **Getters**
+  * `sampleImage1.getPath();` : Get the path from the SampleImage.
+  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage.
+  * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+
+## Required Hardware
+- PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
+- Camera (simple USB webcam)
+
+## Required Software
+This module requires OpenCV to be installed in the build environment. We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module.
+
+## Class Diagram
+![](https://i.imgur.com/j5QXiUS.png)
 
 # Development Log
 
@@ -84,7 +83,22 @@ During the fourth sprint we were finally able to fully integrate OpenCV into the
 In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
 
 We further managed to calculate the [homograph](https://en.wikipedia.org/wiki/Homography_(computer_vision)) matrix of an object by first detecting it and then applying a algorithm to find [this](https://docs.opencv.org/3.4.1/d9/dab/tutorial_homography.html). There were many complications and errors which occurred. If you get an error like "floating-point-exception-core-dump",
-this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times 
+this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times.
+
+## Sprint 5, team 2 (04-06-18 till 17-06-18)
+In this sprint the module was transferred from team 6 to team 2. Initially we had to review the code. Because of the scale of this module, the code review took up a relative large amount of time. We came to the conclusion that we'd need to "repair" the code, meaning that we have to review every file and rewrite parts where necessary. Because the module's git repository and trello board are much behind and no vertical slice (product) has ever been delivered properly, we suggested starting over in a clean branch while using the old code (found in the most recent feature branch) as reference. We put this in a request ([document](https://docs.google.com/document/d/1QkB4mX2FE5P9gjh-uYmvHx_dWXWaRObBgKOV6nj4sEI/edit?usp=sharing)) which has been submitted to and later approved by the board. The reparation process has been split up in vertical slices (see [module board](https://trello.com/b/wFDaN4Xj/object-recognition)) which will be worked on in the coming sprints.
+
+## Sprint 6, team 2 (18-06-18 till 25-06-18)
+The board announced that his sprint will be the last one where we can work on new features.
+We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV. Vertical slice 7 was completed.
+We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
+
+An attempt to install openCV on the Jetson TX2 was made, however, the currently available Jetson is bricked. The decision has been made to make this module work on a linux environment instead. For the next sprint the things that are left to do is to (re-)implement the code to extract the features from a SampleImage and a SourceImage. And the code to compare these two images. Both these things are basic functions that are available in openCV.
+
+VS8 was completed: the SampleImage dummy class was already completed. A second class called ImageObject was created; a simple dummy class with dummy functions. ImageObject holds SampleImages and an image (also a SampleImage object for simplicity). In the future the image will be compared with the sample images and see if the object(s) in the sample images can be detected in the image. Image can be a single image, or an image feed.
+
+Class diagram:
+![](https://i.imgur.com/j5QXiUS.png)
 
 # Research Summary
 ### Method

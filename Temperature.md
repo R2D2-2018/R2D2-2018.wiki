@@ -12,11 +12,69 @@ Returns the environmental temperature at set intervals.
 ## Required Hardware
 The following hardware is required/used for this module:
 - An Arduino DUE, used as microcontroller.
-- A DHT22 Temperature(and Humidity) Sensor, for environmental temperature sensing.
+- A DHT22 and/or DHT11 Temperature(and Humidity) Sensor, for environmental temperature sensing.
+
+## Examples
+### DHT11
+Print the current temperature to the serial output of an Arduino Due once.
+
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+``` 
+Print the temperature every 2s to the serial output.
+
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+while (true) {
+    hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+}
+``` 
+
+Check if a threshold is passed.
+```C++
+auto pin_dht11 = hwlib::target::pin_in_out(hwlib::target::pins::a3);
+DHT11 dht11 = DHT11(pin_dht11);
+// Set the threshold
+dht11.setTreshold(15);
+while (true) {
+    hwlib::cout << "DHT11: " << dht11.getTemperature() << '\r' << '\n';
+    // Check if the current value is above the set threshold.
+    hwlib::cout << "Above Treshold?" << dht11.checkTreshold() << '\r' << '\n';
+}
+```
+
+### DHT22
+The DTH22 is used the same way as the DHT11 except the name of course.
+
+This example prints the current temperature to the serial output of an Arduino Due once.
+
+```C++
+auto pin_dht22 = hwlib::target::pin_in_out(hwlib::target::pins::a4);
+DHT22 dht22 = DHT22(pin_dht22);
+hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
+``` 
+
+# Evaluation
+Proof that the module is working correctly and does measure a real temeperature. 
+## Comparison with example code
+We tested our implementation with example code from the Arduino IDE. This code shows the same output as our sensor and therefore it can be concluded that our implementation is working.
+
+![](https://i.imgur.com/mYx6Kge.jpg)
+
+## Real temperature comparison
+The measured temperature measured with the DHT sensors is within sensor margin (2 degrees) the same as that of a real thermometer. Based on this measurement we can conclude that our sensor is measuring the real temperature.
+
+![](https://i.imgur.com/szexBQl.jpg)
+
+## Unit tests
+To test the thresholding functionality a test class is made. In that test class a value that will be returned by the temperature sensor can be set. Using the catch framework unit test a written to test if the thresholding works correctly on postive,negative and near 0 temperature values. 
 
 # Development Log
 
-## Sprint 1/2
+## Sprint 1/2, Team 2
 - [Class Diagram Slice 1](https://drive.google.com/file/d/1aAaJmkkjnPOV4QxHnvWTn2XN0D53fZEs/view?usp=sharing)
 - [Slice 1](https://trello.com/c/1358suJk/3-vs1-setup-environment)
 
@@ -27,7 +85,7 @@ The slice has been wrapped up on friday and all of its intended functionality ha
 
 It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
 
-## Sprint 3
+## Sprint 3, Team 2
 - [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 
 Based on feedback of a pull request from the development to master, the module folder itself has been adjusted. the previously written code has also been edited to conform code standards [>pull request<](https://github.com/R2D2-2018/TEMPERATURE/pull/2). An updated class diagram and electrical schematic were in the works, but it is still in a research state right now, as the DHT22 sensor requires a bit more finesse then initially thought.
@@ -35,7 +93,7 @@ We've also looked at module to module communication for the DHT22 sensor. We've 
 
 We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
 
-## Sprint 4
+## Sprint 4, Team 2
 - [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 - [Pull Request dht-read-function to Development](https://github.com/R2D2-2018/TEMPERATURE/pull/4)
 
@@ -55,6 +113,19 @@ Setup guide:
 > DHT dht = DHT(pin, 11);
 3. Run the Run task
 4. Environment temperature should be shown in the terminal at 2 second intervals.
+
+## Sprint 5, team 5
+This week the class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
+
+![](https://i.imgur.com/avRxlKm.jpg)
+
+
+The thresholding functions are created and mostly implemented except the checkTreshold function, this on always returns false. It is now possible to set a treshold and retrieve the set treshold. 
+
+Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discovered that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
+
+The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, the left one is ground, middle right is data and right is VCC(3.3V).
+![](https://i.imgur.com/hkjHgOW.jpg)
 
 # Research Summary
 There were four sensor candidates.

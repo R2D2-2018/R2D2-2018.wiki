@@ -2,7 +2,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
 # Module
 ## Description
-A module that is able to communicate to a 3rd party bluetooth device.
+A module that is able to communicate to a hc06 bluetooth device.
 
 It is capable of sending and receiving data through a bluetooth protocol.
 
@@ -15,8 +15,12 @@ Output:
 
 Source: Trello
 ## Functionalities
+
+## Classdiagram
+[[img/ClassDiagramBluetooth.png]]
+
 ## Required Hardware
-ESP32 microcontroller (integrates both Wi-Fi and Bluetooth)
+HC06 (Owned by Laurens)
 # Development Log
 Completed cards:
 
@@ -44,6 +48,12 @@ Sprint 4:
 * Updated class diagram
 
 ![Class Diagram Bluetooth](https://s22.postimg.cc/b5ho2zdkx/Class_Diagram_Bluetooth.png)
+
+Sprint 5 (team 4):
+This sprint the connection with the HC06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
+The HC06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
+[[img/ClassDiagramBluetooth.png]]
+
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.

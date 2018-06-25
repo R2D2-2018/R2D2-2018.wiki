@@ -1,6 +1,8 @@
-Trello board: https://trello.com/b/Rv8wbg2Z/obstacle-detection
+Trello (SCRUM board): https://trello.com/b/Rv8wbg2Z/obstacle-detection
 
-Trello card (project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detection
+Trello (Project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detection
+
+Github: https://github.com/R2D2-2018/OBSTACLE_DETECTION
 
 # Module
 ## Description
@@ -19,21 +21,20 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 * Detect objects within a short range of the system, and the distance to these objects
 * Send out a warning signal when an object is too close to or touching the system
 ## Required Hardware
-* Ultrasonic Distance Sensor: HC-SRO4
-* Pressure Sensor: button (may be flex sensor in the future)
+* Ultrasonic Distance Sensor: HC-SRO4 (Owned by Wouter)
+* Pressure Sensor: Flex Sensor 2.2" (Owned by Wouter)
 
 # Class Diagram
-Updated 3-6-2018
-
-![](https://i.imgur.com/9Ldyx9j.png)
+Updated 17-6-2018
+Link: [class diagram](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
 
 # Hardware set-up
 
-The module consists of an Arduino Due board, an Ultrasonic sensor and a button simulating a simple pressure sensor.
+The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a pressure sensor (Flex Sensor 2.2").
 
-The Ultrasonic sensor must be connected VCC -> 5V, GND -> GND, and the Trigger and Echo pins to digital pins. These can be defined in the main.cpp file.
+[Ultrasonic HCSR04 wiring](https://www.martoparts.nl/Files/2/63000/63257/FileBrowser/producten/hc-sr04_schematics.png)
 
-The button simulating the pressure sensor is connected to 5V on one side, and to a ground and a digital pin on the other side. This digital pin is also defined in the main.cpp file.
+[Flex Sensor wiring](https://cdn.sparkfun.com/assets/learn_tutorials/5/1/1/example_circuit_bb.png)
 
 # Module Overlap
 
@@ -70,6 +71,16 @@ An empty class called DataCommunication is added. This class will contain the ne
 In main.cpp a simple demo is written. An instance of SensorInterface is made with hwlib::target pins as parameters. The setWarningState is set to 20cm and getWarningState is called. With the correct hardware set-up (see [Hardware Setup](https://github.com/R2D2-2018/R2D2-2018/wiki/Pressure-Obstacle-Detection#hardware-set-up)) the warning state will be printed continuously, being 1 when the pressure button is pressed or the distance sensor measures an obstacle within the predefined distance (20 cm).
 
 Now the hardware and software is working internally, the module only needs to be soldered together and a data communication feature must be added to link this module to other modules.
+
+## Sprint 5
+* Vertical slice (https://trello.com/c/UpB1QBFo/28-vs3-flexsensor-4)
+
+- Flex Sensor class has been added. 
+- Distance Sensor class has been added.
+- Obstacle Detection class has been added.
+
+
+..
 
 # Research Summary
 For the Pressure/Obstacle Detection module we researched what the most common methods of application were for electronic/robotic solutions. From that research we conclude the following advice:

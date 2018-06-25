@@ -1,13 +1,31 @@
-Trello link: https://trello.com/c/e1gj2jSa/72-strain-gauge
+Trello board: https://trello.com/c/e1gj2jSa/72-strain-gauge
 
 # Module
 ## Description
-This module measures strain gauge pressure and reads the value for potential further processing.
-This module could be used to detect if an object is placed on or taken off the robot or for example measuring the amount of strain.
-The module should be calibrated. The module needs a calibration function to set its null point. 
-## Functionalities
+This module measures strain. It provides an interface for a flex sensor to detect bending. The module is designed so that other strain gauges / sensors can easily be added. It calculates the amount of resistance and it can calculate this into the amount degrees bent from a set 0-point. Also, it supports a calibration function so the 0-point can be set to derive the amount of bending from.
 
-## Required Hardware
+## Functionalities
+`getResistance() : int`
+Returns resistance calculated from measured voltage and current.
+
+`getAngle(): int`
+Returns amount of degrees bended from the calibrated 0-point.
+
+`calibrate()`
+Call this function to calibrate the bending (Flex) sensor. A 0-point will be set so the bending in degrees can be calculated from this point.
+
+`filterReadings()`
+Filter several readings to get a more reliable impression.
+
+## Hardware
+Required hardware:
+* Arduino Due
+* 6" Flex Sensor
+* 47Kohm Resistor
+
+Set-up guide:
+
+Connect the Flex Sensor to 5V and ADC pin A1. Connect the 47Kohm resistor as pull-down between the ADC pin and ground.
 
 # Development Log
 
@@ -26,6 +44,11 @@ Most functions work properly, only the calibrate() function is still empty.
 ## Sprint 4
 In this sprint, a calibration function should have been implemented, however, the required hardware for this module has not yet arrived, so it was unfortunately impossible to do that. A small start was been made though, but that code is not yet complete.
 What was added is the getDeltaResistance() function, which returns the resistance difference with the resistance of the strain gauge in unstrained condition.
+
+## Sprint 5
+In this sprint we decided to use a flex sensor instead of the not-arriving strain gauge. The StrainGauge class has been rebuilt a bit to mostly measure resistance and calibrating to a resistance 0 point. A FlexSensor class is inherited by the StrainGauge class and features a getAngle function. Using the measured resistance and mapping it to degrees, the angle of the flex sensor can be measured.
+
+![Class Diagram](https://i.imgur.com/Riwi3y1.png)
 
 # Research Summary
 By default, a Strain Gauge with a temperature sensor in the very near distance from it for the best results. If the measurement needs to calculate very light strain or an Analog to digital converter is not available, the Vibrating wire is the good alternative. For long distances measurement or if there’s too much electromagnetic influences. The Fiber Bragg Grating will be the best pick. Only in strange applications Mercury-in-rubber. In general a Strain Gauge without a temperature sensor will be fine for fast changes. A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project.  
