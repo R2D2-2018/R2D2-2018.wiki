@@ -16,7 +16,7 @@ The following link shows an image of the hardware set-up of the module with the 
 [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 
 # Class Diagram
-![](https://i.imgur.com/ApuNshI.png)
+![](https://i.imgur.com/dmPEgdZ.png)
 
 # Development Log
 
