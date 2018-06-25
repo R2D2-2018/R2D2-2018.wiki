@@ -41,6 +41,12 @@ These pins are mapped on the Arduino due:
 SCL is mapped on SCL1
 SDA is mapped on SDA1
 
+**Wifi on the ESP32:**
+
+*Wifi class is in `ESP/I2C_ESP32/main/wifi.hpp` and uses the ESP32 toolchain*
+* **B**
+  * 
+
 **I2C on the ESP32:**
 
 *I2cEsp class is in `ESP/I2C_ESP32/main/I2C_ESP.hpp` and uses the ESP32 toolchain*
