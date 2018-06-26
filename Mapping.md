@@ -1,64 +1,108 @@
-Trello link: https://trello.com/c/bw7AYhT7/66-mapping
 
-# Mapping
-## Description
+#i: Preface
+* [some warning text or things to be notices]
+
+# 1: Module Mapping
+
+## 1.1: Description
 Using a lidar sensor to map a indoor space. The robot will map a given location by moving around, stopping at different points and rotating around its lidar sensor while measuring the distance in every direction. Based on this data, a 2D grid map of the location will be generated, that can be converted to a graph data type that is used by path finding.
 
+### 1.1.1: Location mapping
 A location cannot be mapped from a single point of view, so the robot needs to be able to move around. This can be achieved using the moving platform module. When the robot is in a given position, it also needs to be able to rotate its sensor around. This can be done using a servo motor, since it is essential to know the exact angle of rotation. Furthermore, interfacing with the sensor itself is also required. This library will be provided by the team that works on the module distance measurement (this is team 5 at the moment, but it can change later). Since are also using a lidar sensor, there is no need to write two independent libraries for the same purpose. 
 So the robot knows its position in the room, its rotation, and the rotation of its sensor. Based on that information, and the measures distance, a 2D grid map can be created. After the process is finished, the map can be converted into other formats used by different modules, such as path finding.
 
-## Functionalities
+## 1.2 Trello link: https://trello.com/c/bw7AYhT7/66-mapping
+
+## 2: Functionalities
+
+## 2.1: Basic Tasks
 * The robot can move around in order to map, and it knows its exact location (moving platform).
 * The robot can rotate around its sensor in order to take measurements over 360 degrees.
 * The robot reads out the sensor data, and creates a 2D map of it.
 * The map can be converted into a graph format used by path finding.
 
-## Required Hardware
-Hardware: TFMini Micro LIDAR
-datasheet: https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf
-# Development Log
-## Sprint 1
-A lidar class has been added, that is able to read from an arduino pin according to the UART protocol, and construct and return the distance and signal strength data. At its current state however there is no controlled delay between the readings of the pin. This needs to be implemented to match with the sensor's baud rate (see datasheet). This can be done in the function Lidar::getPin().
-There is a limit to the number of attempts to find the frame header (start byte). If there is no such byte found within the specified number of pin readings, an exception should be thrown. In the current implementation, the function Lidar::waitForStart() checks this number, and returns normally when the limit is reached. This results into undefined behavior. To avoid that, an exception should be thrown at line 96 in file src/Lidar/lidar.cpp. The exception class is not implemented yet.
+## 2.2: Link Functions
+* [set of functions with their description which are used to communicate with another module or are important to know]
+
+# 3: Required Hardware
+* Hardware: [TFMini Micro LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
+
+# 4: Pinout diagram
+* [image which shows the connection of the lidar sensor with the arduino due]
+
+# 5: Software Dependencies
+* [list of software required to be able to run the application]
+
+## 5.1 Install guide
+* [setup in commandos or link to webpage to setup the software with hardware]
+
+## 6: Class diagrams
+Initial Class Diagram:
+![initial class diagram mapping](https://user-images.githubusercontent.com/22615455/41938738-2815bc54-7994-11e8-98c2-2077825607d6.png)
+
+Complete Class Diagram:
+![class diagram mapping](https://user-images.githubusercontent.com/22615455/41938737-27f78612-7994-11e8-991b-dc43af3778cc.png)
+
+Download link: [drive folder](https://drive.google.com/open?id=1FHsst7wN4EBR5vUG4AsSunOXeoOZVOpN)
+
+# 7: Tests
+* [ Document to testlog and or image/video proof ]
+
+
+# 8: Development Log
+## 8.1: Sprint 1 (scrum team ??)
+A lidar class has been added, that is able to read from an arduino pin according to the UART protocol, and construct and return the distance and signal strength data. At its current state however there is no controlled delay between the readings of the pin. This needs to be implemented to match with the sensor's baud rate (see datasheet). This can be done in the function `Lidar::getPin()`.
+There is a limit to the number of attempts to find the frame header (start byte). If there is no such byte found within the specified number of pin readings, an exception should be thrown. In the current implementation, the function `Lidar::waitForStart()` checks this number, and returns normally when the limit is reached. This results into undefined behavior. To avoid that, an exception should be thrown at line 96 in file `src/Lidar/lidar.cpp`. The exception class is not implemented yet.
 **This sprint is not merged, because it contains a (bad) implementation of the UART protocol. This slice needs to be redone using the UART library provided by R2D2.**
-## Sprint 2
+
+## 8.2: Sprint 2 (scrum team ??)
 The map class and its helper classes are added. The map class can be used to save the layout of the location (obstacles and walls). This is done by giving it the measured distance, the position and the rotation of the sensor.
 Here is the class diagram of all the classes involved:
 ![img](https://image.ibb.co/g2BrmT/Classdiagram1.png)
-## Sprint 3
+
+## 8.3: Sprint 3 (scrum team ??)
 Unfortunately the board could not manage to check the slices in time, so there is no further progress made in terms of coding. However we reached out to the team that is responsible for path finding, and discussed a few things about the used map data types. They use a graph data type for their path finding algorithm to operate on. (This can be found here: https://github.com/R2D2-2018/PATHFINDING/blob/development/src/graph.hpp) We agreed that we will first try to convert the grid map into their format, and if it fails, they will redesign their algorithm to work with a grid.
 One important thing is, that there are limitations to the number of graph nodes that the algorithm can handle without becoming too slow to be usable. So a direct conversion from every grid point to a node is not the way to go. Instead, forming bigger regions by merging neighbor points, and then operate on those regions seems to be a viable solution to overcome efficiency problems.
-## Sprint 4
+
+## 8.4: Sprint 4 (scrum team ??)
 In this sprint we worked on the map class, that has been redesigned quite a bit since the last sprint. Now it has almost all its functions fully implemented, and the strange bug with math.h is solved (by using another library instead.) The map function that is responsible for mapping the location from a single point of view, is added, and a dummy implementation of the function that converts the grid map to a graph has been made.
 ![classdg4](https://image.ibb.co/ktLeiJ/Classdiagram1.png)
 
 Some of the classes wouldn't compile in the test environment, so they are not officially tested yet. (However they did just fine when used in the main project. This is definitely some issue with the test build environment.)
 
-## Sprint 5 (scrum team 4)
+## 8.5: Sprint 5 (scrum team 4)
 In this sprint we've studied the mapping and pathfinding modules for the getGraph function. We've brainstormed for idea's for the efficient conversion from a map to a graph and we've fixed the build environment, travis and tests. 
 
 The algorithm idea can be found [here](https://drive.google.com/open?id=1zVcEepVKYYUdD6-D3jX5NrETVicKI_dKHfjeW5CF_9c).
 
-## Sprint 6 (scrum team 4)
+## 8.6: Sprint 6 (scrum team 4)
 In this sprint some safety checks have been added to the following methods:
-* setRelativePointAsImpassable
-* setSensorPosition
-* moveSensorCm
+* `setRelativePointAsImpassable`
+* `setSensorPosition`
+* `moveSensorCm`
 
 The safety guards prevent the map class from writing outside the boundaries of its internal map, or setting the sensorPosition outside of the internal map.
 Two private methods have been added to achieve this without code duplication:
-* pointWithinMap
-* calculateRelativePosition
+* `pointWithinMap`
+* `calculateRelativePosition`
 
-### Algorithm
+# 9: Research Summary
+In our research we found that the best best way for scanning with a camera, is the combination of a distance measuring sensor like a lidair with a camera. What the right camera to use is, depends on distance of the area because for the fastest and most accurate results the minimal resolution is needed. With a triangulation calculation using the lidar data and the edge detection of the angle the dimensions of the area can be calculated. 
 
+After that a 2d coloured map will be generated were you only put in the objects or areas the robot can’t drive. Using SLAM to map would be faster but because we will probably work on an embedded platform that does not have the computer power to use a SLAM algorithm.
+
+Full research: https://drive.google.com/open?id=1OyJS0S9BCHFEy3T-DO8l6Lx9GXlpzbkKvEKSrfv_P2Y
+
+
+# 10: Algorithm
+## 10.1: Introduction
 Besides the safety checks, we've worked on the implementation of the map-to-graph conversion algorithm. Due to the size of the algorithm, a new class called 'MapToGraphConverter' has been created.
 
 The assumptions are:
 * The start coordinates are given.
 * Recursion may not be used.
 * The map matrix may not be changed.
-
+## 10.2: Details 
 The algorithm starts at the given point and moves across the grid depending on the values in its 4-connected neighborhood. 
 The values are translated to a binary value which is then stored in a byte. 
 Below is an example of the translated bits when the algorithm needs to move up.
@@ -90,6 +134,7 @@ Below is an example of the translated bits when the algorithm needs to move up.
 </tbody>
 </table>
 
+## 10.3: Implementation
 Implementing directions this way allows for efficient detection of corners, branches and intersections, manipulation using bitwise operators and storage.
 A stack is used for the temporary storage of branches and intersections. Once all bits are unset (no more direction to go into), the stack object can be popped to return to a previous position.
 
@@ -99,20 +144,15 @@ Due to time constraints, we've been unable to implement the edges.
 
 The algorithm idea can be found [here](https://drive.google.com/open?id=1zVcEepVKYYUdD6-D3jX5NrETVicKI_dKHfjeW5CF_9c).
 
-### What is left to do?
+# 11: Future scope
 The function Map2d::map() uses code from two different modules. First, the sensor needs to be rotated around by using a servo motor. This will be made by the team responsible for the motor controller. For every angle of rotation, the distance value of the lidar sensor needs to be read out. This will be done using the lidar library of the module distance measurement. Furthermore, Map2D::getGraph() function needs to be fully implemented. This should produce a Graph object based on the grid map. The exact data type can be found in the path finding repo. Unfortunately, it wasn't possible to link it, since it uses a different platform (it is made for desktop at the moment, but it will change). There has been made a mock class of the Graph to allow us to begin the integration of the code, but this is not the actual code that is being worked on by the path finding team, just a current state copy-paste. Therefore it is important to keep updating it whenever the original code changes.
-# Research Summary
-In our research we found that the best best way for scanning with a camera, is the combination of a distance measuring sensor like a lidair with a camera. What the right camera to use is, depends on distance of the area because for the fastest and most accurate results the minimal resolution is needed. With a triangulation calculation using the lidar data and the edge detection of the angle the dimensions of the area can be calculated. 
 
-After that a 2d coloured map will be generated were you only put in the objects or areas the robot can’t drive. Using SLAM to map would be faster but because we will probably work on an embedded platform that does not have the computer power to use a SLAM algorithm.
-
-Full research: https://drive.google.com/open?id=1OyJS0S9BCHFEy3T-DO8l6Lx9GXlpzbkKvEKSrfv_P2Y
-
-## Advice software:
+# 12: Advice 
+## 12.1: software:
 - Triangulation calculations to process the data form the distance measuring sensor and the camera.
 - Use the 2d coloured mapping method 
 
-## Advice hardware:
+## 12.2: Advice hardware:
 - Use a lidar sensor
 - Camera with a resolution sufficient to do edge detection with the formula.
 Right solution = Smallest detail / constant analysing method, so the distance from measurement impact the resolution.
