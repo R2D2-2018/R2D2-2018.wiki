@@ -34,6 +34,11 @@ In this sprint we worked on the map class, that has been redesigned quite a bit 
 
 Some of the classes wouldn't compile in the test environment, so they are not officially tested yet. (However they did just fine when used in the main project. This is definitely some issue with the test build environment.)
 
+## Sprint 5 (scrum team 4)
+In this sprint we've studied the mapping and pathfinding modules for the getGraph function. We've brainstormed for idea's for the efficient conversion from a map to a graph and we've fixed the build environment, travis and tests. 
+
+The algorithm idea can be found [here](https://drive.google.com/open?id=1zVcEepVKYYUdD6-D3jX5NrETVicKI_dKHfjeW5CF_9c).
+
 ## Sprint 6 (scrum team 4)
 In this sprint some safety checks have been added to the following methods:
 * setRelativePointAsImpassable
@@ -45,7 +50,54 @@ Two private methods have been added to achieve this without code duplication:
 * pointWithinMap
 * calculateRelativePosition
 
+### Algorithm
 
+Besides the safety checks, we've worked on the implementation of the map-to-graph conversion algorithm. Due to the size of the algorithm, a new class called 'MapToGraphConverter' has been created.
+
+The assumptions are:
+* The start coordinates are given.
+* Recursion may not be used.
+* The map matrix may not be changed.
+
+The algorithm starts at the given point and moves across the grid depending on the values in its 4-connected neighborhood. 
+The values are translated to a binary value which is then stored in a byte. 
+Below is an example of the translated bits when the algorithm needs to move up.
+
+<table>
+<thead>
+<tr>
+<th>0</th>
+<th>0</th> 
+<th>0</th>
+<th>0</th>
+<th>UP</th> 
+<th>RIGHT</th>
+<th>DOWN</th>
+<th>LEFT</th> 
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">0</th>
+<td align="center">0</th> 
+<td align="center">0</th>
+<td align="center">0</th>
+<td align="center">1</th> 
+<td align="center">0</th>
+<td align="center">0</th>
+<td align="center">0</th> 
+</tr>
+</tbody>
+</table>
+
+Implementing directions this way allows for efficient detection of corners, branches and intersections, manipulation using bitwise operators and storage.
+A stack is used for the temporary storage of branches and intersections. Once all bits are unset (no more direction to go into), the stack object can be popped to return to a previous position.
+
+With this algorithm, far less nodes are required which allows us to store larger maps.
+
+Due to time constraints, we've been unable to implement the edges.
+
+The algorithm idea can be found [here](https://drive.google.com/open?id=1zVcEepVKYYUdD6-D3jX5NrETVicKI_dKHfjeW5CF_9c).
 
 ### What is left to do?
 The function Map2d::map() uses code from two different modules. First, the sensor needs to be rotated around by using a servo motor. This will be made by the team responsible for the motor controller. For every angle of rotation, the distance value of the lidar sensor needs to be read out. This will be done using the lidar library of the module distance measurement. Furthermore, Map2D::getGraph() function needs to be fully implemented. This should produce a Graph object based on the grid map. The exact data type can be found in the path finding repo. Unfortunately, it wasn't possible to link it, since it uses a different platform (it is made for desktop at the moment, but it will change). There has been made a mock class of the Graph to allow us to begin the integration of the code, but this is not the actual code that is being worked on by the path finding team, just a current state copy-paste. Therefore it is important to keep updating it whenever the original code changes.
