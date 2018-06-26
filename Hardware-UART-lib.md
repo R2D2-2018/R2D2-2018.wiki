@@ -133,11 +133,12 @@ UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 
 
 ## Example code
-The following piece of code gives a simple example of how to send a message using the hardware UART controller.
+The following piece of code gives a simple example of how to send a message & receive a message using the hardware UART controller.
 Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
 
 An extended example, with the use of the UART library within classes (dependency injection) can be found [here](https://github.com/R2D2-2018/UART_LIB/blob/master/src/main.cpp)
 
+### Sending
 ```cpp
 #include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
@@ -165,6 +166,9 @@ int main() {
     }
 }
 ```
+
+### Receiving
+TODO
 
 ## Class structure
 Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
