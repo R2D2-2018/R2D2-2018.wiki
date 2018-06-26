@@ -33,7 +33,6 @@ We also made the other features even though the first one branch was not yet app
 ### Sprint 2 (Team 4)
 In this sprint the backlog items from vertical slice 1 have been reworked to the definition of ready and definition of done. No additional features have been added.
 This is the current class diagram:
-
 ![](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/2b8db7220971f17f03c0b52687884555/class_diagram.jpg)
 
 ### Sprint 1 (Team 4)
