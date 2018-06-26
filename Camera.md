@@ -82,6 +82,9 @@ Initial Class Diagram:
 Complete Class Diagram:
 ![class diagram](https://user-images.githubusercontent.com/22615455/41909923-84d4d7be-7948-11e8-88bb-9fd1cf1a05ce.png)
 
+Download link: 
+[drive folder](https://drive.google.com/open?id=17PsNjcpsa9KgfKAkutmYzL_XAc7A8wkN)
+
 # 7: Tests
 - To ensure the camera works we took an image and looked if it could be found in the specified image path
 - To ensure the base64 encoder works we translated a raw image to a base64 string: 
