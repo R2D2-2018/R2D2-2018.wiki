@@ -21,34 +21,35 @@ It also needs an emergency stop for safety reasons.
 
 ## Sample code
 ```cpp
-RobotArm::RobotArm uarmSwiftPro;
+    target::pin_in emergencyButton = target::pin_in(target::pins::d50);
+    target::pin_in cancelEmergencyButton = target::pin_in(target::pins::d12);
 
-/// Check if the arm is connected.
-if (!uarmSwiftPro.isConnected()) {
-    hwlib::cout << "Please connect the uArm Swift Pro" << hwlib::endl;
+    UARTLib::HardwareUART conn(115200, UARTLib::UARTController::ONE);
+    RobotArm::RobotArm uarmSwiftPro(conn, emergencyButton, cancelEmergencyButton);
 
-    /// Wait until the arm is connected using a UART connection.
-    while (!uarmSwiftPro.isConnected())
-        hwlib::wait_ms(200);
-}
+    ///< Check if the arm is connected.
+    if (!uarmSwiftPro.isConnected()) {
+        hwlib::cout << "Please connect the uArm Swift Pro" << hwlib::endl;
 
-hwlib::cout << "uArm Swift Pro is connected!" << hwlib::endl;
+        ///< Wait until the arm is connected using a UART connection.
+        while (!uarmSwiftPro.isConnected())
+            hwlib::wait_ms(200);
+    }
 
-/// Little delay to let the uArm Swift Pro boot properly.
-hwlib::wait_ms(2000);
+    hwlib::cout << "uArm Swift Pro is connected!" << hwlib::endl;
 
-/// Move the arm to a 3D coordinate.
-uarmSwiftPro.move(RobotArm::Coordinate3D(200, 200, 100), 5000);
+    ///< Little delay to let the uArm Swift Pro boot properly.
+    hwlib::wait_ms(2000);
 
-while (true) {
-    hwlib::wait_ms(500);
+    ///< Do some moving.
+    uarmSwiftPro.move(RobotArm::Coordinate3D(200, 130, 125), 5000);
+    uarmSwiftPro.move(RobotArm::Coordinate3D(20, 290, 150), 5000);
+    uarmSwiftPro.move(RobotArm::Coordinate3D(200, 130, 50), 5000);
+    uarmSwiftPro.move(RobotArm::Coordinate3D(200, -290, 50), 5000);
 
-    /// Receive the position.
-    RobotArm::Coordinate3D coordinate = uarmSwiftPro.getPosition();
-
-    /// Display the position.
-    hwlib::cout << coordinate.x << ", " << coordinate.y << ", " << coordinate.z << hwlib::endl;
-}
+    while (true) {
+        uarmSwiftPro.loop();
+    }
 ```
 
 ## Required Hardware
