@@ -60,7 +60,7 @@ We also created a Coordinate3D class, this is a simple class which contains the 
 ### Slice 5
 [Link to slice](https://trello.com/c/NwSp2TAL/23-vs5-setting-up-the-mpu-data-reading-to-the-correct-registers)
 
-This week we worked on calibrating data we receive from the MPU9250 and reading data from the AK8963 module onboard of the MPU9250. We didn't succeed in doing the latter. We're 
+This week we worked on calibrating data we receive from the MPU9250 and reading data from the AK8963 module onboard of the MPU9250. We didn't succeed in doing the latter. We can't seem to get it to work, a possible solution would be to use a different extern magnetometer module.
 
 Halfway during the sprint, we heard we had to create a "Path" class. When we created the Vertical Slice, we were not aware we had to do this. We still put it the time to make it, since we think it's an essential part of this module.
 
