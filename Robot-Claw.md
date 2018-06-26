@@ -18,6 +18,10 @@ The Uarm and the arduino should be connected in the following way:
 - Arduino RX1(19) -> uArm TX2(D16) 
 - Arduino GND     -> uArm GND
 
+An extra sensor is added in the claw to detect whether the claw is fully closed. These are simple conductors which will let the current through as soon as the claw is closed. This is measured with an internal pull-up resistor on the Arduino board. Connect the pins as following:
+- Red wire   -> Arduino D13
+- Black wire -> Arduino GND
+
 ## Documentation
 The documentation for the claw is located in the same document as the documentation for the uArm:
 [Documentation](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf) (Please see page 41 for details about the actual commands).
