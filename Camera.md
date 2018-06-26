@@ -56,16 +56,18 @@ is used as a link function enable the user to retrieve encoded frame data and pe
 [click here](https://thepihut.com/blogs/raspberry-pi-tutorials/16021420-how-to-install-use-the-raspberry-pi-camera)
 
 **Installing MP4Box:**
-install gpac:
+Install gpac:
 * `cd /home/pi/{direction of R2D2 folder}`
 * `sudo apt-get install subversion`
 * `svn co https://svn.code.sf.net/p/gpac/code/trunk/gpac gpac`
+
 Configure MP4Box
 * `cd gpac`
 * `./configure --disable-opengl --use-js=no --use-ft=no --use-jpeg=no --use-png=no --use-faad=no --use-mad=no --use-xvid=no --use-ffmpeg=no --use-ogg=no --use-vorbis=no --use-theora=no --use-openjpeg=no`
 * `make`
 * `make install`
 * `cp bin/gcc/libgpac.so /usr/lib`
+
 Check if MP4Box is installed correctly
 * `MP4Box -version`
 
