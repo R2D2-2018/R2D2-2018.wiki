@@ -14,6 +14,14 @@ In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` 
 And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
 If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
+###Qik 2S12V10 motor controller
+As addition to the Motor Controller submodule, you can use the Qik 2S12V10 motor controller.  
+This is a dual H-bridge motor controller chip that is very powerful in functionality. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
+
+To setup the Qik 2S12V10, you can hook up any DC power source to the + and - pins. Then you hook up the two pins of each motor to M0 and M1 pins. (You might need to flip two wires if a motor turns in the opposite direction you want)  
+The communication of the chip goes via a serial connection, for which you have to use the tx and rx pins on your chip and your arduino. Make sure the tx goes into the rx and vice versa.  
+To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);`
+
 ## Functionalities
 * Move in a direction (forward or backward) for a distance in cm.
 * Adjust smoothing factor
@@ -21,6 +29,7 @@ If this all works correctly you should be able to include the motor controller l
 * Rotate the platform for a certain degrees.
 
 ## Required Hardware
+(Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
 
 ## Class Diagram
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
