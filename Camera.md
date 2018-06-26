@@ -74,7 +74,7 @@ Initial Class Diagram:
 ![initial class diagram](https://user-images.githubusercontent.com/22615455/41874146-4c6f7c48-78c7-11e8-8e01-d31da13e9ae0.png)
 
 Complete Class Diagram:
-![class diagram](https://user-images.githubusercontent.com/22615455/41874171-624de446-78c7-11e8-982f-7eedcd58bceb.png)
+![class diagram](https://user-images.githubusercontent.com/22615455/41909923-84d4d7be-7948-11e8-88bb-9fd1cf1a05ce.png)
 
 # 7: Tests
 - To ensure the camera works we took an image and looked if it could be found in the specified image path
