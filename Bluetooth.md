@@ -7,11 +7,11 @@ This module uses the HC06 Bluetooth module to communicate via Bluetooth with oth
 Both the HC06 and the HC05 have settings that can be changes via the Arduino. All settings that can be changes have already functionality (on the development branch) that allows them to be changed.
 All communication between the HC06 and the arduino goes via [Wiebe's UART LIB](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib), but when the code was written the library was not yet integrated in the build environment therefore all code containing the library can be found in the UART_LIB directory inside the src directory of the module.
 
-Because de datasheet for the HC06 contained a lot of erros (like what the device returns when a settings is changes) the code differs from the datasheet in some areas.
+Because the datasheet for the HC06 contained a lot of errors (like what the device returns when a settings is changes) the code differs from the datasheet in some areas.
 
-Currently the Bluetooth module sends the testConnection every second and sees if the Arduino is connected to the HC06 (if it is the module will return "OK"). But since there is no way for to ask the HC06 if there is a Bluetooth device connected to it, we handle that logic inside of the HC06 class testConnection method. When you connect to the HC06 via for example you mobile phone you need to send "CN" (connect). If the HC06 device see the message it will set the connectedToDevice boolean to true. The boolean has an getter that can be used to check if the device is connected to and other device.
+Currently the Bluetooth module sends the testConnection every second and sees if the Arduino is connected to the HC06 (if it's  the case the module will return "OK"). But since there is no way for to ask the HC06 if there is a Bluetooth device connected to it, we handle that logic inside of the HC06 class testConnection method. When you connect to the HC06 with, for example, you mobile phone you need to send "CN" (connect). If the HC06 device see the message it will set the connectedToDevice boolean to true. The boolean has an getter that can be used to check if the device is connected to another device.
 
-If the HC06 is connected to Bluetooth all data send via the UART connection will be send to the other Bluetooth device (thus settings can not be changed until the connection is broken). All data received via UART (with the reveive method inside the HC06 class) comes from the other Bluetooth device (thats why testConnection can no longer be used to test the connection between HC06 and the Arduino).
+If the HC06 is connected to Bluetooth all data send using the UART connection will be send to the other Bluetooth device (thus settings can not be changed until the connection is broken). All data received from UART (with the receive method inside the HC06 class) comes from the other Bluetooth device (thats why testConnection can no longer be used to test the connection between HC06 and the Arduino).
 
 The module currently has finished all functionality described in the should do on the Trello board, once the Link/Behavior module has decided on a protocol for sending data an interface can be created to create better communication between modules. For now the module has a [demo branch](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) with a example how to connect the module to an other module. The example uses the Bluetooth module to move the Moving platform module. 
 
@@ -40,12 +40,12 @@ Sprint 1:
 
 Sprint 2:
 * Fixed Bluetooth build environment 
-* Updated trello to the standard
+* Updated Trello to the standard
 * Bluetooth interface class
 
 Sprint 3:
 * Extended Bluetooth interface and derived class
-* Updated trello to the new standard
+* Updated Trello to the new standard
 * Setup UART connection to Bluetooth chip
 * Fixed .gitignore
 
