@@ -25,7 +25,10 @@ Output:
 - Received data from other modules
 - Success messages (if setting the settings was successful)
 
-## Classdiagram
+## Example Code
+TODO
+
+## Class Diagram
 [[img/ClassDiagramBluetooth2.png]]
 
 ## Required Hardware
