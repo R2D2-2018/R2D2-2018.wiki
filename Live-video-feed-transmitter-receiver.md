@@ -75,6 +75,21 @@ We've updated the description of the Wiki and Trello card, created the first sli
 
 The class diagram and the idea behind it can also be found [here](https://trello.com/c/pZk8NYM2).
 
+## Sprint 5
+This sprint was more of a information gathering sprint. There was a lot of talking with the previous owner because there was a lot of confusion. After these meetings it became clear what the real purpose of this module is. Get an image, encode the image and send it over a UDP socket. Then decode the image again and show is on a screen. The module has been split into two separate parts. There is a networking part and a codec part. After some research it became clear the class diagram wasn't really optimal. The first priority will be creating an UDP network between a client and a server. Because this module run on both, a Linux operating system and a Windows operating system it will be necessary to research how to use sockets on both systems. 
+
+## Sprint 6
+A lot has happened this sprint. The entire UDP implementation has been added. The code runs on both, Linux and Windows systems. First things first. The class diagram has been updated. The UDPServer and UDPClient had a lot of things in common so they now inherit most of their functions form the UDP superclass. As mentioned in sprint five the module has been split into two parts. As such the class diagram also has been split into two packages which can be seen below.
+![](http://vandersluisonline.com/1/Networking.png)
+
+![](http://vandersluisonline.com/1/Encode%20Decode.png)
+
+Unfortunately nothing much has happened with the codec implementation. Implementing the sockets has a higher priority and to make this work on both platforms a lot of R&D was needed. 
+
+There have been several problems on the way to implementing cross platform sockets. At first there was an Linux implementation. But Linux uses different headers than Windows. Windows also needs a .lib file that has to be linked. Linking this file can be done with cmake. The problem is cmake only needs to link this file when compiling on a windows machine. Since the build environment uses a fairly new version of cmake all the common solutions online didn't work as these methods were deprecated. The new way to ask cmake which os it's running on is with the following statement: `${CMAKE_SYSTEM_NAME` Unfortunately while testing this it never detected Windows. Turns out this statement always says it's running on a "Generic" system. This is because the build environment overwrites this to always report "generic". To solve this the line `set(CMAKE_SYSTEM_NAME Generic)` in the file "Build-environment/toolchain/compilers/host-gcc.cmake" has been removed.
+
+An other problem that took way to much time to solve was an "definition doesn't define anything" error in one of the files included from winsock2.h. Turns out winsock2.h used the same header defines as our socket.h. The header has been renamed and now it compiles without problems.
+
 # Research Summary
 The chart below shows all gathered data for face recognition tested on different bit rates. It can been seen that the average performance is best at 1000 kbps and slightly decreases at 3000 and 7000 kbps. This is because of deficiencies in the face recognition algorithm that tests the performance.
 A wall can been seen between 250 and 1000 kbps. This is the barrier where the video quality becomes unstable and false recognitions occur.

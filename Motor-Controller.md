@@ -3,7 +3,7 @@ Trello link: https://trello.com/c/oA6qrFln/61-motor-controller
 # Module
 ## Description
 ## Classdiagram
-[[img/motorcontroller-class-diagram.png]]
+![image](https://user-images.githubusercontent.com/22635990/41880963-3730c14c-78e1-11e8-99cc-ef83564dc7d4.png)
 
 ## Functionalities
 
@@ -27,6 +27,11 @@ This sprint the https://trello.com/c/kEzHfqC5/23-vs3-setspeed-2 was implemented.
 The overhead is removed by switching to a visitor pattern. New functions don't have to be created in every interface anymore.
 Feedback form last pull request to master has been processed. 
 ## Sprint 6 (team 3)
+This sprint the interfaces got opimalized and stepper and servo were implemented with PWM. The DC got support for speed by PWM. By using the PWM registers the processes of speed and angle does not stop the rest of the system from working. with exception from when stepper is moving. 
+
+The mock.cpp was made to help travis since it doesn't understand the arduino registers.
+
+
 This sprint the PWMcontroller (https://trello.com/c/5ikvk9Kg/24-vs3-movemotor-6) was implemented. This controller enables the hardware PWM functionality. Hardware pwm is achieved with the following code:
 `
         
@@ -74,6 +79,8 @@ To control the speed of DC based motors its most effective to adjust the voltage
 For AC steppers motors voltage mode control is the most efficient, which is also a method for measuring and adjusting the voltage supply. There are motor drivers available which make their control accurate and easy, as for example the DRV8825.
 
 Update:
+The steppermotor uses the ULN2003 chip as driver
+
 A L293D motorcontroller is currently in use 
 The L293D is a 16 pin IC, with eight pins, on each side, dedicated to the controlling of a motor. There are 2 INPUT pins, 2 OUTPUT pins and 1 ENABLE pin for each motor. L293D consist of two H-bridge. H-bridge is the simplest circuit for controlling a low current rated motor.
 

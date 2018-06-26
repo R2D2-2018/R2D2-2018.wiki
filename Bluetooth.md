@@ -1,29 +1,36 @@
 Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
-# Module
+# Current state
 ## Description
-A module that is able to communicate to a hc06 bluetooth device.
+This module uses the HC06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The module currently is slave only and can't find and connect to other devices, but there is already written code for the HC05 module which can be master. This [code](https://github.com/R2D2-2018/BLUETOOTH/pull/13#pullrequestreview-131782774) still needs to be merged because a small Travis issue.
 
-It is capable of sending and receiving data through a bluetooth protocol.
+Both the HC06 and the HC05 have settings that can be changes via the Arduino. All settings that can be changes have already functionality (on the development branch) that allows them to be changed.
+All communication between the HC06 and the arduino goes via [Wiebe's UART LIB](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib), but when the code was written the library was not yet integrated in the build environment therefore all code containing the library can be found in the UART_LIB directory inside the src directory of the module.
+
+Because de datasheet for the HC06 contained a lot of erros (like what the device returns when a settings is changes) the code differs from the datasheet in some areas.
+
+Currently the Bluetooth module sends the testConnection every second and sees if the Arduino is connected to the HC06 (if it is the module will return "OK"). But since there is no way for to ask the HC06 if there is a Bluetooth device connected to it, we handle that logic inside of the HC06 class testConnection method. When you connect to the HC06 via for example you mobile phone you need to send "CN" (connect). If the HC06 device see the message it will set the connectedToDevice boolean to true. The boolean has an getter that can be used to check if the device is connected to and other device.
+
+If the HC06 is connected to Bluetooth all data send via the UART connection will be send to the other Bluetooth device (thus settings can not be changed until the connection is broken). All data received via UART (with the reveive method inside the HC06 class) comes from the other Bluetooth device (thats why testConnection can no longer be used to test the connection between HC06 and the Arduino).
+
+The module currently has finished all functionality described in the should do on the Trello board, once the Link/Behavior module has decided on a protocol for sending data an interface can be created to create better communication between modules. For now the module has a [demo branch](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) with a example how to connect the module to an other module. The example uses the Bluetooth module to move the Moving platform module. 
 
 Input:
-	Received data
-	Data to be sent
-Output:
-	Received data
-	Data to be sent
+- AT commands for settings
+- Data to be sent to the other device
 
-Source: Trello
-## Functionalities
+Output:
+- Received data from other modules
+- Success messages (if setting the settings was successful)
 
 ## Classdiagram
-[[img/ClassDiagramBluetooth.png]]
+[[img/ClassDiagramBluetooth2.png]]
 
 ## Required Hardware
-HC06 (Owned by Laurens)
+HC06 (Owned by Laurens, currently in possession of team 4)
+HC05 (Owned by Max)
+Arduino Due
 # Development Log
-Completed cards:
-
 Sprint 1:
 * [Stub class](https://trello.com/c/9wHZOajP/9-stub-version-of-the-classes)
 * [Initial class diagram](https://trello.com/c/e3lS2kv6/10-initial-class-diagram)
@@ -54,6 +61,14 @@ This sprint the connection with the HC06 Bluetooth device was worked on. Because
 The HC06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
 [[img/ClassDiagramBluetooth.png]]
 
+sprint 6 (team 4):
+This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
+Besides the new hardware all the backlog items of last sprint and the newly added where finished thus the module also finished all the functionality in the should do on the Trello board (the new class diagram has been added to the current state).
+Because there was some extra time we (team 4) made a demo program for connection the Bluetooth module with an other module via UART. In the [demo code](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) found on its own branch (this should not be merged) the Bluetooth module is used to control the moving platform via (for example) a mobile phone.
+
+![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/3e089c7bcdcf59a6d1c36c1ddae59e26/fotokabels.jpeg)
+
+![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/245a81b13283bb89b4f890d56d67f094/Untitled_Sketch_2_bb.png)
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.

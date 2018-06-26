@@ -65,6 +65,16 @@ Completed cards:
 Completed cards:
 - [Library interface](https://trello.com/c/e6DtfMHJ/40-vs2-library-interface-1)
 - [Path Source Selection](https://trello.com/c/3pmoNwzl/34-vs2-path-source-selection-1)
+## Sprint 5
+- No finished cards. However, there has been a start at the following VS.
+- [A star algorithm](https://trello.com/c/ZLwhPCs5/29-vs4-find-path-with-varying-algorithm)
+- A start has been made for a Path class and a Vector class. The Vector class was to replace the std::vector, in order to make the Path class of changable size. This idea is cancelled, because it ended up being too difficult too complete.
+- [Vector class](https://trello.com/c/xNW7zarL/44-vs5-save-path)
+## Sprint 6
+This sprint has been mostly about figuring out how to progress the algorithms. We found that the current node & edge system might not be the best solution in terms of the algorithms (primarily focused on a* right now) and it would make it way more complicated then it should be. This is why we recommend a small rework of the nodes system where the distances to each node and the bordering nodes are saved in the nodes themselves, not in the edges. This however would not be smart to pull through in the final days of the project, as it would also cause a disruption for the other modules using the same code. We would also have no time to discuss this in depth with the other teams as we came to this realization at too late a time.
+- Vector class is in progress, but scrapped in favor of building it internally, WIP
+- [A star algorithm] has been researched, but due to reasons above not further developed due to time constraints.
+- Module now builds and runs on an arduino by converting the current PC demo template to the arduino template.
 
 # Research Summary
 In our research we found that the best way of changing from 2d map without edges and waypoints to a map usable for a pathfinding algorithm. Is a polygonal map combined with edge movement. The best pathfinding algorithm to go from a single start waypoint to a single destination waypoint is the A* algorithm, because it finds the shortest path the quickest. If you want to go from a single starting waypoint to multiple destination waypoints Dijkstra should be used. Because it is faster for finding multiple paths to destinations.

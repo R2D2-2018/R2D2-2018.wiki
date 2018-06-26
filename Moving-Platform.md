@@ -14,6 +14,14 @@ In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` 
 And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
 If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
+### Qik 2S12V10 motor controller
+As addition to the Motor Controller submodule, you can use the Qik 2S12V10 motor controller.  
+This is a dual H-bridge motor controller chip that is simple to use yet very powerful. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
+
+To setup the Qik 2S12V10, you can hook up any DC power source to the + and - pins. Then you hook up the two pins of each motor to M0 and M1 pins. (You might need to flip two wires if a motor turns in the opposite direction you want)  
+The communication of the chip goes via a serial connection, for which you have to use the tx and rx pins on your chip and your arduino. Make sure the tx goes into the rx and vice versa.  
+To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);`
+
 ## Functionalities
 * Move in a direction (forward or backward) for a distance in cm.
 * Adjust smoothing factor
@@ -21,6 +29,7 @@ If this all works correctly you should be able to include the motor controller l
 * Rotate the platform for a certain degrees.
 
 ## Required Hardware
+(Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
 
 ## Class Diagram
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
@@ -70,6 +79,12 @@ Completed cards:
 
 ## Sprint 5 (scrum team 4)
 This sprint the interface of the module has been changed a bit (see new class diagram). The module MotorController has been added to the git repo as a submodule. Unfortunately our module uses the master branch on the MotorController module, and the pull request for that module to master had not been approved. This sprint all the methods showed in the class diagram have been defined but they print dummy messages, or do nothing, instead of calling the MotorController submodule.
+
+## Sprint 6 (scrum team 4)
+This week was spent on implementing a motor interface into the moving platform.  
+We decided to use the Qik2S12V10 in addition to the existing motor interface because we already had one laying around in the Techlab which we could use and we needed something to invest our time into.  
+The development of the interface for this motor controller went smoothly, but during the implementation of it into our moving platform we ran into a big problem however. To figure out how far we've driven, we need to keep track of the hall sensor on the motor, but this means that while you're doing this, you can't do anything else.  
+A way to solve this would have been to use something like RTOS from Wouter van Ooijen, but we didn't have enough time to implement this.
 
 ## Configuration
 For a small platform, two small motors (i.e. servo, stepper or DC motor) should be enough. When wanting a bigger platform that could support more weight we recommend using four omni-directional wheels, with four wheel drive. By using separate motors to control the individual wheels the platform will become more agile and could turn 360 degrees. To ensure stability ball casters should be used to evenly distribute the weight.
