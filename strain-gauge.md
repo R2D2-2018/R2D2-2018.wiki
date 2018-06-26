@@ -50,5 +50,8 @@ In this sprint we decided to use a flex sensor instead of the not-arriving strai
 
 ![Class Diagram](https://i.imgur.com/Riwi3y1.png)
 
+## Sprint 6
+The last vertical slice was delivered in the previous sprint, meaning we haven't made any functional improvements or changes. The delivered code on the Development branch was pulled to the Master branch which required some minor changes surrounding documentation and datatypes. The class diagram is unchanged (see Sprint 5 for actual class diagram).
+
 # Research Summary
 By default, a Strain Gauge with a temperature sensor in the very near distance from it for the best results. If the measurement needs to calculate very light strain or an Analog to digital converter is not available, the Vibrating wire is the good alternative. For long distances measurement or if there’s too much electromagnetic influences. The Fiber Bragg Grating will be the best pick. Only in strange applications Mercury-in-rubber. In general a Strain Gauge without a temperature sensor will be fine for fast changes. A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project.  
