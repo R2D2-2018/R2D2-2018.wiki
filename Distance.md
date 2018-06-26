@@ -1,6 +1,6 @@
 * [Module details (Trello)](https://trello.com/c/imESW3Tx/83-distance)
 * [SCRUM-board (Trello)](https://trello.com/b/8AmqBBgd/distance)
-* [Documents (Google Drive)](https://drive.google.com/open?id=15Hq-cBu5QKjwJ1aAEYhN4dhJd7eS9TYm)
+* [Documents (Google Drive)](https://drive.google.com/file/d/1tJ4qWsgbS9ATSgkrjqitb7gkcltrKLpI/view?usp=sharing)
 
 # Module: Distance
 ## Description
