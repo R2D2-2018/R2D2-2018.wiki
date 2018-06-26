@@ -16,7 +16,7 @@ If this all works correctly you should be able to include the motor controller l
 
 ### Qik 2S12V10 motor controller
 As addition to the Motor Controller submodule, you can use the Qik 2S12V10 motor controller.  
-This is a dual H-bridge motor controller chip that is very powerful in functionality. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
+This is a dual H-bridge motor controller chip that is simple to use yet very powerful. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
 
 To setup the Qik 2S12V10, you can hook up any DC power source to the + and - pins. Then you hook up the two pins of each motor to M0 and M1 pins. (You might need to flip two wires if a motor turns in the opposite direction you want)  
 The communication of the chip goes via a serial connection, for which you have to use the tx and rx pins on your chip and your arduino. Make sure the tx goes into the rx and vice versa.  
