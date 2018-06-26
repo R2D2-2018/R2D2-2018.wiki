@@ -1,12 +1,9 @@
 # Description
-## Does
+## Functionalities
 > What does the module currently do?
 
-## Target functions
-> Should do from Trello
-
-## Current functions
-> Does from trello
+## Target functionalities
+> What should the module do? (Look at trello)
 
 ## Required Hardware
 * Arduino Due
