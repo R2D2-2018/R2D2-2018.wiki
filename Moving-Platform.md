@@ -32,7 +32,7 @@ To initialize the motor controller in your code, you first have to define UARTLi
 (Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
 
 ## Hardware schematic
-
+![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
 
 ## Class Diagram
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
