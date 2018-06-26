@@ -66,6 +66,9 @@ This sprint we introduced some new hardware to the project. We decided to start 
 Besides the new hardware all the backlog items of last sprint and the newly added where finished thus the module also finished all the functionality in the should do on the Trello board (the new class diagram has been added to the current state).
 Because there was some extra time we (team 4) made a demo program for connection the Bluetooth module with an other module via UART. In the [demo code](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) found on its own branch (this should not be merged) the Bluetooth module is used to control the moving platform via (for example) a mobile phone.
 
+![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/3e089c7bcdcf59a6d1c36c1ddae59e26/fotokabels.jpeg)
+
+![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/245a81b13283bb89b4f890d56d67f094/Untitled_Sketch_2_bb.png)
 
 # Research Summary
 This module allows for Bluetooth connectivity with third party devices. A developer utilizing this module may communicate with any Bluetooth-enabled third party device as per the Bluetooth protocol. In theory, two or more of these modules could very well be capable of inter-communicating, but it is generally advised to use the data communication module for that instead, as it provides you with higher transfer rates, bigger practical ranges and more flexibility during development; these conclusions have been made during our research.
