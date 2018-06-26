@@ -61,18 +61,22 @@ while (true) {
 - Arduino TX1(18) -> uArm RX2(D17)
 - Arduino RX1(19) -> uArm TX2(D16)
 - Arduino GND -> uArm GND
-- Arduino GND -> Button GND
-- Arduino D50 -> Button Positive
+- Arduino GND -> enable emergency button GND
+- Arduino D50 -> enable emergency button Positive
+- Arduino GND -> disable emergency button GND
+- Arduino D12 -> disable emergency button Positive
 
 # Development Log
 ## Sprint 6
-In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement. Wiebe implemented the updated UART lib.
+In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement and disable the emergency when the emergency is over. The input validation function is added. This function checks if the XYZ coordinates are within the boundaries. Wiebe implemented the updated UART lib.
 Also, we made the arm movement concurrent. In the previous implementation, the arm was moved to the target coordinate immediately. However, we could not immediately stop the arm in case of an emergency. As it turned out the arm do not respond to serial commands while moving.
 We've fixed this issue by incrementing the position for each axis by one step every move command. In this way, we are still be able to communicate with the arm, as there are really small delays (< 3 ms) between the move commands. Unfortunately, there were two drawbacks:
 
-1. Arm will not always reach the target position
-(ADD IMAGE SAM)
-2. Arm movement will be a little bit slower. However the arn stopped and started very rapidly, it's less a smooth movement (thus decreasing the velocity).
+1. Arm will not always reach the target position.
+2. Arm movement will be a little bit slower. However the arm stopped and started very rapidly, it's less a smooth movement (thus decreasing the velocity).
+
+![Range UArm](https://i.imgur.com/7DsBem6.png)
+As seen in the image above the arm has a certain range. This is not unfortunately a simple rectangle. To calculate the max range we missed the needed information. Therefore we restricted the range to a rectangle written the range of the arm. With this rectangle it is now possible to check the user input.
 
 ## Sprint 5 (module switch):
 In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
