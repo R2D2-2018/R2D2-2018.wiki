@@ -14,14 +14,14 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
 * **Including:**
   * `#include sample_image.hpp`
 * **Instantiating:**
-  * `SampleImage sampleImage0;` : initialise without image path.
-  * `SampleImage sampleImage1("/aap/noot/foo/sample.jpg");` : initialise with image path.
+  * `SampleImage sampleImage0;` : initialize without image path.
+  * `SampleImage sampleImage1(path);` : initialize with path to an image or camera address (0 to 9).
 * **Setters**
-  * `sampleImage1.setPath("/aap/noot/food/sample.jpg");` : set the image path.
+  * `sampleImage1.setPath(path);` : set path to an image or camera address (0 to 9).
   * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
 * **Getters**
   * `sampleImage1.getPath();` : Get the path from the SampleImage.
-  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage.
+  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
 ## Required Hardware
