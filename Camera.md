@@ -28,12 +28,15 @@ and its output should be as followed:
 - Encoded base64 frama data
 
 ## 2.2: Functions:
+
 `takeImage(name: const char*, fileType: const char*)`
-creates a image with a user specified name and filetype
+* creates a image with a user specified name and filetype
+
 `takeVideo(name: const char*, durationMS: unsigned int)`
-creates a mp4 video with a user specified name
+* creates a mp4 video with a user specified name
+
 `startVideoFrame(processingTask: std::function<bool(std::string&)&> )`
-is used as a link function enable the user to retrieve encoded frame data and perform a processingtask inside the main thread
+* is used as a link function enable the user to retrieve encoded frame data and perform a processingtask inside the main thread
 
 # 3: Required Hardware
 * Raspberry pi Noir camera [link](https://www.conrad.nl/p/raspberry-pi-camera-module-raspberry-pi-622959?WT.mc_id=gshop&gclid=Cj0KCQjwpcLZBRCnARIsAMPBgF1JqfrjKHnO4d5PaCi86CPEat-KYuAwlzrjKQ1bdZ8gumylLrMz1XEaAqZfEALw_wcB&tid=958584211_49293497018_pla-374549779363_pla-622959&WT.srch=1&vat=true&insert_kz=8J)
