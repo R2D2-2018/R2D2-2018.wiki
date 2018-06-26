@@ -14,7 +14,7 @@ In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` 
 And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
 If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
-###Qik 2S12V10 motor controller
+### Qik 2S12V10 motor controller
 As addition to the Motor Controller submodule, you can use the Qik 2S12V10 motor controller.  
 This is a dual H-bridge motor controller chip that is very powerful in functionality. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
 
