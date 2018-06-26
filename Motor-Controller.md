@@ -33,7 +33,7 @@
 ## Development Log
 ### Sprint 7
 ...
-## Sprint 6 (team 3)
+### Sprint 6 (team 3)
 This sprint the interfaces got opimalized and stepper and servo were implemented with PWM. The DC got support for speed by PWM. By using the PWM registers the processes of speed and angle does not stop the rest of the system from working. with exception from when stepper is moving. 
 
 The mock.cpp was made to help travis since it doesn't understand the arduino registers.
@@ -73,22 +73,22 @@ PWM->PWM_ENA = (PWM->PWM_SR | mask): Enables the channel, providing the PWM sign
 
 For more detailed information about these registers take a look at the datasheet: http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-11057-32-bit-Cortex-M3-Microcontroller-SAM3X-SAM3A_Datasheet.pdf
 
-## Sprint 5 (team 3)
+### Sprint 5 (team 3)
 This sprint the https://trello.com/c/kEzHfqC5/23-vs3-setspeed-2 was implemented. The set direction is changed to an negative value for backwards. 
 The overhead is removed by switching to a visitor pattern. New functions don't have to be created in every interface anymore.
 Feedback form last pull request to master has been processed. 
 
-## Sprint 4 (team 4)
+### Sprint 4 (team 4)
 This sprint the [VS2 slice](https://trello.com/c/SSCXmvDL/18-vs2-vertical-slice) was implemented. The motorInterface was refactored. The motor interface now is an abstract super class that is used by the controller class to control a motor interface. Currently the DcInterface and the StepperInterface classes can be selected as interface for the controller class. The DcInterface class can only set it's direction, angle and speed member variables at the moment and the StepperInterface is an empty template with no implementation.
 The previous slice is still not approved by the board.
 
-## Sprint 3 (team 4)
+### Sprint 3 (team 4)
 This sprint the [VS1 slice](https://trello.com/c/95m3Fa1v/16-vs1-vertical-slice) was implemented, this slice currently is not yet approved by the board and could still change.
 Two extra member attributes where added to the MotorInterface class, one for the motor rotation direction and the other for the motor rotation speed. Both attributes come with a getter and a setter. The setter for motor speed only allows values between 0 - 100. The motor control is mocked by outputting the values to console.
 The main contains code for setting the interface and speed and direction.
 A new motor need to be ordered because the team member that owned it no longer works for the company.
 
-## Sprint 1 (team 4)
+### Sprint 1 (team 4)
 The module can switch between stepper and DC interfaces, but the actual controllers of those interfaces are not implemented yet. Currently the interface can only be switched once via console. After selecting the interface it will be displayed via the console.
 The [development](https://github.com/R2D2-2018/MOTOR_CONTROLLER/tree/development) branch is the most up-to-date branch.
 
