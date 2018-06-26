@@ -97,6 +97,8 @@ An attempt to install openCV on the Jetson TX2 was made, however, the currently 
 
 VS8 was completed: the SampleImage dummy class was already completed. A second class called ImageObject was created; a simple dummy class with dummy functions. ImageObject holds SampleImages and an image (also a SampleImage object for simplicity). In the future the image will be compared with the sample images and see if the object(s) in the sample images can be detected in the image. Image can be a single image, or an image feed.
 
+VS9 was completed: the SampleImage could already hold an image, but now it can include a default image from the module directory. SampleImage is extended to enable live video feed compatibility. When the program starts, the user is prompted for an image. First, the user can choose between a default image or a custom file or feed. When the custom option is chosen, the user can either enter the full path to the image on the user's filesystem, or the address of a connected camera (by default '0', when more cameras are connected or the USB settings have changed this can be a value between '1' and '9'). The image is updated from the camera when getImage() is called (which returns the cv::Mat image).
+
 Class diagram:
 ![](https://i.imgur.com/j5QXiUS.png)
 
