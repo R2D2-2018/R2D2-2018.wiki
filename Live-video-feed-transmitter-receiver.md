@@ -136,6 +136,10 @@ No specific hardware is needed for this module.
 The PC version of the standard build environment should be enough to run this module.
 
 ## Class Diagram
+![class-diagram](https://i.imgur.com/n8cTTtb.png)
+
+## Tests
+
 
 ## Development Log
 ### Sprint 6
