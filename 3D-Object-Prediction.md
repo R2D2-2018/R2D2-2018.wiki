@@ -7,54 +7,37 @@ This module is being used to predict the next position of a moving object in a 3
 ### Target functionality
 This module will be used to predict the next position of an object in a 3D space based on sample history. A single interface of this module should be able to identify multiple object and predict their positions. The calculated data can be stored locally.
 
-addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
-Add a sample to the sample list of an object. More samples will be saved.
-Object id can be inserted
-
-predictPosition(objectId: int, timeMs: int): Vector3D
-Calculate the position where an object will be after a certain amount of milliseconds.
-
-getSpeed(objectId : int) Vector3D
-This method will return the latest speed for the given objectId
-
-clearSamples(objectID int): void
-Stored samples can be cleared.
-
 addObject(objectID int, objectWeight int): void
 This method can store a new object with it's weight.
 
 deleteObject(objectID int): void
-This method can delete a stored object based on its objectID
+This method can delete a stored object based on its objectID.
 
-retrieveObjects: struct
-This method returns the struct of objects
+retrieveObjects(): struct
+This method returns the struct of objects.
 
 ### Current functionality
 This module is currently able to calculate the position for multiple objects travelling in a straight or a curved line. Objects can also be removed based on their ObjectID.
 
 - addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
-This method adds a new sample of an object. This is done by shifting the new sample into the sample array and the measurementDelay array. When accesed the arrays use the first in first out principle.
+
+This method adds a new sample of an object based on its objectID. This is done by shifting the new sample into the sample array and the measurementDelay array. When accesed the arrays use the first in first out principle.
 
 - clearSamples(objectID int): void
-This method clears the stored samples for the given object.
+
+This method clears the stored samples for the given object based on its objectID.
 
 - predictPosition(objectId: int, timeMs: int): Vector3D
-This method calculates the position after given ms, using the interal stored samples of the previous path.
+
+This method calculates the position after given ms, using the interal stored samples of the previous path of the give object based on its objectID.
 
 - getSpeed(objectId : int) Vector3D
-This method will return the latest speed for the given objectId
 
-clearSamples(objectID int): void
-After this slice this method be a dummy and do nothing yet.
+This method will return the latest speed of the given object based on its objectID.
 
-addObject(objectID int, objectWeight int): void
-This method can store a new object with it's weight.
+- clearSamples(objectID : uint8_t): void
 
-deleteObject(objectID int): void
-This method is a stub.
-
-retrieveObjects(): struct
-This method is a stub, returns a default struct
+This function clears the stored samples out of the sample array for the given object based on its objectID.
 
 ## Required Hardware
 - Arduino due
