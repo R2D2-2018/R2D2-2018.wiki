@@ -60,6 +60,48 @@ The documentation of a module must be able to be found on the R2D2 wiki.
 7. Tests (Hardware tests require visual aid, for logic tests Travis logs and/or code excerpts are enough)
 8. Dev log (Newest first)
 
+## Module page template [WORK IN PROGRESS]
+
+The following template should be used to document the modules on the wiki.
+
+## Description
+
+This part describes the goal of the module, briefly describing what it should be capable of. It mentions what hardware and software is necessary for implementing the module.
+
+## Functionality
+### Target functionality
+
+This part describes what the module should be capable of when completely finished. This should contain all function calls as described in the 'Should do' of the Vertical Slices.
+
+### Current functionality
+
+This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice.
+
+## Required Hardware
+
+This part describes what hardware is necessary to implement the module. It should also describe all choices made that lead to that specific piece of hardware. Potential replacements and expansions should also be mentioned.
+
+## Pin Layout Diagram
+
+This part describes how the hardware should be wired to the microcontroller controlling it, ideally using a Fritzing diagram. If the hardware you're using is not available on Fritzing, it should be noted that there are a lot of third party resources for Fritzing models. Using this diagram, everyone should be able to get the module up and running without any modifications - the diagram should be concise and clear.
+If the module you're describing runs in a desktop/laptop environment, this parahraph should not be necessary.
+
+## Software dependencies
+
+This part describes what extra software (besides the regular build environment) is necessary to use the module, i.e. OpenCV. It should describe how and where this extra software should be installed, and how it should be set up to work with the module.
+
+## Class Diagram
+
+This paragraph show the class diagram, up to date with the functionality described earlier. It should contain a description of the class diagram, much like the one currently on [the Pathfinding wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding#class-diagram)
+
+## Tests
+
+This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+
+## Development Log
+
+This is where the development log should go, followed by the Research Conclusion. Note that the order of the development log should be from newest to oldest sprint.
+
 ## Interface
 > Within the software and hardware domain, an interface is a border between two or more components of a system. This border provides a manner of communicating between these components and allow collaboration between sub-systems. The communication can be between software components, hardware components, external devices and humans. 
 
