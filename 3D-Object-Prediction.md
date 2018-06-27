@@ -4,13 +4,57 @@ Trello link: https://trello.com/c/CnsA2H3C/80-3d-object-positional-prediction
 This module is being used to predict the next position of a moving object in a 3D space. Based on an object’s moving history, this module can calculate its next position. The algorithm used to do this is the `unscented Kalman filter`.  
 
 ## Functionality
-
 ### Target functionality
 This module will be used to predict the next position of an object in a 3D space based on sample history. A single interface of this module should be able to identify multiple object and predict their positions. The calculated data can be stored locally.
+
+addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
+Add a sample to the sample list of an object. More samples will be saved.
+Object id can be inserted
+
+predictPosition(objectId: int, timeMs: int): Vector3D
+Calculate the position where an object will be after a certain amount of milliseconds.
+
+getSpeed(objectId : int) Vector3D
+This method will return the latest speed for the given objectId
+
+clearSamples(objectID int): void
+Stored samples can be cleared.
+
+addObject(objectID int, objectWeight int): void
+This method can store a new object with it's weight.
+
+deleteObject(objectID int): void
+This method can delete a stored object based on its objectID
+
+retrieveObjects: struct
+This method returns the struct of objects
 
 ### Current functionality
 This module is currently able to calculate the position for multiple objects travelling in a straight or a curved line. Objects can also be removed based on their ObjectID.
 
+- addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
+This method adds a new sample of an object. This is done by shifting the new sample into the sample array and the measurementDelay array. When accesed the arrays use the first in first out principle.
+
+- clearSamples(objectID int): void
+This method clears the stored samples for the given object.
+
+- predictPosition(objectId: int, timeMs: int): Vector3D
+This method calculates the position after given ms, using the interal stored samples of the previous path.
+
+- getSpeed(objectId : int) Vector3D
+This method will return the latest speed for the given objectId
+
+clearSamples(objectID int): void
+After this slice this method be a dummy and do nothing yet.
+
+addObject(objectID int, objectWeight int): void
+This method can store a new object with it's weight.
+
+deleteObject(objectID int): void
+This method is a stub.
+
+retrieveObjects(): struct
+This method is a stub, returns a default struct
 
 ## Required Hardware
 - Arduino due
