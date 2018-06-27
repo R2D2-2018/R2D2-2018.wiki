@@ -53,7 +53,12 @@ wiki link
 ## Class diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/8521bcdb8fba524c051239d3b34e8a7d/3dObjectPositionPredictor.jpg)
 
-## Uitleg van classe diagram
+
+| Element       | Description   |
+| :-----------: |---------------|
+| ObjectTrajectoryPredictor Class | This class is in the interface that will be used. This class contains an array of ObjectData objects. These objects have samples used to calculate the predictions. |
+| ObjectData Class | This class contains all information for objects of which the next position should be predicted. |
+| Vector3D Class | This class is a datastructure that contains X, Y and Z values of the object. |
 
 ## Development Log
 
