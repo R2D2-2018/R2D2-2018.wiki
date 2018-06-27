@@ -32,6 +32,7 @@ The MPU9250 consumes very little power, is highly accurate and is relatively che
 
 The data sheet for this piece of hardware can be found [here](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).
 
+Besides the MPU9250, only an Arduino Due is necessary.
 
 ### Pin Layout Diagram
 
