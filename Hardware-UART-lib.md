@@ -1,3 +1,17 @@
+# Table of Contents
+* [Description](#description)
+* [Functionality](#functionality)
+* [Required Hardware](#required-hardware)
+* [Pin Layout Diagram](#pin-layout-diagram)
+* [Software Dependencies](#software-dependencies)
+* [Install and User Guide](#install-and-user-guide)
+   * [Installation](#installation)
+   * [User Guide](#user-guide)
+      * [Example](#example)
+* [Class Diagram](#class-diagram)
+* [Tests](#tests)
+* [Development Log](#development-log)
+
 ## Description
 As UART communication is necessarily for at least two modules (robotic arm and robotic claw), scrum master Sam decided in cooperation with the board that the UART communication library should be available within the entire build environment. As hwlib do not support the three dedicated available UART controllers on the Arduino, we should implement it ourselves in the form of a library.
 The library may not use a bit-banged solution, as it is not usable for higher baudrates (>9600) and results in a high CPU load.
