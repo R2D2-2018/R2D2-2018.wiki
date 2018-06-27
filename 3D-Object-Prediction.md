@@ -1,16 +1,39 @@
 Trello link: https://trello.com/c/CnsA2H3C/80-3d-object-positional-prediction
 
-# Module
-## Description
-This module estimates the nonlinear trajectory of an object in a 3D space.
+# Description
+This module is used to predict the next position of an object in 3D space based on a sample history. It should be possible to predict positions of multiple objects with a single interface, by addressing them with an ObjectId. The calculations should also be done using the unscented kalman filter.
 
-## Functionalities
-The module is able to predict the position of an object traversing a nonlinear path in a 3D space.
+## Does
+This module can calculate the position for multiple objects travelling in a straight line and store that data.
+
+## Should do
+This module is used to predict the next position of an object in 3D space based on a sample history. It should be possible to predict positions of multiple objects with a single interface, by addressing them with an ObjectId. The calculations should also be done using the unscented kalman filter.
+
+## Current functions
+addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
+Add a sample to the sample list of an object. More samples will be saved.
+Object id can be inserted
+
+predictPosition(objectId: int, timeMs: int): Vector3D
+Calculate the position where an object will be after a certain amount of milliseconds.
+
+getSpeed(objectId : int) Vector3D
+This method will return the latest speed for the given objectId
+
+clearSamples(objectID int): void
+After this slice this method be a dummy and do nothing yet.
 
 ## Required Hardware
+- Arduino due
+### Pin layout diagram
+
+## Software dependencies
+### Install guide
 
 ## Class diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/8521bcdb8fba524c051239d3b34e8a7d/3dObjectPositionPredictor.jpg)
+
+## Uitleg van classe diagram
 
 ## Development Log
 
