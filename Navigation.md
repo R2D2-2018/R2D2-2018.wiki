@@ -30,8 +30,6 @@ The following link shows an image of the hardware set-up of the module with the 
 
 ### Pin Layout Diagram
 
-_This part describes how the hardware should be wired to the microcontroller controlling it, ideally using a Fritzing diagram. If the hardware you're using is not available on Fritzing, it should be noted that there are a lot of third party resources for Fritzing models. Using this diagram, everyone should be able to get the module up and running without any modifications - the diagram should be concise and clear. If the module you're describing runs in a desktop/laptop environment, this parahraph should not be necessary._
-
 [[img/navigation_breakout_bb.png]]
 
 As seen in the image;
