@@ -1,7 +1,8 @@
 ## Description
 The Linkmodule is the core module for communications. It is designed to handle all wired communications between modules in R2D2. It is the de-facto communications standard for sending and retrieving commands in R2D2.
 
-### Commands:
+## Functionality
+### Target functionality
 > These commands are sent to the master module from slave modules<br> 
 > The master module represents the link module
 
@@ -14,21 +15,72 @@ Puts the array of DataFrames on the I2C bus with recipient ID of the link module
 `pullData(frames: Integer, timeout: Milliseconds = 100): DataFrames`
 Polls the I2C bus until the provided amount of frames with incremental frame id's with the slave MCU's ID were provided by the master.
 
-## Functionalities
+## Current functionality
 - Dispatches addresses to slave modules
 - Tunnels communication between modules
 
-## Final Product Required Hardware
-- I2C Bus
-- Arduino Due
-- Slaves (any other module)
+## Required Hardware
+- UART Line<br>
+Should eventually be an I2C bus, but hwlib does not support I2C as a slave, so for now UART is used.
 
-## Currently Required Hardware
-- UART Line
-- Arduino Due
-- Slaves (any other module)
+- Arduino Due<br>
+Arduino Due is an embedded platform capable enough for loading quite some things into memory and dispatching to I2C or UART. It also has a lot of IO pins.
 
-# RSC - R2D2 Simple Config
+- Slaves (any other module)<br>
+Else there would be nothing to talk with.
+
+### Pin Layout Diagram
+
+TODO
+
+## Software Dependencies
+**R2D2-2018 Arduino Build Environment**<br>
+Link: https://github.com/R2D2-2018/Build-environment
+
+**R2D2-2018 UART_LIB**<br>
+Link: https://github.com/R2D2-2018/UART_LIB
+
+**R2D2-2018 hwlib**<br>
+Link: https://github.com/R2D2-2018/hwlib
+
+### Install and user guide
+Because this module needs to be able to debug both master and slaves modules, two separate build folders have to be added. One for the master and one for the slave, each with their respective sources, the majority of the sources is put in the `lib/` folder for ease of access. But not all is compiled for both the slave or the master, but some is shared.
+The R2D2 build-environment supports assigning custom serial ports for flashing. It is unknown whether the build-environment officially should support port overloading. At the following commit: ![Build-environment/435c536751](https://github.com/R2D2-2018/Build-environment/tree/435c5367518d04bf64a6e766270a0ce0b483e71d) it was done successfully.
+
+It can be done by setting the `DEVICE_LOCATION` cmake variable. So for the ease of development ttyACM0 or COM3 is used for the master and ttyACM1 is used for the slave. The build files for this module in particular support the boolean "SRC_SLAVE" for using `src-slave/main.cpp` instead of `src/main.cpp`.
+
+#### Generating `build/` folder:
+Add folder: <br>
+`mkdir build/ && cd build/`
+
+Windows: It is not tested if this works, development has been done on a Ubuntu machine <br>
+`cmake .. -DDEVICE_LOCATION=COM3 -DSRC_SLAVE=FALSE` <br>
+Linux: <br>
+`cmake .. -DDEVICE_LOCATION=ttyACM0 -DSRC_SLAVE=FALSE` <br>
+
+#### Generating `build_slave/` folder:
+Add folder: <br>
+`mkdir build_slave/ && cd build_slave/`
+
+Windows: It is not tested if this works, development has been done on a Ubuntu machine <br>
+`cmake .. -DDEVICE_LOCATION=COM4 -DSRC_SLAVE=TRUE` <br>
+Linux: <br>
+`cmake .. -DDEVICE_LOCATION=ttyACM1 -DSRC_SLAVE=TRUE` <br>
+
+#### Running the application:
+Master: <br>
+`cmake --target flash --build build/` 
+
+Slave: <br>
+`cmake --target flash --build build_slave/`
+
+The above commands can be used by the IDE to flash the software to the Arduino Due
+
+## Class Diagram
+
+TODO: Document more about the structure of the software
+
+### RSC - R2D2 Simple Config
 RSC is the protocol used to distribute addresses to slaves of an assembly of modules. In the final product, modules have to obtain a unique address. This address cannot be hardcoded into the modules since this would create collisions when a robot uses, for example, multiple distance sensors. It also cannot be configured at only the link module's side, since each module must know its own address before it can receive messages. That is when RSC comes into place.
 
 ![R2D2 Simple Config Lifeline Diagram](img/r2d2-simple-config-lifeline-diagram.png)
@@ -44,19 +96,23 @@ In order for the slave to know whether to use the last broadcasted address, a pi
 #### Technician
 This is the configuring unit for the link module. Since the link module cannot tell slaves with colliding addresses what address to use, the technician is required to do this. The role of the technician can also be done by a machine in mass production environments.
 
-# Development Log
-## Sprint 6
-### I2C Hwlib Limitation
+## Tests
+
+TODO
+
+## Development Log
+### Sprint 6
+##### I2C Hwlib Limitation
 During development of the proof of concept developed by Julian it was found out that the hwlib used by R2D2 developed by W. van Ooijen does not support I2C as a slave. This means it is not directly possible for the link module to use I2C as the communications protocol.
 (Source: Wouter van Ooijen)
 
-### Short Term Solution
+##### Short Term Solution
 For now, UART will be used to communicate between the master and slaves. The link module’s interface is designed for expansion with, for example, I2C.
 
-### RSC
+##### RSC
 Wrote a detailed explanation about RSC and how it should function. It can be read under heading "RSC - R2D2 Simple Config"
 
-## Sprint 1
+### Sprint 1
 In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
 
 # Research Summary
