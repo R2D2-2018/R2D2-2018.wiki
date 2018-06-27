@@ -128,15 +128,32 @@ include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino
 
 ### User Guide
 #### Examples
-The following piece of code gives a simple example of how to send a message & receive a message using the hardware UART controller.
-Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
+The following piece of code gives a simple example of how to send a message & receive a messages using the hardware UART controller.
+Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes as the ```UARTLib::MockUART``` class is also a subclass of ```UARTLib::UARTConnection```. See the [class diagram](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib#class-diagram) for more information.
 
-An extended example, with the use of the UART library within classes (dependency injection) can be found [here](https://github.com/R2D2-2018/UART_LIB/blob/master/src/main.cpp)
-
-##### Sending
 ```cpp
 #include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
+
+class ExampleUARTUser {
+  private:
+    UARTLib::UARTConnection &conn;
+
+  public:
+    ExampleUARTUser(UARTLib::UARTConnection &conn) : conn(conn){};
+
+    unsigned int bytesAvailable() {
+        return conn.available();
+    }
+
+    void sendSomething() {
+        conn << "Hello World!\r\n";
+    }
+
+    uint8_t receiveSomething() {
+        return conn.receive();
+    }
+};
 
 /**
  * @brief Example for using the UART library, with and without real hardware access.
@@ -155,16 +172,39 @@ int main() {
     ///< Initiailze a mock/fake UART connection. Use this one in your tests.
     UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 
+    ///< Create two dummy objects.
+    ExampleUARTUser uartHwUser(connHw);
+    ExampleUARTUser uartMockUser(connMock);
+
+    uint8_t availableRealUART = 0, availableFakeUART = 0;
+
     while (true) {
-        connHw << "Hello World!\n";
-        connMock << "Hello World!\n";
+        uartHwUser.sendSomething();
+        uartMockUser.sendSomething();
+
+        ///< Send something using the real UART hardware.
+        availableRealUART = uartHwUser.bytesAvailable();
+
+        ///< Send something using the fake implementation you want to use for unit tests.
+        ///< The number of bytes available will quickly end up at the fixed size of the receive buffer, 255.
+        ///< As calling the MockUART::available() method will increase the number of received bytes one by one.
+        availableFakeUART = uartMockUser.bytesAvailable();
+
+        ///< Receive something using the real UART hardware. You better use a buffer it you expect loads of data (the cout delays
+        ///< the receive process).
+        if (availableRealUART > 0) {
+            hwlib::cout << "Received from real UART: " << uartHwUser.receiveSomething() << hwlib::endl;
+        }
+
+        ///< Receive something using the fake/test UART hardware.
+        if (availableFakeUART > 9) {
+            ///< If you like, you can comment out the following code statement. This will demonstrate that the receive buffer of the
+            ///< fake UART is filled constantly with the value of 0xAA hwlib::cout << "Received from fake/testing UART: " <<
+            ///< uartMockUser.receiveSomething() << hwlib::endl;
+        }
     }
 }
 ```
-
-##### Receiving
-TODO
-
 ## Class Diagram
 Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
 ```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
