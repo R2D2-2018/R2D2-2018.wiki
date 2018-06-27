@@ -1,9 +1,59 @@
-# Description
-## Functionalities
-> What does the module currently do?
+## Description
+Describe the goal of the module, briefly describing what it should be capable of. Mention what hardware and software is necessary for implementing the module.
 
-## Target functionalities
-> What should the module do? (Look at trello)
+## Functionality
+### Current functionality
+`const getSelectedInterface(): Interface`<br>
+Gets the selected interface.
+
+`setSelectedInterface(const Interface): bool`<br>
+Sets a new interface as selected.
+
+`getSpeed(): uint8_t`<br>
+Getter for the speed variable.
+  
+`setSpeed(const uint8_t): void`<br>
+Setter for the speed variable.
+
+`getAngle(): uint16_t`<br>
+Getter for the angle variable.
+
+`setAngle(const uint16_t): void`<br>
+Setter for the angle variable.
+
+`const getStepperMethod(): uint8_t`<br>
+Getter for the stepperMethod variable.
+
+`setStepperMethod(const uint8_t): void`<br>
+Setter for the stepperMethod variable.
+
+`const getMaxSteps(): uint16_t`<br>
+Getter for the maxSteps variable.
+
+`setMaxSteps(const uint16_t): void`<br>
+Setter for the maxSteps variable direct **(???)**.
+
+`setMaxSteps(const double, const double)`<br>
+Setter for the maxSteps variable indirect **(???)**.
+
+### Target functionality
+`setInterface(interface: enum): void`<br>
+Sets the interface to the desired motor type.
+
+`getInterface(): enum`<br>
+Gets the motor type of the interface.
+
+`setSpeed(speed: int): void`<br>
+Set the speed of the motor.
+
+`setDirection(direction: enum): void`<br>
+Set the direction of the motor.
+
+`setAngle(angle: int): void`<br>
+Set the angle of the motor.
+
+`getAngle(): int`<br>
+Get the angle of the motor.
 
 ## Required Hardware
 * Arduino Due
