@@ -1,11 +1,11 @@
-**Github repository:** [link](https://github.com/R2D2-2018/UART_LIB)
-
 ## Description
 As UART communication is necessarily for at least two modules (robotic arm and robotic claw), scrum master Sam decided in cooperation with the board that the UART communication library should be available within the entire build environment. As hwlib do not support the three dedicated available UART controllers on the Arduino, we should implement it ourselves in the form of a library.
 The library may not use a bit-banged solution, as it is not usable for higher baudrates (>9600) and results in a high CPU load.
 By creating a universal UART library, the developers of other modules would no longer to write their own UART libraries and thus save a lot of time. Also, we can centralize the support.
 
 The UART library is maintained by Wiebe ([@wvanbreukelen](https://github.com/wvanbreukelen)). If you have any questions concerning the use of this library, feel free to ask him.
+
+Code is available in the [GitHub repository](https://github.com/R2D2-2018/UART_LIB).
 
 ## Functionality
 
