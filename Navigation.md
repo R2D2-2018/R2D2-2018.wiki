@@ -22,6 +22,12 @@ This part describes what the module should currently be capable of. This should 
 
 _This part describes what hardware is necessary to implement the module. It should also describe all choices made that lead to that specific piece of hardware. Potential replacements and expansions should also be mentioned._
 
+For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called "System in Package", combining two chips: 
+* the MPU-6500, which contains a 3-axis gyroscope, a 3-axis accelerometer, and an onboard Digital Motion Processor™
+* the AK8963, a 3-axis digital compass. 
+
+For precision tracking of both fast and slow motions, the parts feature a user-programmable gyro full-scale range of ±250, ±500, ±1000, and ±2000°/sec (dps), a user-programmable accelerometer full-scale range of ±2 g, ±4 g, ±8 g, and ±16 g, and compass with a full scale range of ±1200 µT.
+
 The following link shows an image of the hardware set-up of the module with the MPU9250.
 
 [Hardware Set-up](https://drive.google.com/file/d/1wQxpbYsVgPVTHbo6SCbI-sWJjII_ip0v/view?usp=sharing)
