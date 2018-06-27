@@ -20,8 +20,6 @@ This part describes what the module should currently be capable of. This should 
 
 ## Required Hardware
 
-_This part describes what hardware is necessary to implement the module. It should also describe all choices made that lead to that specific piece of hardware. Potential replacements and expansions should also be mentioned._
-
 For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called "System in Package", combining two chips: 
 * the MPU-6500, which contains a 3-axis gyroscope, a 3-axis accelerometer, and an onboard Digital Motion Processor™
 * the AK8963, a 3-axis digital compass. 
