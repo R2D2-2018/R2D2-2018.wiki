@@ -27,7 +27,7 @@ With the use of this library, users are able to:
 - Arduino Due board
 
 ## Pin Layout Diagram
-TODO
+![Fritzing diagram](https://i.imgur.com/ZgNViFs.png)
 
 ## Software dependencies
 The software required for the [BMPTK++ build environment](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow#bmptk).
