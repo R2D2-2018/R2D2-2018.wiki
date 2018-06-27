@@ -24,17 +24,13 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 * Ultrasonic Distance Sensor: HC-SRO4 (Owned by Wouter)
 * Pressure Sensor: Flex Sensor 2.2" (Owned by Wouter)
 
+## Pin layout diagram
+The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a pressure sensor (Flex Sensor 2.2").
+![pinout](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/471127abcb188e6b3c71024d405eef11/Pinout.png)
+
 # Class Diagram
 Updated 17-6-2018
 Link: [class diagram](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
-
-# Hardware set-up
-
-The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a pressure sensor (Flex Sensor 2.2").
-
-[Ultrasonic HCSR04 wiring](https://www.martoparts.nl/Files/2/63000/63257/FileBrowser/producten/hc-sr04_schematics.png)
-
-[Flex Sensor wiring](https://cdn.sparkfun.com/assets/learn_tutorials/5/1/1/example_circuit_bb.png)
 
 # Module Overlap
 
