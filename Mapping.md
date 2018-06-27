@@ -1,11 +1,12 @@
 # 1: Module Mapping
 
 ## 1.1: Description
-Using a lidar sensor to map a indoor space. The robot will map a given location by moving around, stopping at different points and rotating around its lidar sensor while measuring the distance in every direction. Based on this data, a 2D grid map of the location will be generated, that can be converted to a graph data type that is used by path finding.
+This module gives its user the capability of mapping a three-dimensional space onto a two-dimensional plane by using a distance measuring sensor on top of a moving platform in conjunction with a servo to spin said sensor around. In doing so, by passing this module the distance sensor's data, its (relative) position in space and the angle at which the servo is rotated, we are able to utilise this information to construct a two-dimensional grid map.
 
 ### 1.1.1: Location mapping
-A location cannot be mapped from a single point of view, so the robot needs to be able to move around. This can be achieved using the moving platform module. When the robot is in a given position, it also needs to be able to rotate its sensor around. This can be done using a servo motor, since it is essential to know the exact angle of rotation. Furthermore, interfacing with the sensor itself is also required. This library will be provided by the team that works on the module distance measurement (this is team 5 at the moment, but it can change later). Since are also using a lidar sensor, there is no need to write two independent libraries for the same purpose. 
-So the robot knows its position in the room, its rotation, and the rotation of its sensor. Based on that information, and the measures distance, a 2D grid map can be created. After the process is finished, the map can be converted into other formats used by different modules, such as path finding.
+Mapping surroundings from a single point of view can be quite tough, so the robot needs to be able to move around. This can be achieved using the Moving Platform module. The robot also needs to be able to rotate its sensor around independently. This can best be accomplished by using a servo motor, since it allows the robot to know the exact angle of rotation of the sensor. Last but not least, interfacing with the LIDAR-sensor is a must but this can easily be achieved by utilising the Distance module library.
+A robot running this module will map its surroundings by moving about and rotating its LIDAR-sensor around to measure distances in every direction. In doing so it will create a two-dimensional grid map for itself comprising of its surroundings. Furthermore, the module should be capable of converting that two-dimensional map  to the graph data type that is used by the Path-finding module so that said robot may also prevent itself from hitting obstacles in said surroundings.
+
 
 ## 1.2 Trello link: https://trello.com/c/bw7AYhT7/66-mapping
 
