@@ -50,8 +50,16 @@ But it also includes input like timers or temperature.
 # Module documentation
 The documentation of a module must be able to be found on the R2D2 wiki.
 ### Module page requirements
-- TO BE DETERMINED
-<br><br>
+
+1. Module description (up to date)
+2. Target Functionality, current functionality (as described on Vertical Slice of module)
+3. Required Hardware
+4. Pin layout diagram (fritzing)
+5. Software dependencies + install/user guide
+6. Class Diagram, including a description as can be found on the Pathfinding module wiki
+7. Tests (Hardware tests require visual aid, for logic tests Travis logs and/or code excerpts are enough)
+8. Dev log (Newest first)
+
 ## Interface
 > Within the software and hardware domain, an interface is a border between two or more components of a system. This border provides a manner of communicating between these components and allow collaboration between sub-systems. The communication can be between software components, hardware components, external devices and humans. 
 
