@@ -127,7 +127,7 @@ include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino
 ```
 
 ### User Guide
-#### Examples
+#### Example
 The following piece of code gives a simple example of how to send a message & receive a messages using the hardware UART controller.
 Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes as the ```UARTLib::MockUART``` class is also a subclass of ```UARTLib::UARTConnection```. See the [class diagram](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib#class-diagram) for more information.
 
