@@ -28,7 +28,10 @@ For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called 
 
 For precision tracking of both fast and slow motions, the parts feature a user-programmable gyro full-scale range of ±250, ±500, ±1000, and ±2000°/sec (dps), a user-programmable accelerometer full-scale range of ±2 g, ±4 g, ±8 g, and ±16 g, and compass with a full scale range of ±1200 µT.
 
+The MPU9250 consumes very little power, is highly accurate and is relatively cheap. Combine that with the raw functionality of the chip, as mentioned above, and it is clear that this chip is an all-round powerhouse.
+
 The data sheet for this piece of hardware can be found [here](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).
+
 
 ### Pin Layout Diagram
 
@@ -43,11 +46,11 @@ As seen in the image;
 
 ## Software dependencies
 
-This part describes what extra software is necessary to use the module, i.e. OpenCV, but should also describe which version of the Build Environment should be used (Arduino, PC, etc.).
+This module solely requires the Arduino Build Environment as provided by the R2D2 organisation. No extra software is required to build and run this software.
 
 ### Install and user Guide
 
-This subparagraph should describe how and where this extra software should be installed, and how it should be set up to work with the module. If this requires special interaction with the build environment (i.e. different commands to generate the build files) this should be mentioned here as well.
+N/a
 
 ## Class Diagram
 
@@ -61,8 +64,6 @@ This paragraph showcases all tests that prove that the current fuctionality work
 
 ## Development Log
 
-_This is where the development log should go, followed by the Research Conclusion. Note that the order of the development log should be from newest to oldest sprint._
-
 ## Sprint 6
 
 ### Slice 5
@@ -73,6 +74,7 @@ This week we worked on calibrating data we receive from the MPU9250 and reading 
 Halfway during the sprint, we heard we had to create a "Path" class. When we created the Vertical Slice, we were not aware we had to do this. We still put it the time to make it, since we think it's an essential part of this module.
 
 For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-ca
+
 ## Sprint 5
 
 ### Slice 4
