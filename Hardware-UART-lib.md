@@ -7,8 +7,9 @@ By creating a universal UART library, the developers of other modules would no l
 
 The UART library is maintained by Wiebe ([@wvanbreukelen](https://github.com/wvanbreukelen)). If you have any questions concerning the use of this library, feel free to ask him.
 
-## Features
+## Functionality
 
+### Current functionality
 With the use of this library, users are able to:
 - Send single bytes.
 - Send multiple bytes.
@@ -18,6 +19,9 @@ With the use of this library, users are able to:
 - Select multiple (high-speed) baudrates for different applications.
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
+
+## Target functionality
+- Inject custom datapackets within a ```UARTLib::MockUART``` instance to make the UART library even more testable.
 
 ## Install the library
 ### Step 1
