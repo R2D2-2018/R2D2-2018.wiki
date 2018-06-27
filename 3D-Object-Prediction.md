@@ -40,15 +40,22 @@ This method will return the latest speed of the given object based on its object
 This function clears the stored samples out of the sample array for the given object based on its objectID.
 
 ## Required Hardware
-even though this is a purly software module the code still needs to flash on an arduino to run in the current status
+Even though this is a purly software logical/alogatimic module the code still needs to flash on an arduino to run in the current state of the module.
+
 - Arduino due
+
 ### Pin layout diagram
-there is no pinlayout appart form connecting an arduino
+There is no pinlayout appart form connecting the arduino to power(and a laptop if flashing is still needed).
 
 ## Software dependencies
-just the basic build enviorment as arduino module
-### Install guide
-wiki link
+The only software dependencie is the basic build enviorment with the standered liberaries.
+
+When the code is copied and the module is created and generated with bmptk++, the arduino option has to be chosen for the code to work.
+
+If git clone is used, which we recommend, the arduino build files will be used by default.
+
+## Install guide
+https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide
 
 ## Class diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5af03650684eac01f20b7e94/5afeb9d1555eb8dda240f3c0/8521bcdb8fba524c051239d3b34e8a7d/3dObjectPositionPredictor.jpg)
