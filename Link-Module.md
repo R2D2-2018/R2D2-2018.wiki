@@ -45,7 +45,7 @@ Link: https://github.com/R2D2-2018/hwlib
 
 ### Install and user guide
 Because this module needs to be able to debug both master and slaves modules, two separate build folders have to be added. One for the master and one for the slave, each with their respective sources, the majority of the sources is put in the `lib/` folder for ease of access. But not all is compiled for both the slave or the master, but some is shared.
-The R2D2 build-environment supports assigning custom serial ports for flashing. It is unknown whether the build-environment officially should support port overloading. At the following commit: ![Build-environment/435c536751](https://github.com/R2D2-2018/Build-environment/tree/435c5367518d04bf64a6e766270a0ce0b483e71d) it was done successfully.
+The R2D2 build-environment supports assigning custom serial ports for flashing. It is unknown whether the build-environment officially should support port overloading. At the following commit: [Build-environment/435c536751](https://github.com/R2D2-2018/Build-environment/tree/435c5367518d04bf64a6e766270a0ce0b483e71d) it was done successfully.
 
 It can be done by setting the `DEVICE_LOCATION` cmake variable. So for the ease of development ttyACM0 or COM3 is used for the master and ttyACM1 is used for the slave. The build files for this module in particular support the boolean "SRC_SLAVE" for using `src-slave/main.cpp` instead of `src/main.cpp`.
 
