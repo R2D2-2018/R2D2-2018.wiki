@@ -11,20 +11,23 @@ So the robot knows its position in the room, its rotation, and the rotation of i
 
 ## 2: Functionalities
 
-## 2.1: Basic Tasks
+## 2.1: Target Functionality
 * The robot can move around in order to map, and it knows its exact location (moving platform).
 * The robot can rotate around its sensor in order to take measurements over 360 degrees.
 * The robot reads out the sensor data, and creates a 2D map of it.
 * The map can be converted into a graph format used by path finding.
 
-## 2.2: Link Functions
-* [set of functions with their description which are used to communicate with another module or are important to know]
+## 2.2: Current Functionalities
+* Dylan: [List of things the module is currently able to do]
+
+## 2.3: Link Functions
+* Dylan: [set of functions with their description which are used to communicate with another module or are important to know]
 
 # 3: Required Hardware
 * Hardware: [TFMini Micro LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
 
 # 4: Pinout diagram
-* [image which shows the connection of the lidar sensor with the arduino due]
+* Arsalan || Dylan: [image which shows the connection of the lidar sensor with the arduino due]
 
 # 5: Software Dependencies
 * [Development Workflow dependencies](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) 
