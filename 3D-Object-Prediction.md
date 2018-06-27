@@ -54,6 +54,17 @@ When the code is copied and the module is created and generated with bmptk++, th
 
 If git clone is used, which we recommend, the arduino build files will be used by default.
 
+## Example code
+```
+auto nextPosition = PositionPrediction::Vector3D();
+auto predictor = PositionPrediction::ObjectTrajectoryPredictor<1>();
+predictor.addSample(PositionPrediction::Vector3D(0, 0, 0), 0, 0);
+predictor.addSample(PositionPrediction::Vector3D(0, 0, 0), 0, 0);
+predictor.addSample(PositionPrediction::Vector3D(10, 2, 5), 0, 100);
+nextPosition = predictor.predictPosition(0, 
+hwlib::cout << "X: " << nextPosition.getX() << " | Y: " << nextPosition.getY() << " | Z: " << nextPosition.getZ();
+```
+
 ## Install guide
 https://github.com/R2D2-2018/R2D2-2018/wiki/VS-code-setup-guide
 
