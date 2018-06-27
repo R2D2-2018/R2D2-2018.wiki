@@ -20,16 +20,26 @@ With the use of this library, users are able to:
 - Use all three dedicated UART controllers available on the Arduino Due.
 - Fake a UART hardware implementation for unit testing purposes.
 
-## Target functionality
+### Target functionality
 - Inject custom datapackets within a ```UARTLib::MockUART``` instance to make the UART library even more testable.
 
-## Install the library
-### Step 1
+## Required Hardware
+- Arduino Due board
+
+## Pin Layout Diagram
+TODO
+
+## Software dependencies
+The software required for the [BMPTK++ build environment](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow#bmptk).
+
+## Install and User Guide
+### Installation
+#### Step 1
 To use the library, you will have to include it within your build environment. To do this, open a shell and execute the following commands within your build environment folder.
 - ```git pull``` : updates the build environment itself.
 - ```git submodule update --init``` : loads the submodules.
 
-### Step 2 
+#### Step 2 
 In your module, add the following to Sources.cmake
 ```
 set (uart_lib ${build_environment}/libraries/UART_LIB)
@@ -115,34 +125,15 @@ include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake)
 # The flashscript used to flash the binary (optional):
 include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino_due.cmake)
 ```
-## Unit tests
-You may use the UART library within your unit tests.
-Both the real UART implemention (```UARTLib::HardwareUART```) and the mock UART implementation (```UARTLib::MockUART```) share the same superclass, ```UARTLib::UARTConnection```.
-A class would expect a ```UartLib::UARTConnection``` reference:
-```cpp
-class ExampleUARTUser {
-  private:
-    UARTLib::UARTConnection &conn;
 
-  public:
-    ExampleUARTUser(UARTLib::UARTConnection &conn) : conn(conn){};
-};
-```
-
-We can inject a ```UartLib::MockUART``` instance into the constructor:
-```cpp
-///< Initialize a mock/fake UART connection. Use this one in your tests.
-UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
-```
-
-
-## Example code
+### User Guide
+#### Examples
 The following piece of code gives a simple example of how to send a message & receive a message using the hardware UART controller.
 Notice that users may also use the ```UARTLib::MockUART``` object for unit testing purposes.
 
 An extended example, with the use of the UART library within classes (dependency injection) can be found [here](https://github.com/R2D2-2018/UART_LIB/blob/master/src/main.cpp)
 
-### Sending
+##### Sending
 ```cpp
 #include "uart_lib.hpp"
 #include "wrap-hwlib.hpp"
@@ -171,16 +162,36 @@ int main() {
 }
 ```
 
-### Receiving
+##### Receiving
 TODO
 
-## Class structure
+## Class Diagram
 Note that ```HardwareUART``` and ```MockUART``` share the same superclass ```UARTConnection```. With the of polymorphism, one may use the real and fake UART implementation within their modules. If the class constructor asks for a ```UARTConnection``` object, the use of ```HardwareUART``` or ```MockUART``` are satisfied.
 ```MockUART``` will be used for unit testing, ```HardwareUART``` for real UART communication with another device.
 
 [Link to draw.io](https://drive.google.com/open?id=1TsROpPK4nyE-GH9tVL1NSLaOB0z09jnb)
 
 ![Class Diagram](https://i.imgur.com/dcJGvvW.png)
+
+## Tests
+You may use the UART library within your unit tests.
+Both the real UART implemention (```UARTLib::HardwareUART```) and the mock UART implementation (```UARTLib::MockUART```) share the same superclass, ```UARTLib::UARTConnection```.
+A class would expect a ```UartLib::UARTConnection``` reference:
+```cpp
+class ExampleUARTUser {
+  private:
+    UARTLib::UARTConnection &conn;
+
+  public:
+    ExampleUARTUser(UARTLib::UARTConnection &conn) : conn(conn){};
+};
+```
+
+We can inject a ```UartLib::MockUART``` instance into the constructor:
+```cpp
+///< Initialize a mock/fake UART connection. Use this one in your tests.
+UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
+```
 
 ## Development Log
 #### Sprint 6
