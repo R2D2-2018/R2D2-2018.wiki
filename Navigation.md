@@ -1,24 +1,93 @@
 Trello link: https://trello.com/c/vDK4pbjP/95-navigation
 
-# Navigation
 ## Description
+
+_This part describes the goal of the module, briefly describing what it should be capable of. It mentions what hardware and software is necessary for implementing the module._
+
 This module primarily asks for it's own posission and data about it's environment and determines whether it should be moving, reached its destination or is in an idle state.
 
 This module requests a general map of the environment and it's own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination and will generate the commands for the robot to move.
 
-## Functionalities
+## Functionality
+
+### Target functionality
+
+This part describes what the module should be capable of when completely finished. This should contain all function calls as described in the 'Should do' of the Vertical Slices.
+
+### Current functionality
+
+This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice.
 
 ## Required Hardware
+
+_This part describes what hardware is necessary to implement the module. It should also describe all choices made that lead to that specific piece of hardware. Potential replacements and expansions should also be mentioned._
+
 The following link shows an image of the hardware set-up of the module with the MPU9250.
 
 [Hardware Set-up](https://drive.google.com/file/d/1wQxpbYsVgPVTHbo6SCbI-sWJjII_ip0v/view?usp=sharing)
 
 [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 
-# Class Diagram
+### Pin Layout Diagram
+
+_This part describes how the hardware should be wired to the microcontroller controlling it, ideally using a Fritzing diagram. If the hardware you're using is not available on Fritzing, it should be noted that there are a lot of third party resources for Fritzing models. Using this diagram, everyone should be able to get the module up and running without any modifications - the diagram should be concise and clear. If the module you're describing runs in a desktop/laptop environment, this parahraph should not be necessary._
+
+As seen in the image under **Required Hardware**;
+
+* Sda: GPIO 20 (sda)
+* Scl: GPIO 21 (scl)
+* Vcc: 3.3 V
+* Gnd: Gnd
+
+## Software dependencies
+
+This part describes what extra software is necessary to use the module, i.e. OpenCV, but should also describe which version of the Build Environment should be used (Arduino, PC, etc.).
+
+### Install and user Guide
+
+This subparagraph should describe how and where this extra software should be installed, and how it should be set up to work with the module. If this requires special interaction with the build environment (i.e. different commands to generate the build files) this should be mentioned here as well.
+
+## Class Diagram
+
+_This paragraph shows the class diagram, up to date with the functionality described earlier. It should contain a description of the class diagram, much like the one currently on [the Pathfinding wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding#class-diagram). If more diagrams are or should be made, they can be placed on the wiki under a new, seperate header specifying the type of diagram._
+
 ![](https://i.gyazo.com/c5399a329f9156d5d0ae207fa5999b8a.png)
 
-# Development Log
+## Tests
+
+This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+
+## Development Log
+
+_This is where the development log should go, followed by the Research Conclusion. Note that the order of the development log should be from newest to oldest sprint._
+
+## Sprint 6
+
+### Slice 5
+[Link to slice](https://trello.com/c/NwSp2TAL/23-vs5-setting-up-the-mpu-data-reading-to-the-correct-registers)
+
+This week we worked on calibrating data we receive from the MPU9250 and reading data from the AK8963 module onboard of the MPU9250. We didn't succeed in doing the latter. We can't seem to get it to work, a possible solution would be to use a different extern magnetometer module.
+
+Halfway during the sprint, we heard we had to create a "Path" class. When we created the Vertical Slice, we were not aware we had to do this. We still put it the time to make it, since we think it's an essential part of this module.
+
+For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-ca
+## Sprint 5
+
+### Slice 4
+[Link to slice](https://trello.com/c/xhFVjIc9/27-vs4-refactoring-and-calibrating)
+
+The main thing done this sprint was trying to understand the code that was given to us by the other team. We also had to read up on the MPU-9250 sensor. We get how most of it works now. We will learn more about this sensor as we work with it.
+
+We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
+
+## Sprint 4
+
+### Slice 3
+[Link to slice](https://trello.com/c/S1rU2vir/20-vs3-mpu-calibration)
+
+This slice was about reading and callibrating the data of (almost all) the sensors of the MPU9250. For the magnetometer and accelerometer functions have been added, so they can be callibrated to remove false readings from the sensors. For these sensors, the starting point/position can be saved and used for further navigation. 
+
+There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
 
 ## Sprint 1/2/3
 - Base repository has been created.
@@ -36,45 +105,6 @@ The chosen sensor for the navigation is a MPU9250, which is represented as a cla
 In this slice we have connected the MPU9250 to the arduino, and can read and print the data. All of the sensor data can be requested individually in (X,Y,Z) format.
 
 It is also possible to add and remove locations from a path using uart.
-
-## Sprint 4
-
-### Slice 3
-[Link to slice](https://trello.com/c/S1rU2vir/20-vs3-mpu-calibration)
-
-This slice was about reading and callibrating the data of (almost all) the sensors of the MPU9250. For the magnetometer and accelerometer functions have been added, so they can be callibrated to remove false readings from the sensors. For these sensors, the starting point/position can be saved and used for further navigation. 
-
-There have been functions added that convert the data from each sensor to a value that can be understood/used. The accelerator data is converted to acceleration in m/s2, gyroscope data to rotation in degrees/s and magnetometer in degrees as opposed to the strongest magnetic field (usually North). The part for converting magnometer data has not been completed yet due to issues with getting math.h/cmath to work.
-
-## Sprint 5
-
-### Slice 4
-[Link to slice](https://trello.com/c/xhFVjIc9/27-vs4-refactoring-and-calibrating)
-
-The main thing done this sprint was trying to understand the code that was given to us by the other team. We also had to read up on the MPU-9250 sensor. We get how most of it works now. We will learn more about this sensor as we work with it.
-
-We also created a Coordinate3D class, this is a simple class which contains the X, Y and Z values of a coordinate. This works easier than an array.
-
-## Sprint 6
-
-### Slice 5
-[Link to slice](https://trello.com/c/NwSp2TAL/23-vs5-setting-up-the-mpu-data-reading-to-the-correct-registers)
-
-This week we worked on calibrating data we receive from the MPU9250 and reading data from the AK8963 module onboard of the MPU9250. We didn't succeed in doing the latter. We can't seem to get it to work, a possible solution would be to use a different extern magnetometer module.
-
-Halfway during the sprint, we heard we had to create a "Path" class. When we created the Vertical Slice, we were not aware we had to do this. We still put it the time to make it, since we think it's an essential part of this module.
-
-
-## Pin setup:
-
-As seen in the image under **Required Hardware**;
-
-* Sda: GPIO 20 (sda)
-* Scl: GPIO 21 (scl)
-* Vcc: 3.3 V
-* Gnd: Gnd
-
-For the next slice, which has been created but not yet been reviewed or approved, the callibration will be completed and the first steps for the actual navigation will be made. Current version for the slice can be found [here](https://trello.com/c/NwSp2TAL/23-vs4-ca
 
 # Research Summary
 
