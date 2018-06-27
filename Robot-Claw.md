@@ -32,7 +32,7 @@ As it turns out, the documentation is flawed. The error responses are not what t
 _Note: More research is necessary to fully confirm this flaw_
 
 # Class Diagram
-![](https://imgur.com/a/Qii4OGj.png)
+[[img/class_diagram_robot_claw.jpg]]
 
 # Development Log
 
