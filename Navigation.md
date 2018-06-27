@@ -53,7 +53,7 @@ This subparagraph should describe how and where this extra software should be in
 
 _This paragraph shows the class diagram, up to date with the functionality described earlier. It should contain a description of the class diagram, much like the one currently on [the Pathfinding wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding#class-diagram). If more diagrams are or should be made, they can be placed on the wiki under a new, seperate header specifying the type of diagram._
 
-![](https://i.gyazo.com/c5399a329f9156d5d0ae207fa5999b8a.png)
+[[img/Navigation_Class_Diagram.png]]
 
 ## Tests
 
