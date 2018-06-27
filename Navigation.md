@@ -36,8 +36,8 @@ _This part describes how the hardware should be wired to the microcontroller con
 
 As seen in the image;
 
-* Sda: GPIO 20 (sda)
-* Scl: GPIO 21 (scl)
+* SDA: GPIO 20 (sda)
+* SCL: GPIO 21 (scl)
 * Vcc: 3.3 V
 * Gnd: Gnd
 
