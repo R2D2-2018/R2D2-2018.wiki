@@ -2,11 +2,22 @@ Trello link: https://trello.com/c/udvTGTKz/89-robot-claw
 
 # Module
 ## Description
-A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. 
+A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers are equipped with sensors, which are used to check if an object is grabbed. 
 
 ## Functionalities
-- Open and close on command
-- Detect whether the claw is holding something
+### Target functionality
+
+A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. The 'hand' where the fingers are mounted on can rotate around it's yaw axis to increase efficiency when picking up objects.
+
+### Current functionality
+
+The robot claw is currently capable of the following:
+* Open and close it two fingers.
+* Communicate with the Arduino board using UART.
+* Detect objects of different sizes. 
+* Rotate on its yaw axis and report back the current rotation.
+* Get its current state.
+* Decode Gcode response into an OK or an Error code.
 
 ## Required Hardware
 - uArm Swift Pro
@@ -22,19 +33,32 @@ An extra sensor is added in the claw to detect whether the claw is fully closed.
 - Red wire   -> Arduino D13
 - Black wire -> Arduino GND
 
-## Documentation
-The documentation for the claw is located in the same document as the documentation for the uArm:
-[Documentation](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf) (Please see page 41 for details about the actual commands).
+### Pin Layout Diagram
+<img src="https://i.imgur.com/f15bEMo.png" width="600">
 
-### Flaw in the documentation
-As it turns out, the documentation is flawed. The error responses are not what they should be according ot the documentation. The error codes are listed on page 44, with a description about their meaning. The issue is, that this isn't actually what is returned. The uArm doens't just return codes, it returns error messages. These full statements are much harder to catch and handle, since they are full sentences.
+## Software dependencies
 
-_Note: More research is necessary to fully confirm this flaw_
 
-# Class Diagram
+### Install and user Guide
+
+
+## Class Diagram
 [[img/class_diagram_robot_claw.jpg]]
 
-# Development Log
+## Tests
+
+Because the robot claw module is primarily hardware, we've filmed the tests.
+
+Movement test:
+* [Youtube](https://youtu.be/h1_u9KulZsM)
+
+Object detection test:
+* [Youtube](https://youtu.be/cY-I5xbKZ_Q)
+
+Claw test:
+* [Youtube](https://youtu.be/sOAZoIqqzv0)
+
+## Development Log
 
 ## Sprint 6, team 2 (18-06-18 to 26-06-18)
 In the sixth sprint, the module has been developed to a point where it could be marked as complete.
@@ -81,18 +105,16 @@ We decided to use a Gcode parser. The Uarm uses Gcode commands for the various f
 ## Sprint 1, team 6 (7-5-18 to 13-5-18)
 In the first sprint we built a class architecture. We built three classes, The Claw class, The ClawSensing class and the UARTCommunication class. We are using the uArm Swift Pro. On the uArm it is possible to attach a gripper. The gripper works with UART, therefore we implemented a UART class. For now in this first sprint it's just a mock class with a text output. The Claw sensing is a zero version of the code. The Claw class contains the first couple of functions. These functions are mock functions but can be worked on. For the dedicated UART controller there must be software written to achieve a baudrate of 112500. This is required for the uArm.
 
-Created the initial class architecture
+Created the initial class architecture.
 
 ![](https://i.imgur.com/LDu41Lt.png)
 
-# Concepts
-## Sprint 4 - Improved claw object detection
-To improve the precision of object detection within the claw, a concept was developed. The requirement of the concept is that we are able to detect objects smaller than two centimeters. 
+## Research Conclusion
+Referenced chapters can be found in [this research paper].(https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
 
-![](https://i.imgur.com/dbhsoQU.jpg)
+Since we recommend using the uArm Swift Pro for the robot arm module (Chapter 4.3), the uArm metallic gripper accessory is our recommendation for the robot claw. This gripper can be controlled with G-Codes. An overview of the G-Code commands can be found in the table in chapter 4.4.1 and for the extensive version page 41 of the [quick start guide].(https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf)
 
-The proposed solution is to attach two jumper wires to both sides of the claw to act as a button. If the circuit is closed (the contacts touch each other), we will now that there isn't any (non-conductive) material in the claw and thus no object has been grabbed. If the circuit is open, we are certain that an object has been grabbed.
-Important to note is that the object detection provided by the claw interally will get higher priority. If the internal object detection of the uArm reports that an object has been grabbed, we **always** conclude that the object has been grabbed. Please refer to the table below for more information.
+When trying to detect whether you’re holding an object, we recommend to use piezoelectric sensors. These sensors are cheap, very small/thin and can even detect vibration on their surface so that we can even detect if the object is slipping out of our grasp.
 
 ### States
 
@@ -106,13 +128,3 @@ FALSE -> No object detected
 | TRUE      | FALSE      |   **YES** |
 | FALSE | FALSE      |    **NO** |
 | FALSE | TRUE | **YES** |
-
-### Fritzing sketch
-<img src="https://i.imgur.com/f15bEMo.png" width="600">
-
-# Research Summary
-Referenced chapters can be found in [this research paper.](https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
-
-Since we recommend using the uArm Swift Pro for the robot arm module (Chapter 4.3), the uArm metallic gripper accessory is our recommendation for the robot claw. This gripper can be controlled with G-Codes. An overview of the G-Code commands can be found in the table in chapter 4.4.1 and for the extensive version page 41 of the [quick start guide](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf)
-
-When trying to detect whether you’re holding an object, we recommend to use piezoelectric sensors. These sensors are cheap, very small/thin and can even detect vibration on their surface so that we can even detect if the object is slipping out of our grasp.
