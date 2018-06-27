@@ -56,9 +56,9 @@ wiki link
 
 | Element       | Description   |
 | :-----------: |---------------|
-| ObjectTrajectoryPredictor Class | This class is in the interface that will be used. This class contains an array of ObjectData objects. These objects have samples used to calculate the predictions. |
-| ObjectData Class | This class contains all information for objects of which the next position should be predicted. |
-| Vector3D Class | This class is a datastructure that contains X, Y and Z values of the object. |
+| ObjectTrajectoryPredictor Class | This class is the interface that will be used. This class contains an array of ObjectData objects. These objects have samples used to calculate the predictions. |
+| ObjectData Class | This class contains all information for objects of which the next position should be predicted. It has Set and Get functions to acces the data.|
+| Vector3D Class | This class is a datastructure that contains X, Y and Z values of the object. It has Set and Get functions to acces the data.|
 
 ## Development Log
 
