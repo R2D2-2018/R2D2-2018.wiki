@@ -1,7 +1,3 @@
-
-# i: Preface
-* [some warning text or things to be notices]
-
 # 1: Module Mapping
 
 ## 1.1: Description
@@ -31,10 +27,12 @@ So the robot knows its position in the room, its rotation, and the rotation of i
 * [image which shows the connection of the lidar sensor with the arduino due]
 
 # 5: Software Dependencies
-* [list of software required to be able to run the application]
+* [Development Workflow dependencies](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) 
+* [Build environment dependencies](https://github.com/R2D2-2018/Build-environment)
+* Custom Math library -> Pre-packaged with software
 
 ## 5.1 Install guide
-* [setup in commandos or link to webpage to setup the software with hardware]
+* No additional software required
 
 ## 6: Class diagrams
 Initial Class Diagram:
