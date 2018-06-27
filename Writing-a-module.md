@@ -89,11 +89,11 @@ The following template should be used to document the modules on the wiki.
 
 `## Software dependencies`
 
-`This part describes what extra software (besides the regular build environment) is necessary to use the module, i.e. OpenCV. It should describe how and where this extra software should be installed, and how it should be set up to work with the module.`
+`This part describes what extra software is necessary to use the module, i.e. OpenCV, but should also describe which version of the Build Environment should be used (Arduino, PC, etc.). It should describe how and where this extra software should be installed, and how it should be set up to work with the module.`
 
 `## Class Diagram`
 
-`This paragraph show the class diagram, up to date with the functionality described earlier. It should contain a description of the class diagram, much like the one currently on [the Pathfinding wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding#class-diagram)`
+`This paragraph shows the class diagram, up to date with the functionality described earlier. It should contain a description of the class diagram, much like the one currently on [the Pathfinding wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Pathfinding#class-diagram)`
 
 `## Tests`
 
