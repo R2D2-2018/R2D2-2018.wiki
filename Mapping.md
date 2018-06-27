@@ -27,7 +27,7 @@ So the robot knows its position in the room, its rotation, and the rotation of i
 * Hardware: [TFMini Micro LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
 
 # 4: Pinout diagram
-* Arsalan || Dylan: [image which shows the connection of the lidar sensor with the arduino due]
+![htb1cxkrbnqwbknjszfxq6aplpxao](https://user-images.githubusercontent.com/31725766/41976417-63d3dcba-7a1d-11e8-8cd7-3b72f354abf3.jpg)
 
 # 5: Software Dependencies
 * [Development Workflow dependencies](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) 
@@ -47,25 +47,24 @@ Complete Class Diagram:
 Download link: [drive folder](https://drive.google.com/open?id=1FHsst7wN4EBR5vUG4AsSunOXeoOZVOpN)
 
 # 7: Tests
-* [ Document to testlog and or image/video proof ]
-
+![test_mpping](https://user-images.githubusercontent.com/31725766/41976351-377c2bf4-7a1d-11e8-997b-a578fbc8cca0.jpg)
 
 # 8: Development Log
-## 8.1: Sprint 1 (scrum team ??)
+## 8.1: Sprint 1 (scrum team 3)
 A lidar class has been added, that is able to read from an arduino pin according to the UART protocol, and construct and return the distance and signal strength data. At its current state however there is no controlled delay between the readings of the pin. This needs to be implemented to match with the sensor's baud rate (see datasheet). This can be done in the function `Lidar::getPin()`.
 There is a limit to the number of attempts to find the frame header (start byte). If there is no such byte found within the specified number of pin readings, an exception should be thrown. In the current implementation, the function `Lidar::waitForStart()` checks this number, and returns normally when the limit is reached. This results into undefined behavior. To avoid that, an exception should be thrown at line 96 in file `src/Lidar/lidar.cpp`. The exception class is not implemented yet.
 **This sprint is not merged, because it contains a (bad) implementation of the UART protocol. This slice needs to be redone using the UART library provided by R2D2.**
 
-## 8.2: Sprint 2 (scrum team ??)
+## 8.2: Sprint 2 (scrum team 3)
 The map class and its helper classes are added. The map class can be used to save the layout of the location (obstacles and walls). This is done by giving it the measured distance, the position and the rotation of the sensor.
 Here is the class diagram of all the classes involved:
 ![img](https://image.ibb.co/g2BrmT/Classdiagram1.png)
 
-## 8.3: Sprint 3 (scrum team ??)
+## 8.3: Sprint 3 (scrum team 3)
 Unfortunately the board could not manage to check the slices in time, so there is no further progress made in terms of coding. However we reached out to the team that is responsible for path finding, and discussed a few things about the used map data types. They use a graph data type for their path finding algorithm to operate on. (This can be found here: https://github.com/R2D2-2018/PATHFINDING/blob/development/src/graph.hpp) We agreed that we will first try to convert the grid map into their format, and if it fails, they will redesign their algorithm to work with a grid.
 One important thing is, that there are limitations to the number of graph nodes that the algorithm can handle without becoming too slow to be usable. So a direct conversion from every grid point to a node is not the way to go. Instead, forming bigger regions by merging neighbor points, and then operate on those regions seems to be a viable solution to overcome efficiency problems.
 
-## 8.4: Sprint 4 (scrum team ??)
+## 8.4: Sprint 4 (scrum team 3)
 In this sprint we worked on the map class, that has been redesigned quite a bit since the last sprint. Now it has almost all its functions fully implemented, and the strange bug with math.h is solved (by using another library instead.) The map function that is responsible for mapping the location from a single point of view, is added, and a dummy implementation of the function that converts the grid map to a graph has been made.
 ![classdg4](https://image.ibb.co/ktLeiJ/Classdiagram1.png)
 
