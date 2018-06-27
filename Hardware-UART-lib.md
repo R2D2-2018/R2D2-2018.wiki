@@ -234,6 +234,9 @@ UARTLib::MockUART connMock(115200, UARTLib::UARTController::ONE);
 ```
 
 ## Development Log
+#### Module finish
+Updated wiki article style as described by [the format](https://github.com/R2D2-2018/R2D2-2018/wiki/Writing-a-module#module-documentation). Improved code example, made pin layout diagram
+
 #### Sprint 6
 Fixed issues with unit testing capabilities. Including ```uart_connection``` within the testing environment ended up with a error like: ```Usart not defined```. In this sprint, I've addressed this issue. I've refactored the codebase, see the [latest class diagram]().
 
