@@ -69,6 +69,7 @@ The following template should be used to document the modules on the wiki.
 `This part describes the goal of the module, briefly describing what it should be capable of. It mentions what hardware and software is necessary for implementing the module.`
 
 `## Functionality`
+
 `### Target functionality`
 
 `This part describes what the module should be capable of when completely finished. This should contain all function calls as described in the 'Should do' of the Vertical Slices.`
