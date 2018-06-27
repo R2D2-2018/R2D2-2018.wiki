@@ -4,6 +4,15 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 ## Description
 This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelsize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module.
 
+## Functionalities
+* Move in a direction (forward or backward) for a distance in cm.
+* Adjust smoothing factor
+* Adjust speed
+* Rotate the platform for a certain degrees.
+
+## Required Hardware
+(Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
+
 ### Motor controller submodule
 The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
 When you pull the repository, you can pull the submodule by executing the following command: `git submodule update --init --recursive`  
@@ -20,16 +29,7 @@ This is a dual H-bridge motor controller chip that is simple to use yet very pow
 
 To setup the Qik 2S12V10, you can hook up any DC power source to the + and - pins. Then you hook up the two pins of each motor to M0 and M1 pins. (You might need to flip two wires if a motor turns in the opposite direction you want)  
 The communication of the chip goes via a serial connection, for which you have to use the tx and rx pins on your chip and your arduino. Make sure the tx goes into the rx and vice versa.  
-To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);`
-
-## Functionalities
-* Move in a direction (forward or backward) for a distance in cm.
-* Adjust smoothing factor
-* Adjust speed
-* Rotate the platform for a certain degrees.
-
-## Required Hardware
-(Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
+To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);
 
 ## Hardware schematic
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
