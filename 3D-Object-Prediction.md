@@ -1,35 +1,16 @@
 Trello link: https://trello.com/c/CnsA2H3C/80-3d-object-positional-prediction
 
-# Description
-This module is used to predict the next position of an object in 3D space based on a sample history. It should be possible to predict positions of multiple objects with a single interface, by addressing them with an ObjectId. The calculations should also be done using the unscented kalman filter.
+## Description
+This module is being used to predict the next position of a moving object in a 3D space. Based on an object’s moving history, this module can calculate its next position. The algorithm used to do this is the `unscented Kalman filter`.  
 
-## Does
-This module can calculate the position for multiple objects travelling in a straight line and store that data.
+## Functionality
 
-## Should do
-This module is used to predict the next position of an object in 3D space based on a sample history. It should be possible to predict positions of multiple objects with a single interface, by addressing them with an ObjectId. The calculations should also be done using the unscented kalman filter.
+### Target functionality
+This module will be used to predict the next position of an object in a 3D space based on sample history. A single interface of this module should be able to identify multiple object and predict their positions. The calculated data can be stored locally.
 
-## Current functions
-```
-addSample(samplePos: Vector3D, objectId: int, timeDelayMs: int): void
-```
-Add a sample to the sample list of an object. More samples will be saved.
-Object id can be inserted
+### Current functionality
+This module is currently able to calculate the position for multiple objects travelling in a straight or a curved line. Objects can also be removed based on their ObjectID.
 
-```
-predictPosition(objectId: int, timeMs: int): Vector3D
-```
-Calculate the position where an object will be after a certain amount of milliseconds.
-
-```
-getSpeed(objectId : int) Vector3D
-```
-This method will return the latest speed for the given objectId
-
-```
-clearSamples(objectID int): void
-```
-After this slice this method be a dummy and do nothing yet.
 
 ## Required Hardware
 - Arduino due
