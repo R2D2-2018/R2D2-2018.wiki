@@ -7,13 +7,13 @@ This module is being used to predict the next position of a moving object in a 3
 ### Target functionality
 This module will be used to predict the next position of an object in a 3D space based on sample history. A single interface of this module should be able to identify multiple object and predict their positions. The calculated data can be stored locally.
 
-addObject(objectID int, objectWeight int): void
+- addObject(objectID int, objectWeight int): void
 This method can store a new object with it's weight.
 
-deleteObject(objectID int): void
+- deleteObject(objectID int): void
 This method can delete a stored object based on its objectID.
 
-retrieveObjects(): struct
+- retrieveObjects(): struct
 This method returns the struct of objects.
 
 ### Current functionality
