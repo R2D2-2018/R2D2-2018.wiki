@@ -1,25 +1,144 @@
 Trello link: https://trello.com/c/ZH084nOr/94-live-video-feed-transmitter-and-receiver-module
 
-# Module
 ## Description
 The live video feed module is a cross-platform module used for the transmission and reception of live video data. This module uses the output image of any camera, encodes this image into a bitstream and transmits the bitstream to an external device. Once the bitstream arrives at the external device, the data will be decoded and displayed.
 
-Suggestions:
-- H.264 for the encoding and decoding of image frames. A very common codec capable of reducing the size of the video feed data by up to 50%.
-- Sockets with UDP multicast for the transmission and reception of the live video feed. Using UDP multicast enables transmission to multiple devices simultaneously.
-
-## Functionalities
+No hardware needed for this module. No special software expect for the standard build environment not needed.
+## Functionality
+Functionalities:  
 - Encoding of the output image of any camera into a bitstream.
 - Live transmission of a bitstream.
 - Live reception of a bitstream.
 - Decoding of a bitstream back into an image.
 - Display of the live video feed.
 
-## Required Hardware
-None
+### Suggestions:
+- H.264 for the encoding and decoding of image frames. A very common codec capable of reducing the size of the video feed data by up to 50%.
+- Sockets with UDP multicast for the transmission and reception of the live video feed. Using UDP multicast enables transmission to multiple devices simultaneously.
 
-# Development Log
-## Sprint 6
+
+### Target functionality
+This module should take a video signal, encodes it, sends it, receives it, decodes it and then shows it on a different device.
+Commands:
+
+```Socket::Socket(domain: const int, type: const int, protocol: const int)```
+Constructor for making a socket.
+
+```Socket::attach(port: const int): void```
+Function to bind a port number to a socket.
+
+```Socket::attach(address: string, port: const int): void```
+Function to bind a port number and destination ip address.
+
+```Socket::send(data: const char): void```
+Function to send a data array over a UDP socket.
+
+```Socket::receive(data: char, max_size: size_t): int```
+Function to receive incoming data and write it in an array.
+
+```Socket::terminate(): void```
+Terminate an active socket.
+
+```Socket::~Socket(): void```
+Terminate an active socket and destruct the object.
+
+```UDP::UDP(port: const int): void```
+Construct an UDP socket.
+
+```UDP::UDP(address: string, port: const int): void```
+Construct an UDP socket for a client.
+
+```UDP::getPort(): int```
+Get the configured port number.
+
+```UDP::getAddress(): string```
+Get the configured ip address.
+
+```UDP::close(): void```
+Close an active socket.
+
+```UDPClient::UDPClient(address: const string port: const int): void```
+Construction of an UDP client.
+
+```UDPClient::send(data: const char): void```
+Function to send a data array over a UDP socket.
+
+```UDPServer::UDPServer(port: const int): void```
+Construction of an UDP server.
+
+```UDPServer::receive(data: char, max_size: size_t): int```
+Function to receive incoming data and write it in an array.
+
+```encode(imageBuffer: ImageBuffer): bitstream```
+Encodes an image.
+
+```decode(encodedImage: bitstream): image```
+Decodes a bitstream to a image.
+
+```display(imageBuffer: ImageBuffer): void```
+Displays a video stream.
+
+### Current functionality
+Everything network related should be working on a Windows and Linux system.
+
+```Socket::Socket(domain: const int, type: const int, protocol: const int)```
+Constructor for making a socket. (stub)
+
+```Socket::attach(port: const int): void```
+Function to bind a port number to a socket. (stub)
+
+```Socket::attach(address: string, port: const int): void```
+Function to bind a port number and destination ip address. (stub)
+
+```Socket::send(data: const char): void```
+Function to send a data array over a UDP socket. (stub)
+
+```Socket::receive(data: char, max_size: size_t): int```
+Function to receive incoming data and write it in an array. (stub)
+
+```Socket::terminate(): void```
+To terminate an active socket. (stub)
+
+```Socket::~Socket(): void```
+To terminate an active socket and destruct the object. (stub)
+
+```UDP::UDP(port: const int): void```
+Construction of an UDP socket. (stub)
+
+```UDP::UDP(address: string, port: const int): void```
+Construction of an UDP socket for a client. (stub)
+
+```UDP::getPort(): int```
+To get the configured port number. (stub)
+
+```UDP::getAddress(): string```
+To get the configured ip address. (stub)
+
+```UDP::close(): void```
+to close an active socket. (stub)
+
+```UDPClient::UDPClient(address: const string port: const int): void```
+Construction of an UDP client. (stub)
+
+```UDPClient::send(data: const char): void```
+Function to send a data array over a UDP socket. (stub)
+
+```UDPServer::UDPServer(port: const int): void```
+Construction of an UDP server. (stub)
+
+```UDPServer::receive(data: char, max_size: size_t): int```
+Function to receive incoming data and write it in an array. (stub)
+
+## Required Harddware
+No specific hardware is needed for this module.
+
+## Software dependencies
+The PC version of the standard build environment should be enough to run this module.
+
+## Class Diagram
+
+## Development Log
+### Sprint 6
 A lot has happened this sprint. The entire UDP implementation has been added. The code runs on both, Linux and Windows systems. First things first. The class diagram has been updated. The UDPServer and UDPClient had a lot of things in common so they now inherit most of their functions form the UDP superclass. As mentioned in sprint five the module has been split into two parts. As such the class diagram also has been split into two packages which can be seen below.
 ![](http://vandersluisonline.com/1/Networking.png)
 
@@ -31,10 +150,10 @@ There have been several problems on the way to implementing cross platform socke
 
 An other problem that took way to much time to solve was an "definition doesn't define anything" error in one of the files included from winsock2.h. Turns out winsock2.h used the same header defines as our socket.h. The header has been renamed and now it compiles without problems.
 
-## Sprint 5
+### Sprint 5
 This sprint was more of a information gathering sprint. There was a lot of talking with the previous owner because there was a lot of confusion. After these meetings it became clear what the real purpose of this module is. Get an image, encode the image and send it over a UDP socket. Then decode the image again and show is on a screen. The module has been split into two separate parts. There is a networking part and a codec part. After some research it became clear the class diagram wasn't really optimal. The first priority will be creating an UDP network between a client and a server. Because this module run on both, a Linux operating system and a Windows operating system it will be necessary to research how to use sockets on both systems. 
 
-## Sprint 4
+### Sprint 4
 *Due to the problems with this module, slice 1 started in sprint 4.
 
 After the meeting with the board on Monday, we started updating the documentation of this module.
@@ -47,7 +166,7 @@ We've updated the description of the Wiki and Trello card, created the first sli
 
 The class diagram and the idea behind it can also be found [here](https://trello.com/c/pZk8NYM2).
 
-## Sprint 3
+### Sprint 3
 
 This sprint, we've met up with the teams who are working on the camera and object recognition modules. We've also researched the H.264 codec and live video streaming communication methods. The link to the sources can be found [here](https://drive.google.com/drive/folders/1sF20J_wnrPw6LLUvygpEjxjOaRXSXyPb?usp=sharing). 
 
@@ -55,14 +174,14 @@ We met up to talk about the compatibility between our modules. This was deemed n
 
 After the contact with the board, we've also decided to have a meeting to discuss the functionality and goal of the LVF module.
 
-## Sprint 2
+### Sprint 2
 
 Not much has been done this sprint due to problems with the build environment and the confusing description of this module. During this sprint we've done more research on live video streaming techniques and implementations and we've discussed problems with the module and its description. 
 
 We've also decided that base64 is rather ineffective for live video streaming due to the way the codec works. After doing some research on video streaming codecs we've decided to go for H.264. OpenCV can be used to implement this codec, although changes have to be made because OpenCV does not support live video streaming.
 
 
-## Sprint 1
+### Sprint 1
 
 We've created the repository and started working on a base64 class. This class is used for encoding and decoding with the base64 codec. The class also has support for padding, this can be turned on or off in the settings. The way base64 works is by turning 3 bytes into 4. Below is an example of encoding the string "Man". Binary value of 6 bits is compared to the base64 LUT which contains the encoded chars.
 
