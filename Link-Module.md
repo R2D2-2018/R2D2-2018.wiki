@@ -45,10 +45,6 @@ In order for the slave to know whether to use the last broadcasted address, a pi
 This is the configuring unit for the link module. Since the link module cannot tell slaves with colliding addresses what address to use, the technician is required to do this. The role of the technician can also be done by a machine in mass production environments.
 
 # Development Log
-
-## Sprint 1
-In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
-
 ## Sprint 6
 ### I2C Hwlib Limitation
 During development of the proof of concept developed by Julian it was found out that the hwlib used by R2D2 developed by W. van Ooijen does not support I2C as a slave. This means it is not directly possible for the link module to use I2C as the communications protocol.
@@ -59,6 +55,9 @@ For now, UART will be used to communicate between the master and slaves. The lin
 
 ### RSC
 Wrote a detailed explanation about RSC and how it should function. It can be read under heading "RSC - R2D2 Simple Config"
+
+## Sprint 1
+In sprint 1 we research the best way for the link modules to communicate with different other modules. The platform on which we build the link module should be specified and also how the other modules should be formed to achieve a platform where robots for a specific task can be created whit in a very short period of time.
 
 # Research Summary
 
