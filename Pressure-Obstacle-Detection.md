@@ -42,21 +42,12 @@ The module has some overlap with the Distance module because the HC-SR04 Ultraso
 
 # Development Log
 
-## Sprint 1+2
+## Sprint 5
+* Vertical slice (https://trello.com/c/UpB1QBFo/28-vs3-flexsensor-4)
 
-* Vertical Slice: [Trello](https://trello.com/c/6cAb7BBT)
-
-Due to some technical issues the development of code on this module started late in the first sprint. Because of having the same scrum team and developer, sprint 1 and 2 will be documented in one section.
-
-During this time a class structure has been created for the Pressure and Distance sensors, as well as a warning signal functionality. The class features functions that return the sensor values and the warning function state, and set the warning function's edge value for distance-to-obstacle warnings. The pressure sensor is working. The hardware is present and works fluently with the software.
-
-## Sprint 3
-
-* Vertical Slice: [Trello](https://trello.com/c/iRs98uCv)
-
-In this sprint, the distance sensor interface was created. The module is able to measure the distance to the nearest obstacle. The distance is returned a an integer by the function. So far, this is printed on the serial bus.
-
-Unfortunately, technical issues prevented Catch tests to be written. There needed to be a way to simulate hardware (pin_in, pin_out) which was existent but not working properly. Thus, the vertical slice could not be delivered yet.
+- Flex Sensor class has been added. 
+- Distance Sensor class has been added.
+- Obstacle Detection class has been added.
 
 ## Sprint 4
 
@@ -72,15 +63,23 @@ In main.cpp a simple demo is written. An instance of SensorInterface is made wit
 
 Now the hardware and software is working internally, the module only needs to be soldered together and a data communication feature must be added to link this module to other modules.
 
-## Sprint 5
-* Vertical slice (https://trello.com/c/UpB1QBFo/28-vs3-flexsensor-4)
+## Sprint 3
 
-- Flex Sensor class has been added. 
-- Distance Sensor class has been added.
-- Obstacle Detection class has been added.
+* Vertical Slice: [Trello](https://trello.com/c/iRs98uCv)
+
+In this sprint, the distance sensor interface was created. The module is able to measure the distance to the nearest obstacle. The distance is returned a an integer by the function. So far, this is printed on the serial bus.
+
+Unfortunately, technical issues prevented Catch tests to be written. There needed to be a way to simulate hardware (pin_in, pin_out) which was existent but not working properly. Thus, the vertical slice could not be delivered yet.
+
+## Sprint 1+2
+
+* Vertical Slice: [Trello](https://trello.com/c/6cAb7BBT)
+
+Due to some technical issues the development of code on this module started late in the first sprint. Because of having the same scrum team and developer, sprint 1 and 2 will be documented in one section.
+
+During this time a class structure has been created for the Pressure and Distance sensors, as well as a warning signal functionality. The class features functions that return the sensor values and the warning function state, and set the warning function's edge value for distance-to-obstacle warnings. The pressure sensor is working. The hardware is present and works fluently with the software.
 
 
-..
 
 # Research Summary
 For the Pressure/Obstacle Detection module we researched what the most common methods of application were for electronic/robotic solutions. From that research we conclude the following advice:
