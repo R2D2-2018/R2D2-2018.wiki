@@ -168,7 +168,7 @@ char someInput;
     }
 ```
 
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg)
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more,](https://youtu.be/iQa-_OEz_hg) but it only shows the X-axis. However, since the X-axis already did not provide accurate results, it was unnecessary to test the other axes.
 From this footage can be concluded that currently this module won't accurately read static rotation from the gyroscope.
 
 ### Accelerometer tests
