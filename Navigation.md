@@ -133,7 +133,7 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 _This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation) For logic tests, code snippets and links to Travis logs should be enough._
 
-# Gyroscope tests
+### Gyroscope tests
 
 [[img/Navigation_Gyroscope.png]]
 
@@ -153,7 +153,7 @@ char someInput;
     }
 ```
 
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg)
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg) As such, I can only conclude that the gyroscope does not work as intended.
 
 ## Development Log
 
