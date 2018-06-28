@@ -26,7 +26,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
 
 ## Description
-This module uses the HC-06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The HC-06 is slave only and can't find or connect to other devices, but this is possible with the HC05 module, which can be master.
+This module uses the HC-06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The HC-06 is slave only and can't find or connect to other devices, but this is possible with the HC 05 module, which can be master.
 
 Both the HC-06 and the HC-05 have settings that can be changed via the Arduino, which is already implemented.
 All communication between the HC-06 and the Arduino uses [Wiebe's UART_LIB](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib).
@@ -51,8 +51,8 @@ Output:
 TODO (Willem)
 
 ## Required Hardware
-- HC06 (Owned by Laurens, currently in possession of team 4)
-- HC05 (Owned by Max)
+- HC-06 (Owned by Laurens, currently in possession of team 4)
+- H-C05 (Owned by Max)
 - Arduino Due
 
 ## Pin Layout Diagram
@@ -74,14 +74,14 @@ Then, follow these instructions:
 - Execute ```git pull``` and ```git submodule update --init``` within the build environment.
 - Clone the repository by executing ```git clone git@github.com:R2D2-2018/BLUETOOTH.git``` within the ```modules``` folder. 
 - Finally, run ```python3 bmptk++.py generate```.
-- Make sure you've connected the HC05 and HC06 in the fashion described within the [pin layout diagram](#pin-layout-diagram) section.
+- Make sure you've connected the HC-05 and HC-06 in the fashion described within the [pin layout diagram](#pin-layout-diagram) section.
 - You are ready to go!
 
 ### User Guide
 
 #### Example Code
 
-In the following example, the HC06 will act as a master listening for a slave. When a slave is connected using the correct pincode, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
+In the following example, the HC-06 will act as a master listening for a slave. When a slave is connected using the correct pincode, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
 
 While a slave device is connected, and there is data available (```connection.available()```) we will print out all available data packets. In our case, the size of a single data packet is **60 bytes**.
 
@@ -137,7 +137,7 @@ TODO
 
 ## Development Log
 ### Sprint 6 (team 4):
-This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
+This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC-05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
 Besides the new hardware all the backlog items of last sprint and the newly added where finished thus the module also finished all the functionality in the should do on the Trello board (the new class diagram has been added to the current state).
 Because there was some extra time we (team 4) made a demo program for connection the Bluetooth module with an other module via UART. In the [demo code](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) found on its own branch (this should not be merged) the Bluetooth module is used to control the moving platform via (for example) a mobile phone.
 
@@ -146,8 +146,8 @@ HC-05
 
 
 ### Sprint 5 (team 4):
-This sprint the connection with the HC06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
-The HC06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
+This sprint the connection with the HC-06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
+The HC-06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
 [[img/ClassDiagramBluetooth.png]]
 
 ### Sprint 4:
