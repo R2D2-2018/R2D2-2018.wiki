@@ -63,26 +63,33 @@ Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian bas
 
 ## Development Log
 
-## Sprint 1, team 6 (7-5-18 to 13-5-18)
-First of all, in order for the module to better fit in line with current vision techniques as described in the object recognition research paper, we decided to rewrite the module description. The reasoning for which can be found in the [comment section below](https://trello.com/c/McHxLivF/67-object-recognition#comment-5af1a8ed69fe586901ecc989).
+## Sprint 6, team 2 (18-06-18 till 25-06-18)
+The board announced that his sprint will be the last one where we can work on new features.
+We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV. Vertical slice 7 was completed.
+We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
 
-After rewriting the module description, we started working on our backlog Trello board, providing each vertical slice with a proper description, a definition of done & ready and a priority flag. After this was finished, we created an (initial) class diagram and a zero version of the codebase. The class diagram was made using Visual Paradigm (.vpp) and can be downloaded from [here](https://drive.google.com/open?id=1yJngVtzF0uaTVNfDy2VsREUgz8Avzzh7).
+An attempt to install openCV on the Jetson TX2 was made, however, the currently available Jetson is bricked. The decision has been made to make this module work on a linux environment instead. For the next sprint the things that are left to do is to (re-)implement the code to extract the features from a SampleImage and a SourceImage. And the code to compare these two images. Both these things are basic functions that are available in openCV.
 
-Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
+VS8 was completed: the SampleImage dummy class was already completed. A second class called ImageObject was created; a simple dummy class with dummy functions. ImageObject holds SampleImages and an image (also a SampleImage object for simplicity). In the future the image will be compared with the sample images and see if the object(s) in the sample images can be detected in the image. Image can be a single image, or an image feed.
 
-## Sprint 2, team 6 (14-5-18 to 20-5-18)
-We found a problem with implementing OpenCv4Tegra with our current code layout. The nonfree module of normal OpenCV, which contains the SURF and SIFT algorithm, is patented and for this reason these algorithms are not available in OpenCV4Tegra. We did not some research and came across this [webpage](https://elinux.org/Jetson/Installing_OpenCV) which goes in-depth to find a solution to this problem.
-Furthermore, [this](https://www.jetsonhacks.com/2015/06/14/ros-opencv-and-opencv4tegra-on-the-nvidia-jetson-tk1/) is also a good source for information.
+VS9 was completed: the SampleImage could already hold an image, but now it can include a default image from the module directory. SampleImage is extended to enable live video feed compatibility. When the program starts, the user is prompted for an image. First, the user can choose between a default image or a custom file or feed. When the custom option is chosen, the user can either enter the full path to the image on the user's filesystem, or the address of a connected camera (by default '0', when more cameras are connected or the USB settings have changed this can be a value between '1' and '9'). The image is updated from the camera when getImage() is called (which returns the cv::Mat image).
 
-This fix ensured that we did not have to adjust our code layout to be to run OpenCv4Tegra with our existing code. We added a new [feature](https://github.com/R2D2-2018/OBJECT_RECOGNITION/commit/5a8424d688faf5541ffcad4a058fb164c62c0d70) which enables the user to load in an image from a file path and give this input from command prompt, either through executive parameters or inserting the path in command prompt via std::cin/std::cout. 
 
-We also ensured that the next team could easily get the module up and running when setting up OpenCV on their computer by providing an install guide which can be found in the folder:
-"external/libraries/open_cv_install_guide.txt".
+## Sprint 5, team 2 (04-06-18 till 17-06-18)
+In this sprint the module was transferred from team 6 to team 2. Initially we had to review the code. Because of the scale of this module, the code review took up a relative large amount of time. We came to the conclusion that we'd need to "repair" the code, meaning that we have to review every file and rewrite parts where necessary. Because the module's git repository and trello board are much behind and no vertical slice (product) has ever been delivered properly, we suggested starting over in a clean branch while using the old code (found in the most recent feature branch) as reference. We put this in a request ([document](https://docs.google.com/document/d/1QkB4mX2FE5P9gjh-uYmvHx_dWXWaRObBgKOV6nj4sEI/edit?usp=sharing)) which has been submitted to and later approved by the board. The reparation process has been split up in vertical slices (see [module board](https://trello.com/b/wFDaN4Xj/object-recognition)) which will be worked on in the coming sprints.
 
-The extended and reformatted class diagrams can be found [here](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
+## Sprint 4, team 6 (28-05-18 till 03-06-18)
 
-### Sneak peak:
-The current commit in the feature branch contains the basic code which enables the user to detect and compute descriptors and match them into a list. This match list however cannot be visualized (yet).    
+During the fourth sprint we were finally able to fully integrate OpenCV into the build environment. This meant that all scripts now function properly, all includes are correct and Travis correctly downloads, installs and builds OpenCV before building our project. To accomplish this, I (Dylan) have edited the following files:
+* CMakeLists.txt
+* Sources.cmake
+* TestModule.cmake
+* BuildModule.cmake
+* Travis.yml
+In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
+
+We further managed to calculate the [homograph](https://en.wikipedia.org/wiki/Homography_(computer_vision)) matrix of an object by first detecting it and then applying a algorithm to find [this](https://docs.opencv.org/3.4.1/d9/dab/tutorial_homography.html). There were many complications and errors which occurred. If you get an error like "floating-point-exception-core-dump",
+this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times.
 
 ## Sprint 3, team 6 (21-05-18 to 27-05-18)
 When writing the code for the OpenCv HighGui abstraction module, we came across a pitfall. In order to use this HighGui module correctly it is required to take all the resources of the main thread. This is not uncommon for GUI libraries to do, because it is easier to implement. This does how every not neglect the fact that running any code in the library alongside the window, is not possible. OpenCv clearly mentions and recommends to **NOT** run the GUI inside another thread besides the main thread. There also many articles online like [this one](http://answers.opencv.org/question/88461/stdthread-imshow-no-windows-created/) which claim the same. 
@@ -99,32 +106,31 @@ With this temporary solution i managed to extend the capabilities of the library
 
 Furthermore, when trying to properly build the project with CMake, we came across a platitude of difficulties pertaining to the inclusion of OpenCV. I (Dylan) spent the majority of the previous week implementing OpenCV-inclusion properly in CMakeLists.txt, Sources.cmake, BuildModule.cmake and TestModule.cmake. This meant properly including OpenCV as fetched from the $PATH variable and making it compatible with every build environment path theoretically possible. This also meant calling the function target_link_libraries after the creation of both the build executable and the unit test main. As such, the build environment now works properly (save for Travis CLI) using the Cmake files I uploaded to the git, assuming the paths of all inclusions are the same. As for Travis CLI, the entire script requires us to first install the 10+ GB of OpenCV files properly before including them, so in order for me to get this to work properly I will discuss this issue with my team's lead, in hopes of having a properly working travis.yml-file in the repository as soon as possible.
 
-## Sprint 4, team 6 (28-05-18 till 03-06-18)
 
-During the fourth sprint we were finally able to fully integrate OpenCV into the build environment. This meant that all scripts now function properly, all includes are correct and Travis correctly downloads, installs and builds OpenCV before building our project. To accomplish this, I (Dylan) have edited the following files:
-* CMakeLists.txt
-* Sources.cmake
-* TestModule.cmake
-* BuildModule.cmake
-* Travis.yml
-In order to make this work. Copying these files will allow anyone to use OpenCV, assuming it's already installed and linked to in the $PATH-variables. All these files could in theory work with other modules, because no single path has been hardcoded. As such, other developers may utilise any or all of the aforementioned files in their project(s).
+## Sprint 2, team 6 (14-5-18 to 20-5-18)
+We found a problem with implementing OpenCv4Tegra with our current code layout. The nonfree module of normal OpenCV, which contains the SURF and SIFT algorithm, is patented and for this reason these algorithms are not available in OpenCV4Tegra. We did not some research and came across this [webpage](https://elinux.org/Jetson/Installing_OpenCV) which goes in-depth to find a solution to this problem.
+Furthermore, [this](https://www.jetsonhacks.com/2015/06/14/ros-opencv-and-opencv4tegra-on-the-nvidia-jetson-tk1/) is also a good source for information.
 
-We further managed to calculate the [homograph](https://en.wikipedia.org/wiki/Homography_(computer_vision)) matrix of an object by first detecting it and then applying a algorithm to find [this](https://docs.opencv.org/3.4.1/d9/dab/tutorial_homography.html). There were many complications and errors which occurred. If you get an error like "floating-point-exception-core-dump",
-this is because of the frame memory of opencv when using a webcam. just unplug the device and re run the code a couple of times.
+This fix ensured that we did not have to adjust our code layout to be to run OpenCv4Tegra with our existing code. We added a new [feature](https://github.com/R2D2-2018/OBJECT_RECOGNITION/commit/5a8424d688faf5541ffcad4a058fb164c62c0d70) which enables the user to load in an image from a file path and give this input from command prompt, either through executive parameters or inserting the path in command prompt via std::cin/std::cout. 
 
-## Sprint 5, team 2 (04-06-18 till 17-06-18)
-In this sprint the module was transferred from team 6 to team 2. Initially we had to review the code. Because of the scale of this module, the code review took up a relative large amount of time. We came to the conclusion that we'd need to "repair" the code, meaning that we have to review every file and rewrite parts where necessary. Because the module's git repository and trello board are much behind and no vertical slice (product) has ever been delivered properly, we suggested starting over in a clean branch while using the old code (found in the most recent feature branch) as reference. We put this in a request ([document](https://docs.google.com/document/d/1QkB4mX2FE5P9gjh-uYmvHx_dWXWaRObBgKOV6nj4sEI/edit?usp=sharing)) which has been submitted to and later approved by the board. The reparation process has been split up in vertical slices (see [module board](https://trello.com/b/wFDaN4Xj/object-recognition)) which will be worked on in the coming sprints.
+We also ensured that the next team could easily get the module up and running when setting up OpenCV on their computer by providing an install guide which can be found in the folder:
+"external/libraries/open_cv_install_guide.txt".
 
-## Sprint 6, team 2 (18-06-18 till 25-06-18)
-The board announced that his sprint will be the last one where we can work on new features.
-We wrote a shell script which allows Linux users to install opencv and there is a header file called `open_cv.hpp` which can be used to include openCV. Demo code was written in `/src/main.cpp` which allows you to load in an image and the program will display that image in a window using openCV. Vertical slice 7 was completed.
-We started on VS8. A SampleImage class has been made which encapsulates an openCV image. It contains the image, it's path and a variable determining whether that path is valid or not.
+The extended and reformatted class diagrams can be found [here](https://drive.google.com/open?id=1Sl2uBOBCg9x7C39v-X1ua7eZBLY0dZxr) 
 
-An attempt to install openCV on the Jetson TX2 was made, however, the currently available Jetson is bricked. The decision has been made to make this module work on a linux environment instead. For the next sprint the things that are left to do is to (re-)implement the code to extract the features from a SampleImage and a SourceImage. And the code to compare these two images. Both these things are basic functions that are available in openCV.
+### Sneak peak:
+The current commit in the feature branch contains the basic code which enables the user to detect and compute descriptors and match them into a list. This match list however cannot be visualized (yet).    
 
-VS8 was completed: the SampleImage dummy class was already completed. A second class called ImageObject was created; a simple dummy class with dummy functions. ImageObject holds SampleImages and an image (also a SampleImage object for simplicity). In the future the image will be compared with the sample images and see if the object(s) in the sample images can be detected in the image. Image can be a single image, or an image feed.
 
-VS9 was completed: the SampleImage could already hold an image, but now it can include a default image from the module directory. SampleImage is extended to enable live video feed compatibility. When the program starts, the user is prompted for an image. First, the user can choose between a default image or a custom file or feed. When the custom option is chosen, the user can either enter the full path to the image on the user's filesystem, or the address of a connected camera (by default '0', when more cameras are connected or the USB settings have changed this can be a value between '1' and '9'). The image is updated from the camera when getImage() is called (which returns the cv::Mat image).
+
+## Sprint 1, team 6 (7-5-18 to 13-5-18)
+First of all, in order for the module to better fit in line with current vision techniques as described in the object recognition research paper, we decided to rewrite the module description. The reasoning for which can be found in the [comment section below](https://trello.com/c/McHxLivF/67-object-recognition#comment-5af1a8ed69fe586901ecc989).
+
+After rewriting the module description, we started working on our backlog Trello board, providing each vertical slice with a proper description, a definition of done & ready and a priority flag. After this was finished, we created an (initial) class diagram and a zero version of the codebase. The class diagram was made using Visual Paradigm (.vpp) and can be downloaded from [here](https://drive.google.com/open?id=1yJngVtzF0uaTVNfDy2VsREUgz8Avzzh7).
+
+Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
+
+
 
 Class diagram:
 ![](https://i.imgur.com/j5QXiUS.png)
