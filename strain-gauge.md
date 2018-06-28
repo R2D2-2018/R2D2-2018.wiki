@@ -4,10 +4,6 @@ Trello board: https://trello.com/c/e1gj2jSa/72-strain-gauge
 This module measures strain. It provides an interface for a flex sensor to detect bending. The module is designed so that other strain gauges / sensors can easily be added. It calculates the amount of resistance and it can calculate this into the amount degrees bent from a set 0-point. Also, it supports a calibration function so the 0-point can be set to derive the amount of bending from.
 
 ## Functionalities
-
-### Target functionality
-
-### Current functionality
 `getResistance() : int`<br>
 Returns resistance calculated from measured voltage and current.
 
@@ -44,7 +40,9 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 [[img/strain_gauge_unit_tests.png]]
 
 ### Monkey tests
-TODO:
+Due to the previous teams not having recordings of the working module, and our team not having the correct hardware for the setup (public transport where on strike during this review so we could not get the missing hardware) no working monkey test could be added to the wiki.
+However in the sprint review of 18-06-2018 a working demo was given.
+The previous team guarantees 
 
 # Development Log
 
@@ -53,8 +51,7 @@ The last vertical slice was delivered in the previous sprint, meaning we haven't
 
 ## Sprint 5
 In this sprint we decided to use a flex sensor instead of the not-arriving strain gauge. The StrainGauge class has been rebuilt a bit to mostly measure resistance and calibrating to a resistance 0 point. A FlexSensor class is inherited by the StrainGauge class and features a getAngle function. Using the measured resistance and mapping it to degrees, the angle of the flex sensor can be measured.
-
-![Class Diagram](https://i.imgur.com/Riwi3y1.png)
+[[img/strain_gauge_class_diagram_sprint_5.png]]
 
 ## Sprint 4
 In this sprint, a calibration function should have been implemented, however, the required hardware for this module has not yet arrived, so it was unfortunately impossible to do that. A small start was been made though, but that code is not yet complete.
@@ -63,14 +60,13 @@ What was added is the getDeltaResistance() function, which returns the resistanc
 ## Sprint 3
 It is now possible to measure the voltage a strain gauge, which can then be used to calculate the resistance and therefore the strain. The structure of the class has changed quite a bit, and can be found below.
 Most functions work properly, only the calibrate() function is still empty.
-
-![Strain gauge class diagram](https://i.imgur.com/wlf2yqA.png)
+[[img/strain_gauge_class_diagram_sprint_3.png]]
 
 ## Sprint 1/2
 A strain gauge class has been set up, containing five functions: readSensor(), filterReadings(), convertVoltagetoResistance(int voltage), convertResistanceToX(int resistance).
 These functions currently do little to nothing, but they contain a general description of their supposed workings. The convert functions also currently take a parameter, but these will most likely become member variables. Functions like readSensor() and filterReadings also may become private, they would only be run internally.
 This is the current class diagram:
-![Strain gauge class diagram](https://i.imgur.com/mJrNkzN.png)
+[[img/strain_gauge_class_diagram_sprint_1.png]]
 
 ## Research Summary
 By default, a Strain Gauge with a temperature sensor in the very near distance from it for the best results. If the measurement needs to calculate very light strain or an Analog to digital converter is not available, the Vibrating wire is the good alternative. For long distances measurement or if there’s too much electromagnetic influences. The Fiber Bragg Grating will be the best pick. Only in strange applications Mercury-in-rubber. In general a Strain Gauge without a temperature sensor will be fine for fast changes. A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project.  
