@@ -75,7 +75,7 @@ An extra sensor is added in the claw to detect whether the claw is fully closed.
 - Black wire -> Arduino GND
 
 ### Pin Layout Diagram
-<img src="https://i.imgur.com/f15bEMo.png" width="600">
+[[img/robot_claw_pin_layout.png]]
 
 ## Software dependencies
 This module doesn't have any software dependencies outside of the R2D2 build environment.
