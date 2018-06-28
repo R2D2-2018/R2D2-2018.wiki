@@ -176,7 +176,7 @@ Based off of this class diagram, we have made a zero version of the codebase in 
 
 
 Class diagram:
-![](https://i.imgur.com/j5QXiUS.png)
+![Object Recognition Class Diagram](img/object-recognition-class-diagram.png)
 
 # Research Summary
 ### Method
