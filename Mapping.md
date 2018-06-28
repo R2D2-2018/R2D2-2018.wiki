@@ -25,7 +25,7 @@ A robot running this module will map its surroundings by moving about and rotati
 * Dylan: [set of functions with their description which are used to communicate with another module or are important to know]
 
 # 3: Required Hardware
-* Hardware: [TFMini Micro LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
+* Hardware: [TFMini LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
 
 # 4: Pinout diagram
 ![htb1cxkrbnqwbknjszfxq6aplpxao](https://user-images.githubusercontent.com/31725766/41976417-63d3dcba-7a1d-11e8-8cd7-3b72f354abf3.jpg)
