@@ -4,9 +4,10 @@ Trello (Project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detec
 
 Github: https://github.com/R2D2-2018/OBSTACLE_DETECTION
 
-# Module
-## Description
+# Description
 This module enables detecting obstacles in the near range of the system. Obstacles should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are no parts of this module.
+
+The module has some overlap with the Distance module because the HC-SR04 Ultrasonic Distance sensor is also integrated in that module. This was badly announced and implemented much later than in this module, however it might be more fitting for the Distance module. Currently, both implementations will continue to exist, but later in the project when linking the modules one implementation might change to working with the Distance module's functions.
 
 **Input**
 * Distance in cm to nearest obstacle for warning to be set (integer)
@@ -16,24 +17,28 @@ This module enables detecting obstacles in the near range of the system. Obstacl
 * Distance to nearest obstacle in cm (integer)
 * Pressure sensor state (boolean)
 
-## Functionalities
+# Functionalities
+## Target
+
+## Current
 * Detect objects touching the system (pressure)
 * Detect objects within a short range of the system, and the distance to these objects
 * Send out a warning signal when an object is too close to or touching the system
-## Required Hardware
+
+# Required Hardware
 * Ultrasonic Distance Sensor: HC-SRO4 (Owned by Wouter)
 * Pressure Sensor: Flex Sensor 2.2" (Owned by Wouter)
 
-## Pin layout diagram
+# Pin layout diagram
 The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a pressure sensor (Flex Sensor 2.2").
 ![pinout](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/471127abcb188e6b3c71024d405eef11/Pinout.png)
+
+# Software Dependencies
 
 # Class Diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/a29fc7c09d3b732b53cf4935870663b4/Classdiagram2.png)
 
-# Module Overlap
-
-The module has some overlap with the Distance module because the HC-SR04 Ultrasonic Distance sensor is also integrated in that module. This was badly announced and implemented much later than in this module, however it might be more fitting for the Distance module. Currently, both implementations will continue to exist, but later in the project when linking the modules one implementation might change to working with the Distance module's functions.
+# Tests
 
 # Development Log
 
