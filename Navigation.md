@@ -131,9 +131,11 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 ## Tests
 
-_This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough._
+_This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation) For logic tests, code snippets and links to Travis logs should be enough._
 
 # Gyroscope tests
+
+[[img/Navigation_Gyroscope.png]]
 
 With the gyroscope set up in a clamp, as can be seen in the image above, in order to prevent it from moving and test static rotation, the following code was run in order to read out the results of static rotation in comparison to the calibrated values:
 
@@ -150,6 +152,8 @@ char someInput;
         hwlib::cout << " Z: " << (temp.getZ() - sensor.getGyroscopeValues().getZ()) << "/degrees" << hwlib::endl;
     }
 ```
+
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg)
 
 ## Development Log
 
