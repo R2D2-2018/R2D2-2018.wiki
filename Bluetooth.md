@@ -6,6 +6,8 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
     - [Functionality](#functionality)
     - [Required Hardware](#required-hardware)
     - [Pin Layout Diagram](#pin-layout-diagram)
+        - [HC-05](#hc-05)
+        - [HC-06](#hc-06)
     - [Software dependencies](#software-dependencies)
     - [Install and User Guide](#install-and-user-guide)
         - [Installation](#installation)
@@ -54,15 +56,26 @@ TODO
 - Arduino Due
 
 ## Pin Layout Diagram
-TODO
+### HC-05
+![](img/fritzing-HC05.png)
+
+### HC-06
+![](img/fritzing-HC06.png)
 
 ## Software dependencies
-TODO
+- The software required for the [BMPTK++ build environment](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow#bmptk).
+- The [UART_LIB](https://github.com/R2D2-2018/UART_LIB)
 
 ## Install and User Guide
 
 ### Installation
-TODO
+Make sure your build environment is up to date.
+Then, follow these instructions:
+- Execute ```git pull``` and ```git submodule update --init``` within the build environment.
+- Clone the repository by executing ```git clone git@github.com:R2D2-2018/BLUETOOTH.git``` within the ```modules``` folder. 
+- Finally, run ```python3 bmptk++.py generate```.
+
+You are ready to go!
 
 ### User Guide
 
@@ -70,7 +83,7 @@ TODO
 TODO
 
 ## Class Diagram
-[[img/ClassDiagramBluetooth2.png]]
+![](img/ClassDiagramBluetooth2.png)
 
 ## Tests
 TODO
@@ -84,11 +97,6 @@ Because there was some extra time we (team 4) made a demo program for connection
 HC-05
 ![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/3e089c7bcdcf59a6d1c36c1ddae59e26/fotokabels.jpeg)
 
-HC-05
-![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/245a81b13283bb89b4f890d56d67f094/Untitled_Sketch_2_bb.png)
-
-HC-06
-![](https://trello-attachments.s3.amazonaws.com/5af15ae0e0072f59594785d4/5b2cd69ddeb444cd562c8286/801cd21e32d3344e92ed9ced87592361/HC06.png)
 
 ### Sprint 5 (team 4):
 This sprint the connection with the HC06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
