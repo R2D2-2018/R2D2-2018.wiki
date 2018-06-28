@@ -176,8 +176,8 @@ char someInput;
     }
 ```
 
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more,](https://youtu.be/iQa-_OEz_hg) but it only shows the X-axis. However, since the X-axis already did not provide accurate results, it was unnecessary to test the other axes.
-From this footage can be concluded that currently this module won't accurately read static rotation from the gyroscope.
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more,](https://youtu.be/iQa-_OEz_hg) but it only shows the X-axis. However, since the X-axis already did not provide accurate results, it was unnecessary to test the other axes.<br>
+From this footage can be concluded that currently this module will not accurately read static rotation from the gyroscope.
 
 ### Accelerometer tests
 
@@ -192,7 +192,7 @@ For the static force of acceleration, we will demonstrate measuring gravity with
 
 With the module at rest in a position as level as I could possibly get it, it is clearly visible that a static force is measured at approximately -100m/s/100, or 1m/s on the Z-axis. When the module gets rotated, we can note that the static force exerted upon the module gets shifted to the other axes as well. 
 
-I would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s.
+We would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s. This might be a slight error in calculation with a slight accuracy error, though.
 
 #### Accelerometer test 2 - Dynamic force of acceleration
 
