@@ -34,7 +34,7 @@ Connect the 47K ohm resistor as pull-down between the ADC pin and ground.
 This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
-[[img/strain_gauge_current_class_diagram.png]]
+[[img/strain_gauge_class_diagram_sprint_5.png]]
 
 ## Tests
 
