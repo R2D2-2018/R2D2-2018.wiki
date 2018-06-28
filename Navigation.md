@@ -133,6 +133,10 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 _This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation) For logic tests, code snippets and links to Travis logs should be enough._
 
+### Magnetometer tests
+
+The last developing team for this module could not get the magnetometer to work, so there are no tests documenting its functionality.
+
 ### Gyroscope tests
 
 [[img/Navigation_Gyroscope.png]]
@@ -140,9 +144,14 @@ _This paragraph showcases all tests that prove that the current fuctionality wor
 With the gyroscope set up in a clamp, as can be seen in the image above, in order to prevent it from moving and test static rotation, the following code was run in order to read out the results of static rotation in comparison to the calibrated values:
 
 ```
+MPU9250Interface sensor(scl, sda, address);
+
+sensor.calibrate();
+
 Coordinate3D temp(sensor.getGyroscopeCalibrateValues());
 
 char someInput;
+
     while (true) {
         hwlib::cin >> someInput;
 
@@ -154,6 +163,8 @@ char someInput;
 ```
 
 The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg) As such, I can only conclude that the gyroscope does not work as expected.
+
+### Accelerometer tests
 
 ## Development Log
 
