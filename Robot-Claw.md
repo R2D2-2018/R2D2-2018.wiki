@@ -84,7 +84,7 @@ This module doesn't have any software dependencies outside of the R2D2 build env
 N/A
 
 ## Class Diagram
-[[img/class_diagram_robot_claw.jpg]]
+[[img/robot_claw_class_diagram.png]]
 
 ## Tests
 
@@ -118,7 +118,7 @@ We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_C
 
 To improve the precision of object detection within the claw, a concept was developed. The requirement of the concept is that we are able to detect objects smaller than two centimeters. 
 
-![](https://i.imgur.com/dbhsoQU.jpg)
+[[img/robot_claw_object_detection_concept.png]]
 
 The proposed solution is to attach two jumper wires to both sides of the claw to act as a button. If the circuit is closed (the contacts touch each other), we will know that there isn't any (non-conductive) material in the claw and thus no object has been grabbed. If the circuit is open, we are certain that an object has been grabbed.
 Important to note is that the object detection provided by the claw interally will get higher priority. If the internal object detection of the uArm reports that an object has been grabbed, we **always** conclude that the object has been grabbed. Please refer to the table below for more information.
@@ -152,7 +152,7 @@ In the first sprint we built a class architecture. We built three classes, The C
 
 Created the initial class architecture.
 
-![](https://i.imgur.com/LDu41Lt.png)
+[[img/robot_claw_initial_class_architecture.png]]
 
 ### Research Conclusion
 Referenced chapters can be found in [this research paper].(https://docs.google.com/document/d/1ZKF4Kn5ZfBHX8RTjJ0aVrzu7YdWBvIErPlKSKWbITl4/edit#)
