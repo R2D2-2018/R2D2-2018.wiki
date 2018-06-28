@@ -67,12 +67,10 @@ The true purpose of the object pool inside the pathfinding module is to hold arr
 This module only requires an Arduino that is capable of running the code. It has been tested to work on a Arduino Due.
 
 ## Software dependencies
-
-This part describes what extra software is necessary to use the module, i.e. OpenCV, but should also describe which version of the Build Environment should be used (Arduino, PC, etc.).
+- BMPTK++ Arduino build environment
 
 ### Install and user Guide
-
-This subparagraph should describe how and where this extra software should be installed, and how it should be set up to work with the module. If this requires special interaction with the build environment (i.e. different commands to generate the build files) this should be mentioned here as well.
+This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
 
