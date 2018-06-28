@@ -151,6 +151,8 @@ Gyroscopes, or gyros, are devices that measure or maintain rotational motion. [.
 
 A basic gyroscope measures rotation in degrees/second. This functionality is supported by this module, as can be seen [in this video.](https://youtu.be/WlcUlHvNQD4) 
 
+It is clearly visible that rotating the module in a certain direction immediately increases the values measured either positively or negatively. Bringing the module to a stop after rotating, puts these values back to rest at 0 degrees/second.
+
 ### Gyroscope test 2 - Static rotation
 
 [[img/Navigation_Gyroscope.png]]
