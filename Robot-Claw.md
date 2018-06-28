@@ -2,22 +2,64 @@ Trello link: https://trello.com/c/udvTGTKz/89-robot-claw
 
 # Module
 ## Description
-A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers are equipped with sensors, which are used to check if an object is grabbed. 
+
+A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. The 'hand' where the fingers are mounted on can rotate around it's yaw axis to increase efficiency when picking up objects.
 
 ## Functionalities
 ### Target functionality
 
-A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. The 'hand' where the fingers are mounted on can rotate around it's yaw axis to increase efficiency when picking up objects.
+`open()`<br>
+Open the robot claw.
+
+`close()`<br>
+Close the robot claw.
+
+`rotate(rotation: int)`<br>
+Rotate the claw around its yaw.
+
+`getRotation(): int`<br>
+Get the current yaw rotation.
+
+`getState(): ClawState`<br>
+Get the current claw state.
+
+`isConnected(): bool`<br>
+Check if the uArm Swift Pro is connected.
+
+`decodeGcodeResponse(): ClawFeedback`<br>
+Decodes Gcode response into an OK or an Error code.
 
 ### Current functionality
 
-The robot claw is currently capable of the following:
-* Open and close it two fingers.
-* Communicate with the Arduino board using UART.
-* Detect objects of different sizes. 
-* Rotate on its yaw axis and report back the current rotation.
-* Get its current state.
-* Decode Gcode response into an OK or an Error code.
+`open()`<br>
+Open the robot claw.
+
+`close()`<br>
+Close the robot claw.
+
+`rotate(rotation: int)`<br>
+Rotate the claw around its yaw.
+
+`getRotation(): int`<br>
+Get the current yaw rotation.
+
+`getState(): ClawState`<br>
+Get the current claw state.
+
+`isConnected(): bool`<br>
+Check if the uArm Swift Pro is connected.
+
+`decodeGcodeResponse(): ClawFeedback`<br>
+Decodes Gcode response into an OK or an Error code.
+
+## Documentation
+The documentation for the claw is located in the same document as the documentation for the uArm:
+[Documentation](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf) (Please see page 41 for details about the actual commands).
+
+### Flaw in the documentation
+As it turns out, the documentation is flawed. The error responses are not what they should be according ot the documentation. The error codes are listed on page 44, with a description about their meaning. The issue is, that this isn't actually what is returned. The uArm doens't just return codes, it returns error messages. These full statements are much harder to catch and handle, since they are full sentences.
+
+_Note: More research is necessary to fully confirm this flaw_
 
 ## Required Hardware
 - uArm Swift Pro
@@ -37,10 +79,10 @@ An extra sensor is added in the claw to detect whether the claw is fully closed.
 <img src="https://i.imgur.com/f15bEMo.png" width="600">
 
 ## Software dependencies
-
+This module doesn't have any software dependencies outside of the R2D2 build environment.
 
 ### Install and user Guide
-
+N/A
 
 ## Class Diagram
 [[img/class_diagram_robot_claw.jpg]]
@@ -49,14 +91,9 @@ An extra sensor is added in the claw to detect whether the claw is fully closed.
 
 Because the robot claw module is primarily hardware, we've filmed the tests.
 
-Movement test:
-* [Youtube](https://youtu.be/h1_u9KulZsM)
-
-Object detection test:
-* [Youtube](https://youtu.be/cY-I5xbKZ_Q)
-
-Claw test:
-* [Youtube](https://youtu.be/sOAZoIqqzv0)
+* [Movement test](https://youtu.be/h1_u9KulZsM)
+* [Claw test](https://youtu.be/sOAZoIqqzv0)
+* [Object detection test](https://youtu.be/cY-I5xbKZ_Q)
 
 ## Development Log
 
@@ -76,7 +113,16 @@ In the fourth sprint, we have researched methods to further improve the reliabil
 - Open
 - Grabbed object
 
-We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. We made a [concept](https://github.com/R2D2-2018/R2D2-2018/wiki/Robot-Claw#sprint-4---improved-claw-object-detection) to be able to detect these objects.
+We are able to receive the states ([commit](https://github.com/R2D2-2018/ROBOT_CLAW/commit/e3ba7d179eae82d5481c8c23198fcd3c24088668)), but the precision can use some improvements. The uArm only detects items that were larger than approximately 2 centimeters. It would be favourable to detect objects which are smaller than 2 centimeters. To achieve this we came up with the following concept explained below.
+
+**Concept: Improved claw object detection**
+
+To improve the precision of object detection within the claw, a concept was developed. The requirement of the concept is that we are able to detect objects smaller than two centimeters. 
+
+![](https://i.imgur.com/dbhsoQU.jpg)
+
+The proposed solution is to attach two jumper wires to both sides of the claw to act as a button. If the circuit is closed (the contacts touch each other), we will know that there isn't any (non-conductive) material in the claw and thus no object has been grabbed. If the circuit is open, we are certain that an object has been grabbed.
+Important to note is that the object detection provided by the claw interally will get higher priority. If the internal object detection of the uArm reports that an object has been grabbed, we **always** conclude that the object has been grabbed. Please refer to the table below for more information.
 
 ## Sprint 3, team 6 (21-5-18 to 25-5-18)
 In the third sprint, the UART communication library was intergrated as a composition within the existing software/class architecture created in the first sprint. A lot of testing and troubleshooting was done to fix various problems, such as:
