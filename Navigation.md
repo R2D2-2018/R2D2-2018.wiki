@@ -131,7 +131,25 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 ## Tests
 
-This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+_This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough._
+
+# Gyroscope tests
+
+With the gyroscope set up in a clamp, as can be seen in the image above, in order to prevent it from moving and test static rotation, the following code was run in order to read out the results of static rotation in comparison to the calibrated values:
+
+```
+Coordinate3D temp(sensor.getGyroscopeCalibrateValues());
+
+char someInput;
+    while (true) {
+        hwlib::cin >> someInput;
+
+        hwlib::cout << "Gyroscope: \n";
+        hwlib::cout << " X: " << (temp.getX() - sensor.getGyroscopeValues().getX()) << "/degrees\n";
+        hwlib::cout << " Y: " << (temp.getY() - sensor.getGyroscopeValues().getY()) << "/degrees\n";
+        hwlib::cout << " Z: " << (temp.getZ() - sensor.getGyroscopeValues().getZ()) << "/degrees" << hwlib::endl;
+    }
+```
 
 ## Development Log
 
