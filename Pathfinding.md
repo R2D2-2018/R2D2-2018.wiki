@@ -64,11 +64,7 @@ The true purpose of the object pool inside the pathfinding module is to hold arr
 
 ## Required Hardware
 
-This part describes what hardware is necessary to implement the module. It should also describe all choices made that lead to that specific piece of hardware. Potential replacements and expansions should also be mentioned.
-
-### Pin Layout Diagram
-
-This part describes how the hardware should be wired to the microcontroller controlling it, ideally using a Fritzing diagram. If the hardware you're using is not available on Fritzing, it should be noted that there are a lot of third party resources for Fritzing models. Using this diagram, everyone should be able to get the module up and running without any modifications - the diagram should be concise and clear. If the module you're describing runs in a desktop/laptop environment, this parahraph should not be necessary.
+This module only requires an Arduino that is capable of running the code. It has been tested to work on a Arduino Due.
 
 ## Software dependencies
 
