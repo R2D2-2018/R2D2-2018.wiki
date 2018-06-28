@@ -153,7 +153,7 @@ char someInput;
     }
 ```
 
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg) As such, I can only conclude that the gyroscope does not work as intended.
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg) As such, I can only conclude that the gyroscope does not work as expected.
 
 ## Development Log
 
