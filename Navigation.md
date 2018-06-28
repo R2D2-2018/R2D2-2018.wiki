@@ -98,9 +98,11 @@ For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called 
 
 For precision tracking of both fast and slow motions, the parts feature a user-programmable gyro full-scale range of ±250, ±500, ±1000, and ±2000°/sec (dps), a user-programmable accelerometer full-scale range of ±2 g, ±4 g, ±8 g, and ±16 g, and compass with a full scale range of ±1200 µT.
 
+[Source](https://www.invensense.com/products/motion-tracking/9-axis/mpu-9250/)
+
 The MPU9250 consumes very little power, is highly accurate and is relatively cheap. Combine that with the raw functionality of the chip, as mentioned above, and it is clear that this chip is an all-round powerhouse.
 
-The data sheet for this piece of hardware can be found [here](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).
+The data sheet for this piece of hardware can be found [here.](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).
 
 Besides the MPU9250, only an Arduino Due is necessary.
 
@@ -139,7 +141,13 @@ Before progressing with reading, it should be noted that the Magnetometer is not
 
 The last developing team for this module could not get the magnetometer to work, so there are no tests documenting its functionality.
 
-### Gyroscope test 1 - Rotation in degrees/second
+### Gyroscope tests
+
+Gyroscopes, or gyros, are devices that measure or maintain rotational motion. [...] gyros are small, inexpensive sensors that measure angular velocity. The units of angular velocity are measured in degrees per second (°/s) or revolutions per second (RPS). Angular velocity is simply a measurement of speed of rotation.
+
+[Source](https://learn.sparkfun.com/tutorials/gyroscope/all)
+
+#### Gyroscope test 1 - Rotation in degrees/second
 
 A basic gyroscope measures rotation in degrees/second. This functionality is supported by this module, as can be seen [in this video.](https://youtu.be/WlcUlHvNQD4) 
 
@@ -172,6 +180,17 @@ The output, however, was not as expected. With the sensor completely still, the 
 From this footage can be concluded that currently this module won't accurately read static rotation from the gyroscope.
 
 ### Accelerometer tests
+
+Accelerometers are electromechanical devices that sense either static or dynamic forces of acceleration. Static forces include gravity, while dynamic forces can include vibrations and movement.
+
+[Source](https://learn.sparkfun.com/tutorials/accelerometer-basics)
+
+#### Accelerometer test 1 - Static force of acceleration
+
+For the static force of acceleration, we will demonstrate measuring gravity with the Accelerometer in a still position.
+
+
+#### Accelerometer test 2 - Dynamic force of acceleration
 
 ## Development Log
 
