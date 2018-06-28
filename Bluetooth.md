@@ -48,11 +48,16 @@ Output:
 - Success messages (if setting the settings was successful)
 
 ## Functionality
-TODO (Willem)
+### Current functionality
+Currently, it is possible to:
+- Connect to/disconnect from another device
+- Change settings (name, baudrate, pincode, paritycheck mode)
+- Send/receive data and forward it
+- Scan for available devices
 
 ## Required Hardware
 - HC-06 (Owned by Laurens, currently in possession of team 4)
-- H-C05 (Owned by Max)
+- HC-05 (Owned by Max)
 - Arduino Due
 
 ## Pin Layout Diagram
