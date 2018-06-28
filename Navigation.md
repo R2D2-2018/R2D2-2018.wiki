@@ -52,7 +52,40 @@ Checks whether the robot moves in a lineair direction and prints if forward or b
 
 ### Current functionality
 
-This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice.
+_This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice._
+
+`IOInterface(&listener : IOInterfaceListener)`<br>
+The interface for the IO listener.
+
+`MPU9250Interface(&scl : hwlib::pin_oc, &sda : hwlib::pin_oc, MPUAddr : const int8_t)`<br>
+The interface for the mpu9250
+
+`getAccel()`<br>
+Gives back the acceleration from the MPU9250.
+
+`getGyro()`<br>
+Gives back the gyro values.
+
+`getMagn()`<br>
+Gives back the magnometer values.
+
+`printValuesX_Y_Z(temp[3] : int16_t)`<br>
+Prints the values of the given int16_t array in the format "X:% Y:% Z:%"
+
+`printValuesX_Y_Z(temp[3] : int32_t)`<br>
+Prints the values of the given int32_t array in the format "X:% Y:% Z:%"
+
+`callibrate()`<br>
+Read data from start-up position and callibrate values. These values are saved and printed.
+
+`calculateNextPoint(path : pathId)`<br>
+Checks what direction the next point is if the map is a Manhattan Grid according to changes in x and y value.
+
+`sendCommand(command : commandId)`<br>
+Prints result of calculateNextPoint.
+
+`checkMovement(start : nodeId, destination : nodeId)`<br>
+Checks whether the robot moves in a lineair direction and prints if forward or backwards movement is made.
 
 ## Required Hardware
 
