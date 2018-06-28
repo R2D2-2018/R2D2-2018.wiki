@@ -140,6 +140,12 @@ include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/sam3x8e.cmake)
 include (${toolchain}/targets/arm32/cm3/atmel/sam3x/sam3x8e/flashscripts/arduino_due.cmake)
 ```
 
+To use the library within your project, include the ```uart_lib.hpp``` header file:
+
+```cpp
+#include "uart_lib.hpp"
+```
+
 ### User Guide
 #### Example
 The following piece of code gives a simple example of how to send a message & receive a messages using the hardware UART controller.

@@ -48,7 +48,7 @@ Output:
 - Success messages (if setting the settings was successful)
 
 ## Functionality
-TODO
+TODO (Willem)
 
 ## Required Hardware
 - HC06 (Owned by Laurens, currently in possession of team 4)
