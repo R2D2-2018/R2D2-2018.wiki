@@ -40,7 +40,11 @@ Else there would be nothing to talk with.
 
 ### Pin Layout Diagram
 
-TODO
+#### Current
+![Current Pin Layout](img/link-module-current-pin-layout.png)
+
+#### Target
+![Target Pin Layout](img/link-module-target-pin-layout.png)
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
