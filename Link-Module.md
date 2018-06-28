@@ -3,8 +3,8 @@ The Linkmodule is the core module for communications. It is designed to handle a
 
 ## Functionality
 ### Target functionality
-> These commands are sent to the master module from slave modules<br> 
-> The master module represents the link module
+- Dispatches addresses to slave modules
+- Tunnels communication between modules
 
 `waitForAddress(): bool`
 Blocks operations of the calling slave until the linkmodule dispatches an integer for the slave to use as identifier. This function must exit successfully before a module may begin operation.
@@ -16,11 +16,17 @@ Puts the array of DataFrames on the I2C bus with recipient ID of the link module
 Polls the I2C bus until the provided amount of frames with incremental frame id's with the slave MCU's ID were provided by the master.
 
 ## Current functionality
+- Only dispatches addresses to slave modules
+- No tunneling of communication between modules
 
-TODO: Add does do based on target functionality's structure
+`waitForAddress(): bool`
+Blocks operations of the calling slave until the linkmodule dispatches an integer for the slave to use as identifier. This function must exit successfully before a module may begin operation.
 
-- Dispatches addresses to slave modules
-- Tunnels communication between modules
+`pushData(data: DataFrames): void`
+Unimplemented
+
+`pullData(frames: Integer, timeout: Milliseconds = 100): DataFrames`
+There is code written for it, however it is not proven functional. Currently allocates a buffer in a pool for receiving items, expects a frame to receive. Actual frames have been received during development, but it was not extensively tested.
 
 ## Required Hardware
 - UART Line<br>
