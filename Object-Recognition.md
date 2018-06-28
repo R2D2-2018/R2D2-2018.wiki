@@ -22,7 +22,6 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
 #### Image Object
-The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
 * **Adding samples to container:**
   * `addSample(sampleImage)` : Add a SampleImage object to the SampleImages container sampleImages.
   * `addSamples(sampleImage[0..*])` : Add one or more SampleImage object to the SampleImages container sampleImages.
