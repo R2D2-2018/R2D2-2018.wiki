@@ -89,7 +89,7 @@ Master: <br>
 Slave: <br>
 `cmake --target flash --build build_slave/`
 
-The above commands can be used by the IDE to flash the software to the Arduino Due
+The above commands can be used by your IDE to flash the software to the Arduino Due, if your IDE supports custom commands
 
 ## Class Diagram
 
