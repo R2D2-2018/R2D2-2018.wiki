@@ -9,9 +9,6 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
 ### Target Functionalities
 
 ### Current Functionalities
-
-
-
 #### Sample images
 You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
 * **Including:**
@@ -26,6 +23,21 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
   * `sampleImage1.getPath();` : Get the path from the SampleImage.
   * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+
+### Image Object
+The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
+* **Adding samples to container:**
+  * `addSample(SampleImage sampleImage)`
+  * `addSample(SampleImage sampleImage)`
+* **Removing samples from container:**
+  * `deleteSample()`
+  * `deleteSamples()`
+
+* **Set the ImageObject image:**
+  * `setImage(image)`
+
+* **Compare ImageObject with samples:**
+  * `compare()`
 
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
