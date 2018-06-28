@@ -1,6 +1,28 @@
 Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
-# Current state
+# Table of Contents
+- [Table of Contents](#table-of-contents)
+    - [Description](#description)
+    - [Functionality](#functionality)
+    - [Required Hardware](#required-hardware)
+    - [Pin Layout Diagram](#pin-layout-diagram)
+    - [Software dependencies](#software-dependencies)
+    - [Install and User Guide](#install-and-user-guide)
+        - [Installation](#installation)
+        - [User Guide](#user-guide)
+            - [Example Code](#example-code)
+    - [Class Diagram](#class-diagram)
+    - [Tests](#tests)
+    - [Development Log](#development-log)
+        - [Sprint 6 (team 4):](#sprint-6-team-4)
+        - [Sprint 5 (team 4):](#sprint-5-team-4)
+        - [Sprint 4:](#sprint-4)
+        - [Sprint 3:](#sprint-3)
+        - [Sprint 2:](#sprint-2)
+        - [Sprint 1:](#sprint-1)
+    - [Research Summary](#research-summary)
+
+
 ## Description
 This module uses the HC06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The module currently is slave only and can't find and connect to other devices, but there is already written code for the HC05 module which can be master. This [code](https://github.com/R2D2-2018/BLUETOOTH/pull/13#pullrequestreview-131782774) still needs to be merged because a small Travis issue.
 
@@ -15,8 +37,6 @@ If the HC06 is connected to Bluetooth all data send using the UART connection wi
 
 The module currently has finished all functionality described in the should do on the Trello board, once the Link/Behavior module has decided on a protocol for sending data an interface can be created to create better communication between modules. For now the module has a [demo branch](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) with a example how to connect the module to an other module. The example uses the Bluetooth module to move the Moving platform module. 
 
-Due to the UART LIB not being able to mock incoming data no test could be written for this module yet.
-
 Input:
 - AT commands for settings
 - Data to be sent to the other device
@@ -25,16 +45,35 @@ Output:
 - Received data from other modules
 - Success messages (if setting the settings was successful)
 
-## Example Code
+## Functionality
 TODO
-
-## Class Diagram
-[[img/ClassDiagramBluetooth2.png]]
 
 ## Required Hardware
 - HC06 (Owned by Laurens, currently in possession of team 4)
 - HC05 (Owned by Max)
 - Arduino Due
+
+## Pin Layout Diagram
+TODO
+
+## Software dependencies
+TODO
+
+## Install and User Guide
+
+### Installation
+TODO
+
+### User Guide
+
+#### Example Code
+TODO
+
+## Class Diagram
+[[img/ClassDiagramBluetooth2.png]]
+
+## Tests
+TODO
 
 ## Development Log
 ### Sprint 6 (team 4):
