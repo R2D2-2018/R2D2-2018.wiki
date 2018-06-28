@@ -27,17 +27,17 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
 #### Image Object
 The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
 * **Adding samples to container:**
-  * `addSample(SampleImage sampleImage)`
-  * `addSample(SampleImage sampleImage)`
+  * `addSample(SampleImage sampleImage)` : dummy
+  * `addSample(SampleImage sampleImage)` : dummy
 * **Removing samples from container:**
-  * `deleteSample()`
-  * `deleteSamples()`
+  * `deleteSample()` : dummy
+  * `deleteSamples()` : dummy
 
 * **Set the ImageObject image:**
-  * `setImage(image)`
+  * `setImage(image)` : dummy
 
 * **Compare ImageObject with samples:**
-  * `compare()`
+  * `compare()` : dummy
 
 ## Required Hardware
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
