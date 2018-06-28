@@ -96,6 +96,16 @@ The above commands can be used by the IDE to flash the software to the Arduino D
 ![Link Module Class Diagram](img/link-module-class-diagram.png)
 <sup>The above class diagram explains how the link module's software is structured.</sup>
 
+| Element       | Description   |
+| :-----------: |---------------|
+| << User Software >> | Has no meaning in regards to the link module, only used to express the communicating endpoint for other modules. |
+| Slave Class | This is the top level layer of this module. All other classes are internal and not meant for direct invocations from external modules. Other modules should include the slave class into their software for the complete communication suite provided by the link module. |
+| Frame Class | Used for variable sized communications. A frame exists out of a header, packages and footer in said order. A header contains the amount of packages is sent and the footer is used to verify that all packages have been sent for extra robustness. |
+| Package Class | This class is used for sending and receiving the actual data bytes over UART. Functions names are quite self-explaining. |
+| Address Class | Wrapper class for an uint8_t which is used for addressing over I2C (7 bits according to I2C standard). This class finds its purpose in easing the dynamic addressing traits of the link module. Implicit casting from and to an uint8_t is posssible. |
+| DeviceType Class | Used for internal registration of the slaves of the master module. |
+| Master Class | Contains subroutines for discovering slaves and communicating with slaves. Is used internally by the link module and should not be used by slaves that include the library files. |
+
 ### RSC - R2D2 Simple Config
 RSC is the protocol used to distribute addresses to slaves of an assembly of modules. In the final product, modules have to obtain a unique address. This address cannot be hardcoded into the modules since this would create collisions when a robot uses, for example, multiple distance sensors. It also cannot be configured at only the link module's side, since each module must know its own address before it can receive messages. That is when RSC comes into place.
 
