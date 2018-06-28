@@ -5,11 +5,14 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
 
 ## Functionalities
-### OpenCV
-By including `open_cv.hpp` it's possible to use the openCV library.
-Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
-### Sample images
+### Target Functionalities
+
+### Current Functionalities
+
+
+
+#### Sample images
 You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
 * **Including:**
   * `#include sample_image.hpp`
@@ -28,13 +31,25 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
 
-## Required Software
+### Pin Layout Diagram
+
+
+
+## Software dependencies
+The required Build Environment version to use this module is PC. OpenCV will have to be included to use this module.
+
+### Install and user Guide
 This module requires OpenCV to be installed in the build environment. We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module.
+By including `open_cv.hpp` it's possible to use the openCV library.
+Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
+
 
 ## Class Diagram
 ![](https://i.imgur.com/j5QXiUS.png)
 
-# Development Log
+## Tests
+
+## Development Log
 
 ## Sprint 1, team 6 (7-5-18 to 13-5-18)
 First of all, in order for the module to better fit in line with current vision techniques as described in the object recognition research paper, we decided to rewrite the module description. The reasoning for which can be found in the [comment section below](https://trello.com/c/McHxLivF/67-object-recognition#comment-5af1a8ed69fe586901ecc989).
