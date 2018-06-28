@@ -83,10 +83,10 @@ The current state of ImageObject is mostly dummy implemented methods, they do no
   * `compare()` : dummy
 
 ## Required Hardware
+This module uses only a PC and an USB webcam, therefore there is no pin layout required.
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
 
-### Pin Layout Diagram
 
 
 
