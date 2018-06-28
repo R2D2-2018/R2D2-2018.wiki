@@ -6,8 +6,6 @@ Trello link: https://trello.com/c/udvTGTKz/89-robot-claw
 A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. The 'hand' where the fingers are mounted on can rotate around it's yaw axis to increase efficiency when picking up objects.
 
 ## Functionalities
-### Current functionality
-
 `open() : void`<br>
 Open the robot claw.
 

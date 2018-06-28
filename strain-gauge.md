@@ -35,6 +35,7 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 
 ## Class Diagram
 [[img/strain_gauge_class_diagram_sprint_5.png]]
+
 | Element       | Description   |
 | :-----------: |---------------|
 | StrainGauge Class | This class offers an interface for the strain gauge sensors, it has functionality for returning the measured resistance and calibrating a sensor. The class should be uses by other classes to create a specialization for different types of strain gauge sensors, like the FlexSensor class does. |

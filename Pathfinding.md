@@ -89,43 +89,45 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
 ## Tests
+The module is a bit inconsistent when it comes to successfully running it. It can compile and run on travis, as shown [here](https://travis-ci.org/R2D2-2018/PATHFINDING/builds/397689059) and on Julian's laptop(The original creator), as shown in the following image.
+[[img/pathfinding_unit_tests.png]]
 
-This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+This is because it won't run on gcc version 6, 7 and 8. It will run on version 5 on Linux. Other versions haven't been tested.
 
 ## Development Log
 
-## Sprint 6
+### Sprint 6
 This sprint has been mostly about figuring out how to progress the algorithms. We found that the current node & edge system might not be the best solution in terms of the algorithms (primarily focused on a* right now) and it would make it way more complicated then it should be. This is why we recommend a small rework of the nodes system where the distances to each node and the bordering nodes are saved in the nodes themselves, not in the edges. This however would not be smart to pull through in the final days of the project, as it would also cause a disruption for the other modules using the same code. We would also have no time to discuss this in depth with the other teams as we came to this realization at too late a time.
 - Vector class is in progress, but scrapped in favor of building it internally, WIP
 - [A star algorithm] has been researched, but due to reasons above not further developed due to time constraints.
 - Module now builds and runs on an arduino by converting the current PC demo template to the arduino template.
 
-## Sprint 5
+### Sprint 5
 - No finished cards. However, there has been a start at the following VS.
 - [A star algorithm](https://trello.com/c/ZLwhPCs5/29-vs4-find-path-with-varying-algorithm)
 - A start has been made for a Path class and a Vector class. The Vector class was to replace the std::vector, in order to make the Path class of changable size. This idea is cancelled, because it ended up being too difficult too complete.
 - [Vector class](https://trello.com/c/xNW7zarL/44-vs5-save-path)
 
-## Sprint 3
+### Sprint 3
 Completed cards:
 - [Library interface](https://trello.com/c/e6DtfMHJ/40-vs2-library-interface-1)
 - [Path Source Selection](https://trello.com/c/3pmoNwzl/34-vs2-path-source-selection-1)
 
-## Sprint 2
+### Sprint 2
 Completed cards:
 - [Node Datatype](https://trello.com/c/HhnOh1sm/14-vs1-node-datatype-3)
 - [BFS](https://trello.com/c/qzItScyp/33-vs1-breadth-first-search-algorithm-3)
 
-## Sprint 1
+### Sprint 1
 Completed cards:
 - [Created classes](https://trello.com/c/qenioaMD/8-create-mock-classes)
 - [Programmable map](https://trello.com/c/HhnOh1sm/14-programming-a-map)
 
-## Research Summary
+### Research Summary
 In our research we found that the best way of changing from 2d map without edges and waypoints to a map usable for a pathfinding algorithm. Is a polygonal map combined with edge movement. The best pathfinding algorithm to go from a single start waypoint to a single destination waypoint is the A* algorithm, because it finds the shortest path the quickest. If you want to go from a single starting waypoint to multiple destination waypoints Dijkstra should be used. Because it is faster for finding multiple paths to destinations.
 
 Full research: https://drive.google.com/open?id=1OyJS0S9BCHFEy3T-DO8l6Lx9GXlpzbkKvEKSrfv_P2Y
-### Software Advice
+#### Software Advice
 The A* algorithm works the fastest when looking for the fastest path.  
 Make a polygon map with the object as the polygons.  
 Use edge movement to move around the objects.
