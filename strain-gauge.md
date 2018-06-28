@@ -20,11 +20,12 @@ Filter several readings to get a more reliable impression.
 Required hardware:
 * Arduino Due
 * 6" Flex Sensor
-* 47Kohm Resistor
+* 47K ohm Resistor
 
 ### Pin Layout Diagram
 [[img/strain_gauge_pin_layout.png]]
-Connect the Flex Sensor to 5V and ADC pin A1. Connect the 47Kohm resistor as pull-down between the ADC pin and ground.
+Connect the Flex Sensor to 3.3V and ADC pin A1.
+Connect the 47K ohm resistor as pull-down between the ADC pin and ground.
 
 ## Software dependencies
 - BMPTK++ Arduino build environment
@@ -33,6 +34,7 @@ Connect the Flex Sensor to 5V and ADC pin A1. Connect the 47Kohm resistor as pul
 This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
+[[img/strain_gauge_current_class_diagram.png]]
 
 ## Tests
 
