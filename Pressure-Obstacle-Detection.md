@@ -19,6 +19,19 @@ The module has some overlap with the Distance module because the HC-SR04 Ultraso
 
 # Functionalities
 ## Target
+* `ObstacleDetection::getState()` : Returns either true or false based on if the module detects an obstacle nearby.
+* `FlexSensor::getState()` : Uses FlexSensor::getValue() internally and returns either true or false based on if a colission has happened.
+* `FlexSensor::getValue()` Returns value based on the angle of the sensor.
+* `DistanceSensor::getState()` : Uses DistanceSensor::getDistance() internally and returns either true or false based on if a colission is incoming.
+* `DistanceSensor::getDistance()` : Returns an integer distance value the sensor has measured.
+* `DistanceSensor::setDistanceWarningValue(distance: int)` With this function, the edge value in centimeters to obstacle is set for the warning state to turn to true.
+* `DistanceSensor::getZone()` : Returns an integer of the zone where the object is.
+* `DistanceSensor::getSpeed()` : Returns a float of how fast a object is coming to the robot.
+* `DistanceSensor::getTimeOfArival()` : Return an integer of the prediction when the object will hit the robot in ms.
+* `DistanceSensor::getActiveZone()` : Returns an integer of the zone where the object is.
+* `DistanceSensor::getSpeed()` : Returns a float of how fast a object is comingto the robot.
+* `DistanceSensor::getTimeOfArival()` : Return an integer of the prediction when the object will hit the robot in ms.
+* `DistanceSensor::setZone(int begin, int end)` : Sets the end and begin value of a zone.
 
 ## Current
 * Detect objects touching the system (pressure)
@@ -34,6 +47,7 @@ The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a
 ![pinout](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/471127abcb188e6b3c71024d405eef11/Pinout.png)
 
 # Software Dependencies
+There is no additional software required for this module to work other than the build-environment. This module runs on arduino.
 
 # Class Diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/a29fc7c09d3b732b53cf4935870663b4/Classdiagram2.png)
