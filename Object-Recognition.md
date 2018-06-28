@@ -100,7 +100,7 @@ Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian bas
 
 
 ## Class Diagram
-![](https://i.imgur.com/j5QXiUS.png)
+![](img/object-recognition-class-diagram.png)
 
 ## Tests
 
@@ -173,10 +173,6 @@ After rewriting the module description, we started working on our backlog Trello
 
 Based off of this class diagram, we have made a zero version of the codebase in the development branch of the OBJECT_RECOGNITION git repository. This version contains a brief description in doxygen for each .hpp file.
 
-
-
-Class diagram:
-![Object Recognition Class Diagram](img/object-recognition-class-diagram.png)
 
 # Research Summary
 ### Method
