@@ -144,9 +144,14 @@ The last developing team for this module could not get the magnetometer to work,
 With the gyroscope set up in a clamp, as can be seen in the image above, in order to prevent it from moving and test static rotation, the following code was run in order to read out the results of static rotation in comparison to the calibrated values:
 
 ```
+MPU9250Interface sensor(scl, sda, address);
+
+sensor.calibrate();
+
 Coordinate3D temp(sensor.getGyroscopeCalibrateValues());
 
 char someInput;
+
     while (true) {
         hwlib::cin >> someInput;
 
