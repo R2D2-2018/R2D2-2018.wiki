@@ -68,9 +68,9 @@ Get the angle of the motor.
 > Pin layout
 
 ## Software dependencies
-> Software dependencies
+* BMPTK++ Arduino build environment
 ### Install guide
-> Install guide
+This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
 ![image](https://user-images.githubusercontent.com/22635990/41880963-3730c14c-78e1-11e8-99cc-ef83564dc7d4.png)
