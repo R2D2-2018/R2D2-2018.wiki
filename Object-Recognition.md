@@ -6,43 +6,43 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
 
 ## Functionalities
 ### Target Functionalities
-`OpenCV library`
+`OpenCV library`  
 OpenCV will be installed and a setup guide will be written for a clean install for both Travis and the repo.
 
 #### Commands:
-`ImageObject class`
+`ImageObject class`  
 ImageObject class that contains the image or image feed path. (image parser)
 
-`SampleImage class`
+`SampleImage class`  
 SampleImage class that contains the sample library to extract features from. (image parser)
 
-`loadImage(image: image): imageObject`
+`loadImage(image: image): imageObject`  
 Loads in an image or image feed path
 
-`getResults(): image`
+`getResults(): image`  
 returns the object recognized image.
 
-`extractFeatures(image: SampleImage): FeatureList`
+`extractFeatures(image: SampleImage): FeatureList`  
 extracts the features of the sample image and creates a feature list.
 
-`detectFeatures(features: FeatureList): image`
+`detectFeatures(features: FeatureList): image`  
 detects given features of the loaded image or image feed path.
 
-`getResultsMetaData(): MetaData`
+`getResultsMetaData(): MetaData`  
 Returns the metadata such as position, orientation etc. of the recognized result image.
 
-`displayFeatures(image: image)`
+`displayFeatures(image: image)`  
 displays the current recognized features on-screen.
 
 ### Current Functionalities
-`OpenCV library`
+`OpenCV library`  
 OpenCV will be installed and a setup guide will be written for a clean install for both travis and the repo.
 
 #### Commands:
-`ImageObject class`
+`ImageObject class`  
 ImageObject class that contains the image or image feed path. (image parser)
 
-`SampleImage class`
+`SampleImage class`  
 SampleImage class that contains the sample library to extract features from. (image parser)
 
 ## Required Hardware
