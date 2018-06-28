@@ -8,16 +8,16 @@ This module measures strain. It provides an interface for a flex sensor to detec
 ### Target functionality
 
 ### Current functionality
-`getResistance() : int`
+`getResistance() : int`<br>
 Returns resistance calculated from measured voltage and current.
 
-`getAngle(): int`
+`getAngle(): int`<br>
 Returns amount of degrees bended from the calibrated 0-point.
 
-`calibrate()`
+`calibrate()`<br>
 Call this function to calibrate the bending (Flex) sensor. A 0-point will be set so the bending in degrees can be calculated from this point.
 
-`filterReadings()`
+`filterReadings()`<br>
 Filter several readings to get a more reliable impression.
 
 ## Hardware
