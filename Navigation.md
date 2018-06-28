@@ -139,7 +139,11 @@ Before progressing with reading, it should be noted that the Magnetometer is not
 
 The last developing team for this module could not get the magnetometer to work, so there are no tests documenting its functionality.
 
-### Gyroscope tests
+### Gyroscope test 1 - Rotation in degrees/second
+
+A basic gyroscope measures rotation in degrees/second. This functionality is supported by this module, as can be seen [in this video.](https://youtu.be/WlcUlHvNQD4) 
+
+### Gyroscope test 2 - Static rotation
 
 [[img/Navigation_Gyroscope.png]]
 
@@ -164,7 +168,8 @@ char someInput;
     }
 ```
 
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg) As such, I can only conclude that the gyroscope does not work as expected.
+The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more.](https://youtu.be/iQa-_OEz_hg)
+From this footage can be concluded that currently this module won't accurately read static rotation from the gyroscope.
 
 ### Accelerometer tests
 
