@@ -1,24 +1,25 @@
+# Description
+This module enables detecting obstacles in the near range of the system. Obstacles should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are no parts of this module.
+
+The module has some overlap with the Distance module because the HC-SR04 Ultrasonic Distance sensor is also integrated in that module. This was badly announced and implemented much later than in this module, however it might be more fitting for the Distance module. Currently, both implementations will continue to exist, but later in the project when linking the modules one implementation might change to working with the Distance module's functions.
+
 Trello (SCRUM board): https://trello.com/b/Rv8wbg2Z/obstacle-detection
 
 Trello (Project board): https://trello.com/c/sUkpdIXk/91-pressure-obstacle-detection
 
 Github: https://github.com/R2D2-2018/OBSTACLE_DETECTION
 
-# Description
-This module enables detecting obstacles in the near range of the system. Obstacles should be detected when they are either touching or standing close to the system. This would, for instance, prevent the a robot from driving in to things or pushing objects accidentally. Mapping, navigating and object recognition are no parts of this module.
-
-The module has some overlap with the Distance module because the HC-SR04 Ultrasonic Distance sensor is also integrated in that module. This was badly announced and implemented much later than in this module, however it might be more fitting for the Distance module. Currently, both implementations will continue to exist, but later in the project when linking the modules one implementation might change to working with the Distance module's functions.
-
-**Input**
-* Distance in cm to nearest obstacle for warning to be set (integer)
-
-**Output**
-* Warning state (boolean)
-* Distance to nearest obstacle in cm (integer)
-* Pressure sensor state (boolean)
-
 # Functionalities
 ## Target
+This module features distance and pressure sensors and a warning function.
+* The module uses a distance sensor to warn about a possible incoming colission.
+Using a HCSR04 distance sensor
+A configurable distance value when the module has to warn
+
+* The module uses a pressure sensor to notify about a colission.
+Using a flex sensor
+
+The module can be placed on the robot to notify about incoming colissions and/or an actual colission.
 * `ObstacleDetection::getState()` : Returns either true or false based on if the module detects an obstacle nearby.
 * `ObstacleDetection::getDistanceThreshold()` : Returns the value the distanceThreshold variable contains.
 * `ObstacleDetection::getPressureThreshold()` : Returns the value the pressureThreshold variable contains.
