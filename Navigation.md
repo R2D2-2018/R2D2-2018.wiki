@@ -189,8 +189,12 @@ Accelerometers are electromechanical devices that sense either static or dynamic
 
 #### Accelerometer test 1 - Static force of acceleration
 
-For the static force of acceleration, we will demonstrate measuring gravity with the Accelerometer in a still position.
+For the static force of acceleration, we will demonstrate measuring gravity with the Accelerometer in a still position, using the `MPU9250Interface::printAccelerationGravity();` function call
+[The results of this test can be seen here.](https://youtu.be/VikZ36bt3QY)
 
+With the module at rest in a position as level as I could possibly get it, it is clearly visible that a static force is measured at approximately -100m/s/100, or 1s/m on the Z-axis. When the module gets rotated, we can note that the static force exerted upon the module gets shifted to the other axes as well. 
+
+I would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s.
 
 #### Accelerometer test 2 - Dynamic force of acceleration
 
