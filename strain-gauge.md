@@ -46,7 +46,7 @@ A test setup with 5 10k ohm resistors replacing the 47k ohm resistor was made, b
 [[img/strain_gauge_setup_1.png]]
 [[img/strain_gauge_setup_2.png]]
 [[img/strain_gauge_setup_3.png]]
-[[img/strain_gauge_setup_not_working.mp4]]
+[[img/strain_gauge_setup_not_working.gif]]
 
 # Development Log
 
