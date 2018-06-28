@@ -42,9 +42,11 @@ Else there would be nothing to talk with.
 
 #### Current
 ![Current Pin Layout](img/link-module-current-pin-layout.png)
+<sup>Current Pin Layout Using UART</sup>
 
 #### Target
 ![Target Pin Layout](img/link-module-target-pin-layout.png)
+<sup>Target Pin Layout Using I2C</sup>
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
