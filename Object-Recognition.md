@@ -5,8 +5,52 @@ This module detects and recognizes objects in a 2D image using a sample image. A
 Objects will be matched according to a ranking algorithm named [FLANN](https://www.cs.ubc.ca/research/flann/). With this algorithm and a simple formula a percentage will be calculated of how closely the sample input matches the root input.
 
 ## Functionalities
-
 ### Target Functionalities
+#### Sample images
+You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
+* **Including:**
+  * `#include sample_image.hpp`
+* **Instantiating:**
+  * `SampleImage sampleImage0;` : initialize without image path.
+  * `SampleImage sampleImage1(path);` : initialize with path to an image or camera address (0 to 9).
+* **Setters**
+  * `sampleImage1.setPath(path);` : set path to an image or camera address (0 to 9).
+  * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
+* **Getters**
+  * `sampleImage1.getPath();` : Get the path from the SampleImage.
+  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
+  * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+
+#### Image Object
+The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
+* **Adding samples to container:**
+  * `addSample(sampleImage)` : Add a SampleImage object to the SampleImages container sampleImages.
+  * `addSamples(sampleImage[0..*])` : Add one or more SampleImage object to the SampleImages container sampleImages.
+* **Removing samples from container:**
+  * `deleteSample(image)` : Delete SampleImage
+  * `deleteSamples(images[0..*])` : Delete SampleImages
+
+* **Set the ImageObject image:**
+  * `setImage(image)` : Sets the ImageObject SampleImage image.
+
+* **Compare ImageObject with samples:**
+  * `compare()` : Compares the ImageObject image with the SampleImages in sampleImages to see whether the objects in sampleImages can be detected in image.
+
+
+* **Load image**
+  * `loadImage(image)` : Loads in an image or image feed path.
+
+* **Get resulting image:**
+  * `getResults()` : return the object recognized image.
+
+* **Feature extraction:**
+  * `extractFeatures(image: SampleImage)` : Extracts the features of the sample image and creates a feature list.
+
+* **Feature detection:**
+  * `detectFeatures(features: FeatureList)`: Detects given features of the loaded image or image feed path.
+
+* **Get MetaData results:**
+  * `getResultsMetaData()` : Returns the metadata such as position, orientation etc. of the recognized result image.
 
 ### Current Functionalities
 #### Sample images
