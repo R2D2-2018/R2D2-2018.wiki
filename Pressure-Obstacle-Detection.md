@@ -44,9 +44,20 @@ The module can be placed on the robot to notify about incoming colissions and/or
 * `SensorInterface::getWarningState()` : Returns the state of the warning function.
 
 ## Current
-* Detect objects touching the system (pressure)
-* Detect objects within a short range of the system, and the distance to these objects
-* Send out a warning signal when an object is too close to or touching the system
+* `ObstacleDetection::getState()` : Returns either true or false based on if the module detects an obstacle nearby.
+* `ObstacleDetection::getDistanceThreshold()` : Returns the value the distanceThreshold variable contains.
+* `ObstacleDetection::getPressureThreshold()` : Returns the value the pressureThreshold variable contains.
+* `ObstacleDetection::setDistanceThreshold(int distanceThreshold)` : Sets the distance threshold variable to the given value.
+* `ObstacleDetection::setPressureThreshold(int pressureThreshold)` : Sets the pressure threshold variable to the given value.
+* `FlexSensor::read()` : Returns value based on the angle of the sensor.
+* `FlexSensor::calibrate()` : This function calibrates the sensor.
+* `FlexSensor::reset()` : Reset the sensor's internal variables. Calibration needs to be preformed again.
+* `DistanceSensor::getDistance()` : Returns an integer distance value the sensor has measured. This should eventually use the `Distance` module instead of having it's own implementation.
+* `SensorInterface::getPressureState()` : Returns the state of the pressure sensor. Returns true when sensing pressure, false when not sensing pressure.
+* `SensorInterface::getDistanceState()` : Returns the state of the distance sensor as centimeters to most nearby obstacle in an integer variable.
+* `SensorInterface::setDistanceWarningValue(const int &distance)` : Sets the edge value in centimeters for when the warning state must be set to true.
+* `SensorInterface::getWarningState()` : Returns the state of the warning function.
+
 
 # Required Hardware
 * Ultrasonic Distance Sensor: HC-SRO4 (Owned by Wouter)
