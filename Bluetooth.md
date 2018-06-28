@@ -26,7 +26,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 
 
 ## Description
-This module uses the HC-06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The HC-06 is slave only and can't find or connect to other devices, but this is possible with the HC05 module, which can be master. This [code](https://github.com/R2D2-2018/BLUETOOTH/pull/13#pullrequestreview-131782774) still needs to be merged because a small Travis issue.
+This module uses the HC-06 Bluetooth module to communicate via Bluetooth with other Bluetooth devices (like a mobile phone). The HC-06 is slave only and can't find or connect to other devices, but this is possible with the HC05 module, which can be master.
 
 Both the HC-06 and the HC-05 have settings that can be changed via the Arduino, which is already implemented.
 All communication between the HC-06 and the Arduino uses [Wiebe's UART_LIB](https://github.com/R2D2-2018/R2D2-2018/wiki/Hardware-UART-lib).
