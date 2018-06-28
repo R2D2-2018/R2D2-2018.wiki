@@ -89,8 +89,10 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
 ## Tests
+The module is a bit inconsistent when it comes to successfully running it. It can compile and run on travis, as shown [here](https://travis-ci.org/R2D2-2018/PATHFINDING/builds/397689059) and on Julian's laptop(The original creator), as shown in the following image.
+[[img/pathfinding_unit_tests.png]]
 
-This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+This is because it won't run on gcc version 6, 7 and 8. It will run on version 5 on Linux. Other versions haven't been tested.
 
 ## Development Log
 
