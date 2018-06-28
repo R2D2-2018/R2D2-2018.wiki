@@ -16,10 +16,10 @@ Call this function to calibrate the bending (Flex) sensor. A 0-point will be set
 `filterReadings()`<br>
 Filter several readings to get a more reliable impression.
 
-## Hardware
-Required hardware:
+## Required Hardware
 * Arduino Due
 * 6" Flex Sensor
+   - This sensor was recommended by research team 3: "A Strain gauge is by far the cheapest and can be used for obstacle detection in the near distance of the sensor. A single Strain Gauge cost around 40 euro cent and will probably be the only thing that will be used in this project."
 * 47K ohm Resistor
 
 ### Pin Layout Diagram
