@@ -24,7 +24,7 @@ You can make SampleImage objects which hold an openCV cv::Mat image, source path
   * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
   * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
 
-### Image Object
+#### Image Object
 The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
 * **Adding samples to container:**
   * `addSample(SampleImage sampleImage)`
