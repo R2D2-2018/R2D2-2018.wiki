@@ -6,29 +6,6 @@ Trello link: https://trello.com/c/udvTGTKz/89-robot-claw
 A robot claw, capable of opening and closing by moving its fingers outwards and inwards respectively. The fingers all move at the same time; they can not be controlled individually. These fingers should be equipped with sensors, which are used to check if an object is grabbed. The 'hand' where the fingers are mounted on can rotate around it's yaw axis to increase efficiency when picking up objects.
 
 ## Functionalities
-### Target functionality
-
-`open() : void`<br>
-Open the robot claw.
-
-`close() : void`<br>
-Close the robot claw.
-
-`setAngle(rotation: int) : void`<br>
-Rotate the claw around its yaw.
-
-`getAngle(): int`<br>
-Get the current yaw rotation.
-
-`getState(): ClawState`<br>
-Get the current claw state.
-
-`isConnected(): bool`<br>
-Check if the uArm Swift Pro is connected.
-
-`decodeGcodeResponse(): ClawFeedback`<br>
-Decodes Gcode response into an OK or an Error code.
-
 ### Current functionality
 
 `open() : void`<br>
