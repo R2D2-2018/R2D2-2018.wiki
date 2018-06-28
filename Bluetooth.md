@@ -64,7 +64,7 @@ TODO
 
 ## Software dependencies
 - The software required for the [BMPTK++ build environment](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow#bmptk).
-- The [UART_LIB](https://github.com/R2D2-2018/UART_LIB)
+- The [UART_LIB](https://github.com/R2D2-2018/UART_LIB).
 
 ## Install and User Guide
 
@@ -74,13 +74,60 @@ Then, follow these instructions:
 - Execute ```git pull``` and ```git submodule update --init``` within the build environment.
 - Clone the repository by executing ```git clone git@github.com:R2D2-2018/BLUETOOTH.git``` within the ```modules``` folder. 
 - Finally, run ```python3 bmptk++.py generate```.
-
-You are ready to go!
+- Make sure you've connected the HC05 and HC06 in the fashion described within the [pin layout diagram](#pin-layout-diagram) section.
+- You are ready to go!
 
 ### User Guide
 
 #### Example Code
-TODO
+
+In the following example, the HC06 will act as a master listening for a slave. When a slave is connected using the correct pincode, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
+
+While a slave device is connected, and there is data available (```connection.available()```) we will print out all available data packets. In our case, the size of a single data packet is **60 bytes**.
+
+```cpp
+#include "hc-05.hpp"
+#include "hc-06.hpp"
+#include "uart_lib.hpp"
+#include "wrap-hwlib.hpp"
+
+int main() {
+    WDT->WDT_MR = WDT_MR_WDDIS;
+    hwlib::wait_ms(1000);
+    UARTLib::HardwareUART connection(9600, UARTLib::UARTController::ONE);
+    Bluetooth::HC06 bluetooth(connection);
+
+    if (bluetooth.setBaud(Bluetooth::HC06::BaudRates::FOUR)) {
+        hwlib::cout << "Set baudrate to: " << bluetooth.getBaud() << hwlib::endl;
+    } else {
+        hwlib::cout << "Could not set baudrate" << hwlib::endl;
+    }
+
+    if (bluetooth.setPincode("1234")) {
+        hwlib::cout << "Set pincode to " << bluetooth.getPincode() << hwlib::endl;
+    } else {
+        hwlib::cout << "Could not set pin" << hwlib::endl;
+    }
+
+    if (bluetooth.setParityCheckMode(Bluetooth::HC06::ParityModes::NONE)) {
+        hwlib::cout << "Set parityMode to " << static_cast<int>(bluetooth.getParityCheckMode()) << hwlib::endl;
+    } else {
+        hwlib::cout << "Could not set parity" << hwlib::endl;
+    }
+
+    constexpr size_t dataSize = 60;
+    while (true) {
+        if (bluetooth.isConnectedToBlueTooth()) {
+            if (connection.available() > dataSize) {
+                hwlib::cout << bluetooth.receive<dataSize>();
+            }
+        } else {
+            hwlib::cout << bluetooth.getName() << ": " << ((bluetooth.testConnection()) ? "Connected" : "Not connected")
+                        << hwlib::endl;
+        }
+    }
+
+```
 
 ## Class Diagram
 ![](img/ClassDiagramBluetooth2.png)
