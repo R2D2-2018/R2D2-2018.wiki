@@ -113,7 +113,44 @@ This is the configuring unit for the link module. Since the link module cannot t
 
 ## Tests
 
-TODO
+### Tested Functions
+
+The following functions are tested using unit tests and are guaranteed to work:
+```cpp
+void Frame::sendHeader(UARTLib::UARTConnection &os);
+void Frame::sendFooter(UARTLib::UARTConnection &os);
+bool Frame::receiveHeader(UARTLib::UARTConnection &is, uint64_t timeoutStamp);
+bool Frame::receiveFooter(UARTLib::UARTConnection &is, uint64_t timeoutStamp);
+constexpr bool calculateParity(uint8_t b);
+template <bool EVEN_PARITY> constexpr bool _calculateParity(uint8_t b);
+```
+The following functions worked during development and are highly expected to work:
+```cpp
+// Unit tests can be written for the following functions:
+void Address::broadcast(UARTLib::UARTConnection &os) const;
+bool Address::receive(UARTLib::UARTConnection &is, uint32_t timeoutUs);
+void Address::confirm(UARTLib::UARTConnection &os);
+void Master::discoverSlaves();
+T *ObjectPool::allocateBlocks(const uint32_t n);
+void ObjectPool::deallocateBlocks(const T *ptr);
+void Package::sendPackage(UARTLib::UARTConnection &os);
+bool Package::receivePackage(UARTLib::UARTConnection &is, uint64_t timeoutStamp);
+bool Slave::waitForAddress(uint64_t timeoutUs);
+inline bool waitForChar(UARTLib::UARTConnection &os, uint64_t timeoutStamp);
+template <uint8_t BYTE_0, uint8_t BYTE_1> inline bool waitForHeader(UARTLib::UARTConnection &os, uint64_t timeoutStamp);
+```
+The following functions are untested or unimplemented and are expected not to work:
+```cpp
+void CircularBuffer::write(const T &element);
+T &CircularBuffer::read();
+void Frame::sendPackages(UARTLib::UARTConnection &os);
+void Frame::receivePackages(UARTLib::UARTConnection &is, uint64_t timeoutStamp);
+void Master::transmitBuffer();
+void Master::receiveBuffer();
+```
+
+> (1) Trivial functions were omitted<br>
+> (2) All the listed items reside in the LinkModule namespace
 
 ## Development Log
 ### Sprint 6
