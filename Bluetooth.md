@@ -32,9 +32,9 @@ TODO
 [[img/ClassDiagramBluetooth2.png]]
 
 ## Required Hardware
-HC06 (Owned by Laurens, currently in possession of team 4)
-HC05 (Owned by Max)
-Arduino Due
+- HC06 (Owned by Laurens, currently in possession of team 4)
+- HC05 (Owned by Max)
+- Arduino Due
 # Development Log
 sprint 6 (team 4):
 This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
