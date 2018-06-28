@@ -151,7 +151,7 @@ A basic gyroscope measures rotation in degrees/second. This functionality is sup
 
 It is clearly visible that rotating the module in a certain direction immediately increases the values measured either positively or negatively. Bringing the module to a stop after rotating, puts these values back to rest at 0 degrees/second.
 
-### Gyroscope test 2 - Static rotation
+#### Gyroscope test 2 - Static rotation
 
 [[img/Navigation_Gyroscope.png]]
 
