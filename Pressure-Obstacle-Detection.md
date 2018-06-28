@@ -20,8 +20,14 @@ The module has some overlap with the Distance module because the HC-SR04 Ultraso
 # Functionalities
 ## Target
 * `ObstacleDetection::getState()` : Returns either true or false based on if the module detects an obstacle nearby.
+* `ObstacleDetection::getDistanceThreshold()` : Returns the value the distanceThreshold variable contains.
+* `ObstacleDetection::getPressureThreshold()` : Returns the value the pressureThreshold variable contains.
+* `ObstacleDetection::setDistanceThreshold(int distanceThreshold)` : Sets the distance threshold variable to the given value.
+* `ObstacleDetection::setPressureThreshold(int pressureThreshold)` : Sets the pressure threshold variable to the given value.
 * `FlexSensor::getState()` : Uses FlexSensor::getValue() internally and returns either true or false based on if a colission has happened.
-* `FlexSensor::getValue()` Returns value based on the angle of the sensor.
+* `FlexSensor::read()` : Returns value based on the angle of the sensor.
+* `FlexSensor::calibrate()` : This function calibrates the sensor.
+* `FlexSensor::reset()` : Reset the sensor's internal variables. Calibration needs to be preformed again.
 * `DistanceSensor::getState()` : Uses DistanceSensor::getDistance() internally and returns either true or false based on if a colission is incoming.
 * `DistanceSensor::getDistance()` : Returns an integer distance value the sensor has measured.
 * `DistanceSensor::setDistanceWarningValue(distance: int)` With this function, the edge value in centimeters to obstacle is set for the warning state to turn to true.
@@ -29,9 +35,12 @@ The module has some overlap with the Distance module because the HC-SR04 Ultraso
 * `DistanceSensor::getSpeed()` : Returns a float of how fast a object is coming to the robot.
 * `DistanceSensor::getTimeOfArival()` : Return an integer of the prediction when the object will hit the robot in ms.
 * `DistanceSensor::getActiveZone()` : Returns an integer of the zone where the object is.
-* `DistanceSensor::getSpeed()` : Returns a float of how fast a object is comingto the robot.
-* `DistanceSensor::getTimeOfArival()` : Return an integer of the prediction when the object will hit the robot in ms.
+* `DistanceSensor::getSpeed()` : Returns a float of how fast a object is coming to the robot.
 * `DistanceSensor::setZone(int begin, int end)` : Sets the end and begin value of a zone.
+* `SensorInterface::getPressureState()` : Returns the state of the pressure sensor. Returns true when sensing pressure, false when not sensing pressure.
+* `SensorInterface::getDistanceState()` : Returns the state of the distance sensor as centimeters to most nearby obstacle in an integer variable.
+* `SensorInterface::setDistanceWarningValue(const int &distance)` : Sets the edge value in centimeters for when the warning state must be set to true.
+* `SensorInterface::getWarningState()` : Returns the state of the warning function.
 
 ## Current
 * Detect objects touching the system (pressure)
