@@ -29,8 +29,7 @@ The module consists of an Arduino Due board, an Ultrasonic sensor (HCSR04) and a
 ![pinout](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/471127abcb188e6b3c71024d405eef11/Pinout.png)
 
 # Class Diagram
-Updated 17-6-2018
-Link: [class diagram](https://drive.google.com/file/d/1XyTm4wwoyEEvZ_tYR46VxSC-j6TNqLY_/view?usp=sharing)
+![cd](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/a29fc7c09d3b732b53cf4935870663b4/Classdiagram2.png)
 
 # Module Overlap
 
