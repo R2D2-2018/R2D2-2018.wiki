@@ -14,7 +14,7 @@ This module requests a general map of the environment and it's own current posit
 
 _This part describes what the module should be capable of when completely finished. This should contain all function calls as described in the 'Should do' of the Vertical Slices._
 
-`__arrayToCoordinate3D(coordinates: int[3])__`<br>
+`arrayToCoordinate3D(coordinates: int[3])`<br>
 Converting an array to a coordinate3D.
 
 `IOInterface(&listener : IOInterfaceListener)`<br>
