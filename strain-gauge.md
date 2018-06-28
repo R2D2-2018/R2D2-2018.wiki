@@ -39,12 +39,19 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 ## Tests
 
 ### Unit tests
+The unit tests work both locally and on Travis:
+
+Travis:<br>
+https://travis-ci.org/R2D2-2018/STRAIN_GAUGE/builds/396464854?utm_source=github_status&utm_medium=notification
+
+Local:<br>
 [[img/strain_gauge_unit_tests.png]]
 
 ### Monkey tests
 Due to the previous teams not having recordings of the working module, and our team not having the correct hardware for the setup (public transport where on strike during this review so we could not get the missing hardware) no working monkey test could be added to the wiki.
 However in the sprint review of 18-06-2018 a working demo was given and the previous team guarantees that it works.
 A test setup with 5 10k ohm resistors replacing the 47k ohm resistor was made, but this did not result in a working module.
+
 [[img/strain_gauge_setup_1.png]]
 [[img/strain_gauge_setup_2.png]]
 [[img/strain_gauge_setup_3.png]]
