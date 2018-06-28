@@ -87,6 +87,9 @@ Prints result of calculateNextPoint.
 `checkMovement(start : nodeId, destination : nodeId)`<br>
 Checks whether the robot moves in a lineair direction and prints if forward or backwards movement is made.
 
+`arrayToCoordinate3D(coordinates: int[3])`<br>
+Converting an array to a coordinate3D.
+
 ## Required Hardware
 
 For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called "System in Package", combining two chips: 
