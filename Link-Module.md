@@ -15,7 +15,7 @@ Puts the array of DataFrames on the I2C bus with recipient ID of the link module
 `pullData(frames: Integer, timeout: Milliseconds = 100): DataFrames`
 Polls the I2C bus until the provided amount of frames with incremental frame id's with the slave MCU's ID were provided by the master.
 
-## Current functionality
+### Current functionality
 - Only dispatches addresses to slave modules
 - No tunneling of communication between modules
 
