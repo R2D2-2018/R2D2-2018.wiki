@@ -133,6 +133,8 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 _This paragraph showcases all tests that prove that the current fuctionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation) For logic tests, code snippets and links to Travis logs should be enough._
 
+Before progressing with reading, it should be noted that the Magnetometer is not functional. As such, none of the values actually represented by the sensor can be properly calibrated for drift. As such, these tests are only indications of how the sensor should work.
+
 ### Magnetometer tests
 
 The last developing team for this module could not get the magnetometer to work, so there are no tests documenting its functionality.
