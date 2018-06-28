@@ -29,9 +29,31 @@ Adds a weak/unidirectional edge from node 0 to node 1 in the graph
 `removeWeakEdge(node0: NodeId, node1: NodeId)`<br>
 Removes an edge pointing from node 0 to node 1 from the graph. Even if the edge is bidirectional.
 
+`Path(maxSize: size_t)`<br>
+Creates a Path object with the size of maxSize.
+
 ### Current functionality
 
-This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice.
+`calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId)`<br>
+Calculates a path from source to dest using the BFS algorithm.
+
+`addNode(id: NodeId)`<br>
+Adds a node to the graph with id
+
+`removeNode(id: NodeId)`<br>
+Prints "Removed Node {id}"
+
+`addEdge(node0: NodeId, node1: NodeId)`<br>
+Adds a bidirectional edge between node 0 and node 1 in the graph
+
+`removeEdge(node0: NodeId, node1: NodeId)`<br>
+Print "Removed Edge between Node {node0} and Node {node1}"
+
+`addWeakEdge(node0: NodeId, node1: NodeId)`<br>
+Adds a weak/unidirectional edge from node 0 to node 1 in the graph
+
+`removeWeakEdge(node0: NodeId, node1: NodeId)`<br>
+Print "Removed Weak Edge between Node {node0} and Node {node1}"
 
 ### Nodes
 Nodes are the backbone of pathfinding. In this module it is decided to use nodes, graphs and proven algorithms to run onto these graphs. In the current implementation, nodes have a reference to an external array of edges, which are located in dynamically allocated memory. Edges internally are nothing more than a `Node*`. Which allows for much simplicity. When enough nodes are chained together, a network will start to exist, called a graph.
