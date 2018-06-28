@@ -6,81 +6,44 @@ Objects will be matched according to a ranking algorithm named [FLANN](https://w
 
 ## Functionalities
 ### Target Functionalities
-#### Sample images
-You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
-* **Including:**
-  * `#include sample_image.hpp`
-* **Instantiating:**
-  * `SampleImage sampleImage0;` : initialize without image path.
-  * `SampleImage sampleImage1(path);` : initialize with path to an image or camera address (0 to 9).
-* **Setters**
-  * `sampleImage1.setPath(path);` : set path to an image or camera address (0 to 9).
-  * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
-* **Getters**
-  * `sampleImage1.getPath();` : Get the path from the SampleImage.
-  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
-  * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+`OpenCV library`
+OpenCV will be installed and a setup guide will be written for a clean install for both Travis and the repo.
 
-#### Image Object
-* **Adding samples to container:**
-  * `addSample(sampleImage)` : Add a SampleImage object to the SampleImages container sampleImages.
-  * `addSamples(sampleImage[0..*])` : Add one or more SampleImage object to the SampleImages container sampleImages.
-* **Removing samples from container:**
-  * `deleteSample(image)` : Delete SampleImage
-  * `deleteSamples(images[0..*])` : Delete SampleImages
+#### Commands:
+`ImageObject class`
+ImageObject class that contains the image or image feed path. (image parser)
 
-* **Set the ImageObject image:**
-  * `setImage(image)` : Sets the ImageObject SampleImage image.
+`SampleImage class`
+SampleImage class that contains the sample library to extract features from. (image parser)
 
-* **Compare ImageObject with samples:**
-  * `compare()` : Compares the ImageObject image with the SampleImages in sampleImages to see whether the objects in sampleImages can be detected in image.
+`loadImage(image: image): imageObject`
+Loads in an image or image feed path
 
+`getResults(): image`
+returns the object recognized image.
 
-* **Load image**
-  * `loadImage(image)` : Loads in an image or image feed path.
+`extractFeatures(image: SampleImage): FeatureList`
+extracts the features of the sample image and creates a feature list.
 
-* **Get resulting image:**
-  * `getResults()` : return the object recognized image.
+`detectFeatures(features: FeatureList): image`
+detects given features of the loaded image or image feed path.
 
-* **Feature extraction:**
-  * `extractFeatures(image: SampleImage)` : Extracts the features of the sample image and creates a feature list.
+`getResultsMetaData(): MetaData`
+Returns the metadata such as position, orientation etc. of the recognized result image.
 
-* **Feature detection:**
-  * `detectFeatures(features: FeatureList)`: Detects given features of the loaded image or image feed path.
-
-* **Get MetaData results:**
-  * `getResultsMetaData()` : Returns the metadata such as position, orientation etc. of the recognized result image.
+`displayFeatures(image: image)`
+displays the current recognized features on-screen.
 
 ### Current Functionalities
-#### Sample images
-You can make SampleImage objects which hold an openCV cv::Mat image, source path to the image, and an isValid Boolean to keep track whether a path is valid or not.
-* **Including:**
-  * `#include sample_image.hpp`
-* **Instantiating:**
-  * `SampleImage sampleImage0;` : initialize without image path.
-  * `SampleImage sampleImage1(path);` : initialize with path to an image or camera address (0 to 9).
-* **Setters**
-  * `sampleImage1.setPath(path);` : set path to an image or camera address (0 to 9).
-  * `sampleImage1.setPath(sampleImage0);` : set the image path with the image path of an other SampleImage.
-* **Getters**
-  * `sampleImage1.getPath();` : Get the path from the SampleImage.
-  * `sampleImage1.getImage();` : Get the cv::Mat image from the SampleImage. In case a camera is used as source, this function will also update the image with the current image from the camera. This way, the function can be used in a loop to get a live feed.
-  * `sampleImage1.getIsValid();` : Get the current status of the path; valid or invalid.
+`OpenCV library`
+OpenCV will be installed and a setup guide will be written for a clean install for both travis and the repo.
 
-#### Image Object
-The current state of ImageObject is mostly dummy implemented methods, they do nothing in their current state.
-* **Adding samples to container:**
-  * `addSample(SampleImage sampleImage)` : dummy
-  * `addSample(SampleImage sampleImage)` : dummy
-* **Removing samples from container:**
-  * `deleteSample()` : dummy
-  * `deleteSamples()` : dummy
+#### Commands:
+`ImageObject class`
+ImageObject class that contains the image or image feed path. (image parser)
 
-* **Set the ImageObject image:**
-  * `setImage(image)` : dummy
-
-* **Compare ImageObject with samples:**
-  * `compare()` : dummy
+`SampleImage class`
+SampleImage class that contains the sample library to extract features from. (image parser)
 
 ## Required Hardware
 This module uses only a PC and an USB webcam, therefore there is no pin layout required.
