@@ -1,3 +1,4 @@
+
 Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
 ## Description
@@ -13,19 +14,17 @@ This module is the controller for a moving platform. A platform can hold other m
 TODO
 
 ## Required Hardware
-(Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
 
-### Motor controller submodule
-The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
-When you pull the repository, you can pull the submodule by executing the following command: `git submodule update --init --recursive`  
-Make sure to keep the submodule up to date by using `git pull origin master` inside the submodule, or using `git submodule foreach git pull origin master` in the moving platform repo.  
-For this to work, some cmake have been modified, so when updating the build environment, make sure to do the following:  
-In the `BuildModule.cmake`, make sure to include `include_directories (modules/MOTOR_CONTROLLER/src/)`  
-In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` in the `include_directories`  
-And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
-If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
+* Mounting platform
+* LiPo batterij 11,1V 3300 mAh met Dean connector
+* Wheel kit 125 mm with DC motor and mounting bracket. Set of 2
+* swivel skate wheels. Set of 2
+* Powerbank for the extern modules
+* Arduino due for the motor controller
+* Various jumper cable to connect everything  
+* Qik 2S12V10 motor controller (This is an other option besides the motor controller submodule.)
 
-### Qik 2S12V10 motor controller
+#### Qik 2S12V10 motor controller
 As addition to the Motor Controller submodule, you can use the Qik 2S12V10 motor controller.  
 This is a dual H-bridge motor controller chip that is simple to use yet very powerful. A basic interface class has been made that can communicate with the chip and control the two attached motors.  
 
@@ -37,10 +36,28 @@ To initialize the motor controller in your code, you first have to define UARTLi
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
 
 ## Software Dependencies
-TODO
+**R2D2-2018 Arduino Build Environment**<br>
+Link: https://github.com/R2D2-2018/Build-environment
+
+**R2D2-2018 UART_LIB**<br>
+Link: https://github.com/R2D2-2018/UART_LIB
+
+**R2D2-2018 hwlib**<br>
+Link: https://github.com/R2D2-2018/hwlib
+
+**R2D2-2018 Motor Controller**<br>
+Link: https://github.com/R2D2-2018/MOTOR_CONTROLLER
 
 ### Install and user guide
-TODO
+#### Motor controller submodule
+The moving platform uses the [motor controller module](https://github.com/R2D2-2018/R2D2-2018/wiki/Motor-Controller) as a submodule so that it can directly embed the motor interface.  
+When you pull the repository, you can pull the submodule by executing the following command: `git submodule update --init --recursive`  
+Make sure to keep the submodule up to date by using `git pull origin master` inside the submodule, or using `git submodule foreach git pull origin master` in the moving platform repo.  
+For this to work, some cmake have been modified, so when updating the build environment, make sure to do the following:  
+In the `BuildModule.cmake`, make sure to include `include_directories (modules/MOTOR_CONTROLLER/src/)`  
+In the `TestModule.cmake`, make sure to include `modules/MOTOR_CONTROLLER/src/` in the `include_directories`  
+And lastly the right files have to be included in the `Sources.cmake` from the submodule, for example `modules/MOTOR_CONTROLLER/src/motor_interface.cpp`  
+If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
 ## Class Diagram
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg) 
@@ -53,6 +70,40 @@ https://drive.google.com/file/d/1FBoHjlTP7IrSLqvJDskM-EGZDYgGyu2Z/view?usp=shari
 TODO
 
 ## Development Log
+### Sprint 6 (scrum team 4)
+This week was spent on implementing a motor interface into the moving platform.  
+We decided to use the Qik2S12V10 in addition to the existing motor interface because we already had one laying around in the Techlab which we could use and we needed something to invest our time into.  
+The development of the interface for this motor controller went smoothly, but during the implementation of it into our moving platform we ran into a big problem however. To figure out how far we've driven, we need to keep track of the hall sensor on the motor, but this means that while you're doing this, you can't do anything else.  
+A way to solve this would have been to use something like RTOS from Wouter van Ooijen, but we didn't have enough time to implement this.
+
+### Sprint 5 (scrum team 4)
+This sprint the interface of the module has been changed a bit (see new class diagram). The module MotorController has been added to the git repo as a submodule. Unfortunately our module uses the master branch on the MotorController module, and the pull request for that module to master had not been approved. This sprint all the methods showed in the class diagram have been defined but they print dummy messages, or do nothing, instead of calling the MotorController submodule.
+
+### Sprint 4
+initial and [Class diagrams updated](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
+
+Completed cards:
+- VS1 https://trello.com/c/Avnecwds/5-vs1-classes-and-functions
+
+### Sprint 3
+initial and [Class diagrams](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
+
+Completed cards:
+ \-
+
+Note:
+Waiting for motor module for the implementation of movement. (again) (again)
+
+### Sprint 2
+Recreating slices and backlog according to new plan
+Had our slices reviewed Sunday
+
+Completed cards:
+\- 
+
+Note:
+Waiting for motor module for the implementation of movement. (again)
+
 ### Sprint 1
 Completed cards:
 - [Base Platform] Scaled image to represent a platform (https://trello.com/c/t1D3120W/3-base-platform)
@@ -65,41 +116,6 @@ https://drive.google.com/open?id=1bOqnTbRCmP82yZ8PjrWOyqQvkEFAZJeT
 
 Note:
 Waiting for motor module for the implementation of movement.
-
-## Sprint 2
-Recreating slices and backlog according to new plan
-Had our slices reviewed Sunday
-
-Completed cards:
-- 
-
-Note:
-Waiting for motor module for the implementation of movement. (again)
-
-## Sprint 3
-initial and [Class diagrams](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
-
-Completed cards:
-- 
-
-Note:
-Waiting for motor module for the implementation of movement. (again) (again)
-
-## Sprint 4
-initial and [Class diagrams updated](https://drive.google.com/drive/folders/1NZhU3ccgfOVbSlD_LO_iXxuo5rymHLcw)
-
-Completed cards:
-- VS1 https://trello.com/c/Avnecwds/5-vs1-classes-and-functions
-
-## Sprint 5 (scrum team 4)
-This sprint the interface of the module has been changed a bit (see new class diagram). The module MotorController has been added to the git repo as a submodule. Unfortunately our module uses the master branch on the MotorController module, and the pull request for that module to master had not been approved. This sprint all the methods showed in the class diagram have been defined but they print dummy messages, or do nothing, instead of calling the MotorController submodule.
-
-## Sprint 6 (scrum team 4)
-This week was spent on implementing a motor interface into the moving platform.  
-We decided to use the Qik2S12V10 in addition to the existing motor interface because we already had one laying around in the Techlab which we could use and we needed something to invest our time into.  
-The development of the interface for this motor controller went smoothly, but during the implementation of it into our moving platform we ran into a big problem however. To figure out how far we've driven, we need to keep track of the hall sensor on the motor, but this means that while you're doing this, you can't do anything else.  
-A way to solve this would have been to use something like RTOS from Wouter van Ooijen, but we didn't have enough time to implement this.
-
 
 # Research Summary
 
