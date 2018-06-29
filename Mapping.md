@@ -69,7 +69,7 @@ Clears the entire map.
 # 5: Software Dependencies
 * [Development Workflow dependencies](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) 
 * [Build environment dependencies](https://github.com/R2D2-2018/Build-environment)
-* Custom Math library -> Pre-packaged with module (NOTE: This library uses floating-point operations for some calculations, especially those pertaining to angles. Feel free to change this to fixed-point operations in the future).
+* Custom Math library -> Pre-packaged with module. This module has been written before the R2D2 project started and thus is not subject to requirements in code standards made during this project. It should be taken as an external library. (NOTE: This library uses floating-point operations for some calculations, especially those pertaining to angles. Feel free to change this to fixed-point operations in the future).
 
 ## 5.1 Install guide
 * No additional software required
