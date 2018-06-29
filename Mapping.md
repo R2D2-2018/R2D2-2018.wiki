@@ -13,16 +13,52 @@ A robot running this module will map its surroundings by moving about and rotati
 ## 2: Functionalities
 
 ## 2.1: Target Functionality
-* The robot can move around in order to map, and it knows its exact location (moving platform).
+* The robot can move around in order to map and maintain its exact location (pref. using moving platform).
 * The robot can rotate around its sensor in order to take measurements over 360 degrees.
-* The robot reads out the sensor data, and creates a 2D map of it.
-* The map can be converted into a graph format used by path finding.
+* The robot reads out the sensor data and creates a two-dimensional map from it.
+* The map can be converted into the graph format used by path finding.
 
 ## 2.2: Current Functionalities
-* Dylan: [List of things the module is currently able to do]
+At its current state, this module is able to maintain a map in memory and fill in detected obstacles, provided that the (relative) position and the angle of the sensor are known.
+
+* `createNewMap(sizeX: int, sizeY: int, scale: int)`
+This function creates a new grid map of the given dimensions. The scale value determines how many real life centimeters will be represented by a single grid point.
+Not fully implemented yet!
+
+* `move(angle: Angle, distance: int)`
+This function needs to be called when the sensor is moved to a different location (by a moving platform for example). Angle is an absolute angle to a default 0 (This angle will also be applied to the sensors rotation). The distance is the number of centimetres the robot moved.
+Not fully implemented yet!
+
+* `getMap(): Map2D`
+This function returns the generated grid map.
+
+* `getGraph(): Graph`
+This function returns a dummy instance of the Graph format.
 
 ## 2.3: Link Functions
-* Dylan: [set of functions with their description which are used to communicate with another module or are important to know]
+* `const &getGrid() : const std::array<std::array<bool, X>, Y>`
+Returns the map as read-only nested array. A grid point is true when it is set as an obstacle and false otherwise.
+
+* `setRelativePointAsImpassable(Angle angle, double distance) : void`
+This function sets a relative point (defined by its relative angle and distance from the sensor) as 'impassable'; meaning it updates the grid map with a point which we count as obstruction.
+
+* `pointWithinMap(const Vector2D &point) : bool`
+Returns whether or not the given vector point is within the boundaries of the generated map.
+
+* `setSensorPosition(Vector2D newPosition) : void`
+Sets the absolute position of the sensor in the map to the vector given in the parameter.
+
+* `moveSensorCm(Angle angle, double distance, bool setRotation = false) : void`
+Move the sensor in the given direction (comprised of an angle and a distance). This method, in contrast with the last one, moves the sensor on the map by delta (relative) position instead of absolute. It also converts real-life data directly into data usable in the two-dimensional grid map.
+
+* `rotateSensor(Angle delta) : void`
+Rotates the sensor's locally saved angle when given a relative angle to move to.
+
+* `setSensorRotation(Angle angle) : void`
+Rotates the sensor's locally saved angle to the given absolute angle.
+
+* `clear(): void`
+Clears the entire map.
 
 # 3: Required Hardware
 * Hardware: [TFMini LIDAR](https://github.com/SeeedDocument/Grove-TF_Mini_LiDAR/raw/master/res/DE-LiDAR%20TFmini%20Datasheet-V1.7-EN.pdf)
@@ -48,6 +84,7 @@ Complete Class Diagram:
 Download link: [drive folder](https://drive.google.com/open?id=1FHsst7wN4EBR5vUG4AsSunOXeoOZVOpN)
 
 # 7: Tests
+As of the time of writing this, three individual tests have been made for this module. Namely a test for the Vector2D class, a test for the Map2D class and a test for the Angle class. The Vector2D unit test showcases the Vector2D class' capabilities (specifically the '+'-operator and the length() function). The Map2D unit test emulates a robot moving through the physical world and checks the error handling of the Map2D class. The Angle unit test verifies the Angle class' capabilities in converting between radian and degrees, handling negative angles and handling addition. All tests pass correctly as is proven by the following screenshot:
 ![test_mpping](https://user-images.githubusercontent.com/31725766/41976351-377c2bf4-7a1d-11e8-997b-a578fbc8cca0.jpg)
 
 # 8: Development Log

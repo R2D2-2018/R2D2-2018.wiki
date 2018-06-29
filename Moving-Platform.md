@@ -5,13 +5,31 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelSize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module. 
 
 ## Functionality
-### Target functionality
+This module was completely delivered. All core commands are implemented successfully and the moving platform is functional.
+
 * Move in a direction (forward or backward) for a distance in cm.
 * Adjust smoothing factor
 * Adjust speed
 * Rotate the platform for a certain degrees.
-### Current functionality
-TODO
+
+`emergencyStop(): void`
+Call the motorcontroller submodule to stop everything it is doing to stop the platform as quick as possible.
+`getSmoothing(): int`
+Get the smoothing rate.
+`getSpeed(): int`
+Get the current speed of the platform.
+`getWheelSize(): int`
+Get the wheel size in millimeter.
+`move(distance: int, direction: enum): void`
+Call the submodule motorcontroller interface to move the motors in  _direction_  for  _distance_  amount of cm.
+`rotate(angle: int): void`
+Call the submodule motorcontroller interface to turn the platform a certain angle. The range is between -360 and 360.
+`setSmoothing(newSmoothing: int): void`
+Set the smoothing rate.
+`setSpeed(newSpeed: int): void`
+This function sets the speed of the platform. The range is between 0 and 255.
+`setWheelsize(newWheelsize: int): void`
+Set the wheel size in millimeter.
 
 ## Required Hardware
 
@@ -33,7 +51,13 @@ The communication of the chip goes via a serial connection, for which you have t
 To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);
 
 ### Pin Layout Diagram
-![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
+![Moving Platform Hardware Schematic](img/moving-platform-hardware-schematic.png)
+<sup>Pin Layout Schematic Explaining the Hardware of the Moving Platform</sup>
+| Element | Description |
+| :-------------: | ------------ |
+| Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
+| 12v battery | Provides 12v to to the motors. |
+| Motor & Hall sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
