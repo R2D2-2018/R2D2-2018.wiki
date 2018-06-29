@@ -129,16 +129,16 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 | Element       | Description   |
 | :-----------: |---------------|
-|IOInterfaceListener| Unused|
-|IOInterface| Unused|
-|Command| Unused|
-|NavigationEngine| Unused|
+|IOInterfaceListener| Abstract interface class for an Interface Listener object|
+|IOInterface| Unimplemented|
+|Command| Unimplemented|
+|NavigationEngine| |
 |Vector2f| Abstract datatype for a 2d float coordinate|
-|PositionModule| Unused|
+|PositionModule| Unimplemented|
 |NavigationPath| A container class that consists of a vector2f array, signifying the coordinates of the path to be navigated |
 |Coordinate3D| Abstract datatype consisting of 3 int16_t variables ( x, y, and z ) used to store positions represented in a 3D space |
 |MPU9250Interface| Interface for the MPU-9250, consisting of all methods necessary to read values from the gyroscope and accelerometer. |
-|Path| No code avaiable|
+|Path| Unimplemented|
 
 ## Tests
 
