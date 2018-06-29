@@ -132,7 +132,7 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 |IOInterfaceListener| Abstract interface class for an Interface Listener object|
 |IOInterface| Unimplemented|
 |Command| Unimplemented|
-|NavigationEngine| |
+|NavigationEngine| Unimplemented. This class should act as an engine for the Navigation, cycling through the NavigationPath in order to arrive at a given destination|
 |Vector2f| Abstract datatype for a 2d float coordinate|
 |PositionModule| Unimplemented|
 |NavigationPath| A container class that consists of a vector2f array, signifying the coordinates of the path to be navigated |
