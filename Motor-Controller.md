@@ -73,12 +73,13 @@ Get the angle of the motor.
 This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
+> (@Jeffrey: maak updated klasse diagram)
 ![image](https://user-images.githubusercontent.com/22635990/41880963-3730c14c-78e1-11e8-99cc-ef83564dc7d4.png)
 ### Uitleg
-> Uitleg over class diagram (kijk naar de pathfinding module voor reference)
+> (@Jeffrey:  Uitleg over class diagram (kijk naar de pathfinding module voor reference)
 
 ## Tests
-> Tests
+> (@Jeffrey: Run the code through travis and locally to see if tests fail/pass and make a video/pictures of the module in action, look at https://github.com/R2D2-2018/R2D2-2018/wiki/Strain-gauge#tests for reference)
 
 ## Development Log
 ### Sprint 7
