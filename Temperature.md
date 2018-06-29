@@ -26,8 +26,43 @@ This module will be able to measure the environmental temperature in Celsius. It
 
 The module measures the current environmental temperature at a given interval. The sensors are polled for their temperature values. A temperature threshold can also be set and once the threshold is passed the module sends out a warning.
 
-## Functionalities
-Returns the environmental temperature at set intervals.
+## Functionality
+Read the temperature from multiple types of temperature sensors. And check if threshold is passed.
+
+### Target functionality
+`DHT11(pin: hwlib::pin_in)`
+Construct a DHT11 object.
+
+`DHT22(pin: hwlib::pin_in)`
+Construct a DHT22 object.
+
+`getTemperature():int`
+Return the real temperature of the environment.
+
+`setTreshold(value:int)`
+Set a threshold value.
+
+`getTreshold():int`
+Get the set treshold value.
+
+`checkTreshold(value:int):bool`
+Check if sensor value is above treshold.
+
+### Current functionality
+`DHT11(pin: hwlib::pin_in)`
+Construct a DHT11 object.
+
+`DHT22(pin: hwlib::pin_in)`
+Construct a DHT22 object.
+
+`getTemperature():int`
+Return the real temperature of the environment.
+
+`setTreshold(value:int)`
+Set a threshold value.
+
+`getTreshold():int`
+Get the set treshold value.
 
 ## Required Hardware
 The following hardware is required/used for this module:
