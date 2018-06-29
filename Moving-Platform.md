@@ -1,4 +1,5 @@
 
+
 Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
 ## Description
@@ -12,31 +13,23 @@ This module was completely delivered. All core commands are implemented successf
 * Adjust speed
 * Rotate the platform for a certain degrees.
 
-`emergencyStop(): void`<br>
+`emergencyStop(): void`
 Call the motorcontroller submodule to stop everything it is doing to stop the platform as quick as possible.
-
-`getSmoothing(): int`<br>
+`getSmoothing(): int`
 Get the smoothing rate.
-
-`getSpeed(): int`<br>
+`getSpeed(): int`
 Get the current speed of the platform.
-
-`getWheelSize(): int`<br>
+`getWheelSize(): int`
 Get the wheel size in millimeter.
-
-`move(distance: int, direction: enum): void`<br>
+`move(distance: int, direction: enum): void`
 Call the submodule motorcontroller interface to move the motors in  _direction_  for  _distance_  amount of cm.
-
-`rotate(angle: int): void`<br>
+`rotate(angle: int): void`
 Call the submodule motorcontroller interface to turn the platform a certain angle. The range is between -360 and 360.
-
-`setSmoothing(newSmoothing: int): void`<br>
+`setSmoothing(newSmoothing: int): void`
 Set the smoothing rate.
-
-`setSpeed(newSpeed: int): void`<br>
+`setSpeed(newSpeed: int): void`
 This function sets the speed of the platform. The range is between 0 and 255.
-
-`setWheelsize(newWheelsize: int): void`<br>
+`setWheelsize(newWheelsize: int): void`
 Set the wheel size in millimeter.
 
 ## Required Hardware
@@ -65,8 +58,8 @@ To initialize the motor controller in your code, you first have to define UARTLi
 | Element | Description |
 | :-------------: | ------------ |
 | Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
-| Motor with Hall Sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
-| Qik 2S12V10 | UART DC motor controller. This hardware block turns serial commands into DC voltages being ran over the motors. |
+| 12v battery | Provides 12v to to the motors. |
+| Motor & Hall sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
@@ -93,11 +86,7 @@ And lastly the right files have to be included in the `Sources.cmake` from the s
 If this all works correctly you should be able to include the motor controller like normal `#include "motor_interface.hpp"`
 
 ## Class Diagram
-![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg) 
-
-Link to the class diagram on draw.io, editable for everyone: 
-
-https://drive.google.com/file/d/1FBoHjlTP7IrSLqvJDskM-EGZDYgGyu2Z/view?usp=sharing
+![](img/ClassDiagram_MovingPlatform.png) 
 
 ## Tests
 TODO
