@@ -1,4 +1,4 @@
-Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
+Links: [Trello](https://trello.com/c/AjkcD01d/90-bluetooth), [Repository](https://github.com/R2D2-2018/BLUETOOTH)
 
 # Table of Contents
 - [Table of Contents](#table-of-contents)
@@ -100,10 +100,11 @@ Then, follow these instructions:
 ### User Guide
 
 #### Example Code
-In the following example, the HC-06 will act as a master listening for a slave. When a slave is connected using the correct pin code, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
+In the following example, the HC-06 will act as a slave listening for a master. When a master is connected using the correct pin code, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
 
-While a slave device is connected, and there is data available (```connection.available()```) we will print out all available data packets. In our case, the size of a single data packet is **60 bytes**.
+While a master device is connected, and there is data available (```connection.available()```) we will print out all available data packets. In our case, the size of a single data packet is **60 bytes**.
 
+**HC-06 code (slave)**
 ```cpp
 #include "hc-05.hpp"
 #include "hc-06.hpp"
@@ -114,38 +115,120 @@ int main() {
     WDT->WDT_MR = WDT_MR_WDDIS;
     hwlib::wait_ms(1000);
     UARTLib::HardwareUART connection(9600, UARTLib::UARTController::ONE);
+
+    ///< The HC-06 currently only supports slave mode.
     Bluetooth::HC06 bluetooth(connection);
 
+    ///< Set the slave data communication baudrate to 9600.
     if (bluetooth.setBaud(Bluetooth::HC06::BaudRates::FOUR)) {
         hwlib::cout << "Set baudrate to: " << bluetooth.getBaud() << hwlib::endl;
     } else {
         hwlib::cout << "Could not set baudrate" << hwlib::endl;
     }
 
+    /// Set very insecure pin code. You may want to change this.
     if (bluetooth.setPincode("1234")) {
         hwlib::cout << "Set pincode to " << bluetooth.getPincode() << hwlib::endl;
     } else {
         hwlib::cout << "Could not set pin" << hwlib::endl;
     }
 
+    ///< No parity mode.
     if (bluetooth.setParityCheckMode(Bluetooth::HC06::ParityModes::NONE)) {
         hwlib::cout << "Set parityMode to " << static_cast<int>(bluetooth.getParityCheckMode()) << hwlib::endl;
     } else {
         hwlib::cout << "Could not set parity" << hwlib::endl;
     }
 
-    constexpr size_t dataSize = 60;
+    const size_t dataSize = 60;
     while (true) {
         if (bluetooth.isConnectedToBlueTooth()) {
+            ///< While as data connection is established, dump all data onto the console window.
             if (connection.available() > dataSize) {
                 hwlib::cout << bluetooth.receive<dataSize>();
             }
         } else {
+            ///< Print my own Bluetooth device name and the pair status. 
             hwlib::cout << bluetooth.getName() << ": " << ((bluetooth.testConnection()) ? "Connected" : "Not connected")
                         << hwlib::endl;
         }
     }
+```
 
+To be able to test the communication with a slave (master -> slave), we need to setup a master. In our case, the HC-05 will do the job.
+Note that the HC-05 uses a 38400 baudrate as default for serial communication. If one deside to change this setting, the change must performed in the following example as well:
+```cpp
+UARTLib::HardwareUART connectionMaster(38400, UARTController::ONE);
+```
+
+**HC-05 code (master)**
+```cpp
+#include "hc-05.hpp"
+#include "hc-06.hpp"
+#include "uart_lib.hpp"
+#include "wrap-hwlib.hpp"
+
+int main() {
+    WDT->WDT_MR = WDT_MR_WDDIS;
+    hwlib::wait_ms(1000);
+
+    ///< Setup a serial connection.
+    UARTLib::HardwareUART connectionMaster(38400, UARTController::ONE);
+
+    HC05 master(connectionMaster);
+
+    ///< Enable HC05 master mode.
+    master.setMode(1);
+
+    ///< Wait a little bit to setup everything properly.
+    hwlib::wait_ms(1000);
+
+    ///< Reset HC05 settings.
+    master.resetSettings();
+
+    ///< Send communication baudrate to 9600.
+    master.setBaud(HC05::BaudRates::FOUR);
+    master.setPincode("1234");
+
+    ///< Set the module to make pair with the other Bluetooth module (specified address).
+    master.setConnectMode(0);
+
+    ///< Communication role is master.
+    master.setRole(1);
+
+    ///< Reset the HC-05.
+    master.reset();
+    master.initSPP();
+
+    ///< 98D3,31,FC7389 is the device ID of our HC-06 slave.
+    ///< Users should change this if there device has another ID.
+    master.pair("98D3,31,FC7389");
+    master.bind("98D3,31,FC7389");
+
+    ///< Establish a data connection.
+    master.connect("98D3,31,FC7389");
+    while (true) {
+        char choice;
+        hwlib::string<60> command;
+        hwlib::cin >> choice;
+        hwlib::cout << choice << hwlib::endl;
+        if (choice == '1') {
+            command = "CN";
+        } else if (choice == '2') {
+            command = "OK";
+        } else if (choice == '3') {
+            /// Make some dummy data.
+            command = "\n  .=.\n '==c|\n [)-+|\n //'_|\n/]==;\\\nR2D2 2018 Team 4\n";
+        } else if (choice == '4') {
+            master.connect("98D3,31,FC7389");
+        }
+
+        hwlib::cout << command << hwlib::endl;
+
+        ///< Send a command to the slave.
+        master.send(command);
+    }
+}
 ```
 
 ## Class Diagram
