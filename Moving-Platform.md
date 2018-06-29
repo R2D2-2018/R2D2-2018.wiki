@@ -3,8 +3,6 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 ## Description
 This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelSize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module. 
 
-A technique called ESC can be utilized for better yaw stability on the road. This ensures the motors “drive more in a straight line”. To ensure the motor power is divided evenly, the platform should be 4WD. Better shock stabilization (suspension pitch) when driving on a bumpy road can be realised by using polyurethane bushing for wheel shafts in combination with coil overs and wider tires.
-
 ## Functionality
 ### Target functionality
 * Move in a direction (forward or backward) for a distance in cm.
@@ -113,3 +111,5 @@ The recommendations that fit will all and any platform are omni-directional whee
 
 ### Stabilization and handling
 There are two platform stabilization methods. Only one is relevant for our scope and project, which is piston suspension. The method uses two piston for left-to-right and up-down movement of the platform. A special sensor measures the roll and pitch of the platform and raises and lower the platform until there is no offset from the stable threshold. The frame beneath the platform which houses the motors is light and wider than its length to for a lower centre of mass for better handling. The weight of the object on the frame are placed in the center for better centre of gravity height. A can be used for steering to precisely rotate the wheelbase a certain degrees around the axis. If high torque (for larger platforms) is required a stepper motor is a better option.
+
+A technique called ESC can be utilized for better yaw stability on the road. This ensures the motors “drive more in a straight line”. To ensure the motor power is divided evenly, the platform should be 4WD. Better shock stabilization (suspension pitch) when driving on a bumpy road can be realised by using polyurethane bushing for wheel shafts in combination with coil overs and wider tires.
