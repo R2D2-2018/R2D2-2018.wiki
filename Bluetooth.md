@@ -62,13 +62,15 @@ Currently, it is possible to:
 - Send/receive data and forward it
 - Scan for available devices
 
-### Target functionality
+### Future functionality
+In the future, the following improvements need to be implemented:
+#### Codebase
+- Code should better support unit testing by decoupling hardware.
+- Bring HC-05 and HC-06 under one super class, so developers may use the same interface for both devices with the use of polymorphism. This also prevents the literal copying of member functions.
+- Baudrate and ParityCheckMode are stored incorrectly, this needs to be reversed (see tests).
 
-### Codebase
-- Bring HC-05 and HC-06 under one super class, so developers may use the same interface for both devices with the use of polymorphism.
-
-### Hardware related
-- Users can use the HC-05 in slave/master mode, but the HC-06 only in slave mode. The HC-06 supports master mode as well, so it should be implemented within a next sprint.
+#### Hardware related
+- Users can use the HC-05 in slave/master mode, but the HC-06 only in slave mode. The HC-06 supports master mode as well, but this has not been properly tested yet.
 
 ## Required Hardware
 - HC-06
