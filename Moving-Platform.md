@@ -4,13 +4,31 @@ Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelSize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module. 
 
 ## Functionality
-### Target functionality
+This module was completely delivered. All core commands are implemented successfully and the moving platform is functional.
+
 * Move in a direction (forward or backward) for a distance in cm.
 * Adjust smoothing factor
 * Adjust speed
 * Rotate the platform for a certain degrees.
-### Current functionality
-TODO
+
+`emergencyStop(): void`
+Call the motorcontroller submodule to stop everything it is doing to stop the platform as quick as possible.
+`getSmoothing(): int`
+Get the smoothing rate.
+`getSpeed(): int`
+Get the current speed of the platform.
+`getWheelSize(): int`
+Get the wheel size in millimeter.
+`move(distance: int, direction: enum): void`
+Call the submodule motorcontroller interface to move the motors in  _direction_  for  _distance_  amount of cm.
+`rotate(angle: int): void`
+Call the submodule motorcontroller interface to turn the platform a certain angle. The range is between -360 and 360.
+`setSmoothing(newSmoothing: int): void`
+Set the smoothing rate.
+`setSpeed(newSpeed: int): void`
+This function sets the speed of the platform. The range is between 0 and 255.
+`setWheelsize(newWheelsize: int): void`
+Set the wheel size in millimeter.
 
 ## Required Hardware
 (Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
