@@ -1,14 +1,18 @@
 Trello link: https://trello.com/c/Q4Z5RcuN/60-moving-platform
 
-# Module
 ## Description
-This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelsize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module.
+This module is the controller for a moving platform. A platform can hold other modules and move them around together. The module will store the speed, direction, wheelSize and smoothing factor. It will have an interface to rotate the platform, move a certain distance and an emergencyStop. The module is not responsible for calling the motors directly, but it will use the MotorController module. 
 
-## Functionalities
+A technique called ESC can be utilized for better yaw stability on the road. This ensures the motors “drive more in a straight line”. To ensure the motor power is divided evenly, the platform should be 4WD. Better shock stabilization (suspension pitch) when driving on a bumpy road can be realised by using polyurethane bushing for wheel shafts in combination with coil overs and wider tires.
+
+## Functionality
+### Target functionality
 * Move in a direction (forward or backward) for a distance in cm.
 * Adjust smoothing factor
 * Adjust speed
 * Rotate the platform for a certain degrees.
+### Current functionality
+TODO
 
 ## Required Hardware
 (Qik 2S12V10 motor controller) This is an other option besides the motor controller submodule.
@@ -31,18 +35,27 @@ To setup the Qik 2S12V10, you can hook up any DC power source to the + and - pin
 The communication of the chip goes via a serial connection, for which you have to use the tx and rx pins on your chip and your arduino. Make sure the tx goes into the rx and vice versa.  
 To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);
 
-## Hardware schematic
+### Pin Layout Diagram
 ![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
 
+## Software Dependencies
+TODO
+
+### Install and user guide
+TODO
+
 ## Class Diagram
-![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg)
+![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/9b6f2565401a13df6e8703a0354720da/classDiagram.jpg) 
 
 Link to the class diagram on draw.io, editable for everyone: 
 
 https://drive.google.com/file/d/1FBoHjlTP7IrSLqvJDskM-EGZDYgGyu2Z/view?usp=sharing
 
-# Development Log
-## Sprint 1
+## Tests
+TODO
+
+## Development Log
+### Sprint 1
 Completed cards:
 - [Base Platform] Scaled image to represent a platform (https://trello.com/c/t1D3120W/3-base-platform)
 
@@ -89,13 +102,14 @@ We decided to use the Qik2S12V10 in addition to the existing motor interface bec
 The development of the interface for this motor controller went smoothly, but during the implementation of it into our moving platform we ran into a big problem however. To figure out how far we've driven, we need to keep track of the hall sensor on the motor, but this means that while you're doing this, you can't do anything else.  
 A way to solve this would have been to use something like RTOS from Wouter van Ooijen, but we didn't have enough time to implement this.
 
-## Configuration
+
+# Research Summary
+
+### Configuration
 For a small platform, two small motors (i.e. servo, stepper or DC motor) should be enough. When wanting a bigger platform that could support more weight we recommend using four omni-directional wheels, with four wheel drive. By using separate motors to control the individual wheels the platform will become more agile and could turn 360 degrees. To ensure stability ball casters should be used to evenly distribute the weight.
 
 Since there are too many variables to consider there is not one recommendation to make. All possible choices are completely dependent on the requirements for the platform.
 The recommendations that fit will all and any platform are omni-directional wheels, ball casters, an emergency break within the software and a light but sturdy material like plastic or aluminium. 
 
-## Stabilization and handling
-There are two platform stabilization methods. Only one is relevant for our scope and project, which is piston suspension. The method uses two piston for left-to-right and up-down movement of the platform. A special sensor measures the roll and pitch of the platform and raises and lower the platform until there is no offset from the stable threshold. The frame beneath the platform which houses the motors is light and wider than its length to for a lower centre of mass for better handling. The weight of the object on the frame are placed in the center for better centre of gravity height. A can be used for steering to precisely rotate the wheelbase a certain degrees around the axis. If high torque (for larger platforms) is required a stepper motor is a better option.  
-
-A technique called ESC can be utilized for better yaw stability on the road. This ensures the motors “drive more in a straight line”. To ensure the motor power is divided evenly, the platform should be 4WD. Better shock stabilization (suspension pitch) when driving on a bumpy road can be realised by using polyurethane bushing for wheel shafts in combination with coil overs and wider tires.  
+### Stabilization and handling
+There are two platform stabilization methods. Only one is relevant for our scope and project, which is piston suspension. The method uses two piston for left-to-right and up-down movement of the platform. A special sensor measures the roll and pitch of the platform and raises and lower the platform until there is no offset from the stable threshold. The frame beneath the platform which houses the motors is light and wider than its length to for a lower centre of mass for better handling. The weight of the object on the frame are placed in the center for better centre of gravity height. A can be used for steering to precisely rotate the wheelbase a certain degrees around the axis. If high torque (for larger platforms) is required a stepper motor is a better option.
