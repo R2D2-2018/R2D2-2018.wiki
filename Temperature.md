@@ -124,8 +124,15 @@ hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
 This software only needs hwlib wich comes with the development environment.
 
 # Class diagram
-The class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function.
+ Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function.
 ![](https://i.imgur.com/avRxlKm.jpg)
+
+| Element       | Description   |
+| :-----------: |---------------|
+| Temperature Class | This superclass is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. |
+| DHT Class | The DHT sensor family all have the same interface. This superclass implements all the similar features so when other DHT sensors are added, only their specific code have to be added. |
+| DHT11 Class | This child class implements the specific code made for the DHT11 sensor. |
+| DHT22 Class | This child class implements the specific code made for the DHT22 sensor |
 
 # Tests
 Proof that the module is working correctly and does measure a real temeperature. 
