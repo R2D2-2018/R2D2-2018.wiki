@@ -2,11 +2,9 @@ Trello link: https://trello.com/c/vDK4pbjP/95-navigation
 
 ## Description
 
-_This part describes the goal of the module, briefly describing what it should be capable of. It mentions what hardware and software is necessary for implementing the module._
+This module requests a general map of the environment and its own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination and will generate the commands for the robot to move.
 
-This module primarily asks for it's own posission and data about it's environment and determines whether it should be moving, reached its destination or is in an idle state.
-
-This module requests a general map of the environment and it's own current position and that of its destination and a list of coordinates it should take in order to reach its destination. It then determines, based on the data, whether it's idle or should be moving towards the given destination and will generate the commands for the robot to move.
+In order to generate the proper commands, it makes use of a navigation sensor, the MPU-9250, which incorporates a gyroscope, an accelerometer and a magnetometer in order to determine velocity, direction and tilt of the vehicle or robot.
 
 ## Functionality
 
@@ -175,7 +173,7 @@ With the module at rest in a position as level as I could possibly get it, it is
 
 We would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s. This might be a slight error in calculation with a slight accuracy error, though. Further development would be required to minimize errors and convert values correctly.
 
-#### Accelerometer test 2 - Dynamic force of acceleration
+#### Dynamic force of acceleration
 
 ## Development Log
 
