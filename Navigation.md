@@ -54,23 +54,44 @@ The interface for the IO listener.
 `MPU9250Interface(&scl : hwlib::pin_oc, &sda : hwlib::pin_oc, MPUAddr : const int8_t)`<br>
 The interface for the mpu9250
 
-`getAccel()`<br>
-Gives back the acceleration from the MPU9250.
+`Coordinate3D getAccelerationCalibrateValues()`<br>
+Returns the acceleration calibration values from the MPU9250.
 
-`getGyro()`<br>
-Gives back the gyro values.
+`Coordinate3D getGyroscopeCalibrateValues()`<br>
+Returns the gyro calibration values from the MPU9250.
 
-`getMagn()`<br>
-Gives back the magnometer values.
+`Coordinate3D getMagnetometerCalibrateValues()`<br>
+Returns the magnometer calibration values from the MPU9250.
 
-`printValuesX_Y_Z(temp[3] : int16_t)`<br>
+`Coordinate3D getAccelerationValues()`<br>
+Returns the acceleration from the MPU9250.
+
+`Coordinate3D getGyroscopeValues()`<br>
+Returns the gyro values.
+
+`Coordinate3D getMagnetometerValues()`<br>
+Returns the magnometer values.
+
+`void saveAccelerationValues()`<br>
+Saves acceleration values to internal variable
+
+`void saveGyroscopeValues()`<br>
+Saves gyroscope values to internal variable
+
+`void printValuesX_Y_Z(temp[3] : int16_t)`<br>
 Prints the values of the given int16_t array in the format "X:% Y:% Z:%"
 
-`printValuesX_Y_Z(temp[3] : int32_t)`<br>
+`void printValuesX_Y_Z(temp[3] : int32_t)`<br>
 Prints the values of the given int32_t array in the format "X:% Y:% Z:%"
 
-`callibrate()`<br>
-Read data from start-up position and callibrate values. These values are saved and printed.
+`void calibrate()`<br>
+Read data from start-up position of the MPU-9250 and calibrate values. These values are saved and printed.
+
+`void printAccelerationGravity()`<br>
+Prints values of the accelerationValues Coordinate3D object in gravity(meter/second/100) the format "X:% Y:% Z:%
+
+`void printGyroscopeDegreeSec()`<br>
+Prints values of the gyroscopeValues Coordinate3D object in Degrees/sec the format "X:% Y:% Z:%
 
 `calculateNextPoint(path : pathId)`<br>
 Checks what direction the next point is if the map is a Manhattan Grid according to changes in x and y value.
