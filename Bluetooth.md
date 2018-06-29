@@ -4,6 +4,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
 - [Table of Contents](#table-of-contents)
     - [Description](#description)
     - [Functionality](#functionality)
+        - [Current functionality](#current-functionality)
     - [Required Hardware](#required-hardware)
     - [Pin Layout Diagram](#pin-layout-diagram)
         - [HC-05](#hc-05)
@@ -14,6 +15,8 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
         - [User Guide](#user-guide)
             - [Example Code](#example-code)
     - [Class Diagram](#class-diagram)
+        - [HC-05](#hc-05)
+        - [HC-06](#hc-06)
     - [Tests](#tests)
     - [Development Log](#development-log)
         - [Sprint 6 (team 4):](#sprint-6-team-4)
@@ -135,7 +138,11 @@ int main() {
 ```
 
 ## Class Diagram
-![](img/ClassDiagramBluetooth2.png)
+### HC-05
+![](img/class-diagram-hc05.png)
+
+### HC-06
+![](img/class-diagram-hc06.png)
 
 ## Tests
 TODO
