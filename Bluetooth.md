@@ -201,12 +201,15 @@ int main() {
     master.initSPP();
 
     ///< 98D3,31,FC7389 is the device ID of our HC-06 slave.
+    const char* deviceID = "98D3,31,FC7389";
+    
     ///< Users should change this if there device has another ID.
-    master.pair("98D3,31,FC7389");
-    master.bind("98D3,31,FC7389");
+    master.pair(deviceID);
+    master.bind(deviceID);
 
     ///< Establish a data connection.
-    master.connect("98D3,31,FC7389");
+    master.connect(deviceID);
+    
     while (true) {
         char choice;
         ///< Packet size is 60 bytes.
@@ -221,6 +224,7 @@ int main() {
             ///< Make some dummy data.
             command = "Hello World\n";
         } else if (choice == '4') {
+            ///< The user may want to reconnect if the connection is lost.
             master.connect("98D3,31,FC7389");
         }
 
