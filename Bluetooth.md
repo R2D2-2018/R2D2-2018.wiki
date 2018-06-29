@@ -209,6 +209,7 @@ int main() {
     master.connect("98D3,31,FC7389");
     while (true) {
         char choice;
+        ///< Packet size is 60 bytes.
         hwlib::string<60> command;
         hwlib::cin >> choice;
         hwlib::cout << choice << hwlib::endl;
@@ -217,8 +218,8 @@ int main() {
         } else if (choice == '2') {
             command = "OK";
         } else if (choice == '3') {
-            /// Make some dummy data.
-            command = "\n  .=.\n '==c|\n [)-+|\n //'_|\n/]==;\\\nR2D2 2018 Team 4\n";
+            ///< Make some dummy data.
+            command = "Hello World\n";
         } else if (choice == '4') {
             master.connect("98D3,31,FC7389");
         }
