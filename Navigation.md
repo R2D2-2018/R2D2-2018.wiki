@@ -127,6 +127,19 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 [[img/Navigation_Class_Diagram.png]]
 
+| Element       | Description   |
+| :-----------: |---------------|
+|IOInterfaceListener| Unused|
+|IOInterface| Unused|
+|Command| Unused|
+|NavigationEngine| Unused|
+|Vector2f| Abstract datatype for a 2d float coordinate|
+|PositionModule| Unused|
+|NavigationPath| A container that keeps track of locations during navigation |
+|Coordinate3D| Abstract datatype consisting of 3 int16_t variables ( x, y, and z ) used to store positions represented in a 3D space |
+|MPU9250Interface| Interface for the MPU-9250, consisting of all methods necessary to read values from the gyroscope and accelerometer. |
+|Path| No code avaiable|
+
 ## Tests
 
 Before progressing with reading, it should be noted that the Magnetometer is not functional. As such, none of the values actually represented by the sensor can be properly calibrated for drift. As such, these tests are only indications of how the sensor should work.
