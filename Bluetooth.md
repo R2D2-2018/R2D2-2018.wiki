@@ -190,7 +190,8 @@ int main() {
     master.setBaud(HC05::BaudRates::FOUR);
     master.setPincode("1234");
 
-    ///< Set the module to make pair with the other Bluetooth module (specified address).
+    ///< Set the module to make pair with the other Bluetooth module (specified address), 
+    ///< instead of trying to connect to every Bluetooth device in the environment.
     master.setConnectMode(0);
 
     ///< Communication role is master.
@@ -209,7 +210,7 @@ int main() {
 
     ///< Establish a data connection.
     master.connect(deviceID);
-    
+
     while (true) {
         char choice;
         ///< Packet size is 60 bytes.
@@ -225,7 +226,7 @@ int main() {
             command = "Hello World\n";
         } else if (choice == '4') {
             ///< The user may want to reconnect if the connection is lost.
-            master.connect("98D3,31,FC7389");
+            master.connect(deviceID);
         }
 
         hwlib::cout << command << hwlib::endl;
