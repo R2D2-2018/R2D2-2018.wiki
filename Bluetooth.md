@@ -160,7 +160,8 @@ Note that the HC-05 can be used in master/slave mode, and the HC-06 only in slav
 ![](img/class-diagram-hc06.png)
 
 ## Tests
-TODO, Willem
+A lot of functions of both the HC-05 and HC-06 can not be unit tested, because they are hardware dependent. For example, the setName() function will only update the local variable after successfully updating the actual name of the hardware module. As this is not connected during testing, the name will not be updated. The same goes for setPincode().
+There is also an issue with the setBaud() and setParityCheckMode() functions, which require a value from their own enum classes, which are then incorrectly mapped (in reverse) to their values. So if, for example, you were to call setBaud(HC05::BaudRates::ONE), the baudrate will not take the lowest available, but the highest. The same issue arises with setParityCheckMode().
 
 ## Development Log
 ### Delivery sprint
