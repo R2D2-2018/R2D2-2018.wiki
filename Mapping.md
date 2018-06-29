@@ -84,6 +84,7 @@ Complete Class Diagram:
 Download link: [drive folder](https://drive.google.com/open?id=1FHsst7wN4EBR5vUG4AsSunOXeoOZVOpN)
 
 # 7: Tests
+As of the time of writing this, three individual tests have been made for this module. Namely a test for the Vector2D class, a test for the Map2D class and a test for the Angle class. The Vector2D unit test showcases the
 ![test_mpping](https://user-images.githubusercontent.com/31725766/41976351-377c2bf4-7a1d-11e8-997b-a578fbc8cca0.jpg)
 
 # 8: Development Log
