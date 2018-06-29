@@ -25,10 +25,10 @@ Links: [Trello](https://trello.com/c/AjkcD01d/90-bluetooth), [Repository](https:
         - [Delivery sprint](#delivery-sprint)
         - [Sprint 6 (team 4):](#sprint-6-team-4)
         - [Sprint 5 (team 4):](#sprint-5-team-4)
-        - [Sprint 4:](#sprint-4)
-        - [Sprint 3:](#sprint-3)
-        - [Sprint 2:](#sprint-2)
-        - [Sprint 1:](#sprint-1)
+        - [Sprint 4 (team 3):](#sprint-4-team-3)
+        - [Sprint 3 (team 3):](#sprint-3-team-3)
+        - [Sprint 2 (team 3):](#sprint-2-team-3)
+        - [Sprint 1 (team 3):](#sprint-1-team-3)
     - [Research Summary](#research-summary)
 
 
@@ -243,7 +243,8 @@ Note that the HC-05 can be used in master/slave mode, and the HC-06 only in slav
 ![](img/class-diagram-hc06.png)
 
 ## Tests
-TODO, Willem
+A lot of functions of both the HC-05 and HC-06 can not be unit tested, because they are hardware dependent. For example, the setName() function will only update the local variable after successfully updating the actual name of the hardware module. As this is not connected during testing, the name will not be updated. The same goes for setPincode().
+There is also an issue with the setBaud() and setParityCheckMode() functions, which require a value from their own enum classes, which are then incorrectly mapped (in reverse) to their values. So if, for example, you were to call setBaud(HC05::BaudRates::ONE), the baudrate will not take the lowest available, but the highest. The same issue arises with setParityCheckMode().
 
 ## Development Log
 ### Delivery sprint
@@ -264,14 +265,14 @@ This sprint the connection with the HC-06 Bluetooth device was worked on. Becaus
 The HC-06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
 [[img/ClassDiagramBluetooth.png]]
 
-### Sprint 4:
+### Sprint 4 (team 3):
 * Getting travis to work (incomplete)
 * Tests
 * Clean up code
 * Fixed Bluetooth inheritance issue
 * Updated class diagram
 
-### Sprint 3:
+### Sprint 3 (team 3):
 * Extended Bluetooth interface and derived class
 * Updated Trello to the new standard
 * Setup UART connection to Bluetooth chip
@@ -279,12 +280,12 @@ The HC-06 class now has an implementation for setting the pin, baudrate and name
 
 ![Class Diagram Bluetooth](https://s22.postimg.cc/b5ho2zdkx/Class_Diagram_Bluetooth.png)
 
-### Sprint 2:
+### Sprint 2 (team 3):
 * Fixed Bluetooth build environment 
 * Updated Trello to the standard
 * Bluetooth interface class
 
-### Sprint 1:
+### Sprint 1 (team 3):
 * [Stub class](https://trello.com/c/9wHZOajP/9-stub-version-of-the-classes)
 * [Initial class diagram](https://trello.com/c/e3lS2kv6/10-initial-class-diagram)
 * [Documentation](https://trello.com/c/Rp0fRRNS/12-doxygen-documentation)
