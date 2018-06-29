@@ -3,12 +3,17 @@ Trello link: https://trello.com/c/sS2CtCCr/76-temperature
 # Table of Contents
 * [Module](#module)
    * [Description](#description)
-   * [Functionalities](#functionalities)
+   * [Functionality](#functionality)
+     * [Target functionality](#target-functionality)
+     * [Current functionality](#current-functionality)
    * [Required Hardware](#required-hardware)
+   * [Pin layout diagram](#pin-layout-diagram)
    * [Examples](#examples)
      * [DHT11](#dht11)
      * [DHT22](#dht22)
-   * [Evaluation](#evaluation)
+* [Software dependancies](#software-dependancies)
+* [Class diagram](#class-diagram)
+   * [Tests](#tests)
       * [Comparison with example code](#comparison-with-example-code)
       * [Real temperature comparison](#real-temperature-comparison)
       * [Unit tests](#unit-tests)
@@ -122,7 +127,7 @@ This software only needs hwlib wich comes with the development environment.
 The class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function.
 ![](https://i.imgur.com/avRxlKm.jpg)
 
-# Evaluation
+# Tests
 Proof that the module is working correctly and does measure a real temeperature. 
 ## Comparison with example code
 We tested our implementation with example code from the Arduino IDE. This code shows the same output as our sensor and therefore it can be concluded that our implementation is working.
@@ -139,24 +144,21 @@ To test the thresholding functionality a test class is made. In that test class 
 
 # Development Log
 
-## Sprint 1/2, Team 2
-- [Class Diagram Slice 1](https://drive.google.com/file/d/1aAaJmkkjnPOV4QxHnvWTn2XN0D53fZEs/view?usp=sharing)
-- [Slice 1](https://trello.com/c/1358suJk/3-vs1-setup-environment)
+## Sprint 6, team 5
+This sprint the thresholding is implemented and a lot of documentation is written to finish this module. The module is tested and described in the [Tests](#tests) section. The class diagram and the connection scheme are not changed. 
 
-Base build environment has been set up along with the first vertical slice of the module.
-It features an abstract class meant to resemble the sensor we will be using, with a DATA pin you can set upon creating the class and an internal variable that returns the current temperature. This will be our starting point.
-The slice has been wrapped up on friday and all of its intended functionality has been added to the development branch.
-[Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality) has been made & accepted by the board.
+## Sprint 5, team 5
+This week the class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
 
-It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
+![](https://i.imgur.com/avRxlKm.jpg)
 
-## Sprint 3, Team 2
-- [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 
-Based on feedback of a pull request from the development to master, the module folder itself has been adjusted. the previously written code has also been edited to conform code standards [>pull request<](https://github.com/R2D2-2018/TEMPERATURE/pull/2). An updated class diagram and electrical schematic were in the works, but it is still in a research state right now, as the DHT22 sensor requires a bit more finesse then initially thought.
-We've also looked at module to module communication for the DHT22 sensor. We've right now decided on an i2c connection, but will remain relatively flexible until the leads and other teams of bigger modules decide on theirs so that we can easily allow them to connect to them. The i2c decision is also based on the linker module.
+The thresholding functions are created and mostly implemented except the checkTreshold function, this on always returns false. It is now possible to set a treshold and retrieve the set treshold. 
 
-We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
+Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discovered that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
+
+The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, the left one is ground, middle right is data and right is VCC(3.3V).
+![](https://i.imgur.com/hkjHgOW.jpg)
 
 ## Sprint 4, Team 2
 - [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
@@ -179,21 +181,26 @@ Setup guide:
 3. Run the Run task
 4. Environment temperature should be shown in the terminal at 2 second intervals.
 
-## Sprint 5, team 5
-This week the class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function. 
+## Sprint 3, Team 2
+- [Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality)
 
-![](https://i.imgur.com/avRxlKm.jpg)
+Based on feedback of a pull request from the development to master, the module folder itself has been adjusted. the previously written code has also been edited to conform code standards [>pull request<](https://github.com/R2D2-2018/TEMPERATURE/pull/2). An updated class diagram and electrical schematic were in the works, but it is still in a research state right now, as the DHT22 sensor requires a bit more finesse then initially thought.
+We've also looked at module to module communication for the DHT22 sensor. We've right now decided on an i2c connection, but will remain relatively flexible until the leads and other teams of bigger modules decide on theirs so that we can easily allow them to connect to them. The i2c decision is also based on the linker module.
+
+We plan to finish the vertical slice 2, schematic and class diagram in sprint 4.
 
 
-The thresholding functions are created and mostly implemented except the checkTreshold function, this on always returns false. It is now possible to set a treshold and retrieve the set treshold. 
+## Sprint 1/2, Team 2
+- [Class Diagram Slice 1](https://drive.google.com/file/d/1aAaJmkkjnPOV4QxHnvWTn2XN0D53fZEs/view?usp=sharing)
+- [Slice 1](https://trello.com/c/1358suJk/3-vs1-setup-environment)
 
-Also the implementation for the DHT22 is new in this sprint, the code is verry similar to the DHT11. However I discovered that the hardware connection with the DHT22 is less reliable then the DHT11 but the code works and if a good connection with the DTH22 is made then it works fine and reliable. 
+Base build environment has been set up along with the first vertical slice of the module.
+It features an abstract class meant to resemble the sensor we will be using, with a DATA pin you can set upon creating the class and an internal variable that returns the current temperature. This will be our starting point.
+The slice has been wrapped up on friday and all of its intended functionality has been added to the development branch.
+[Slice 2](https://trello.com/c/kqjMg9Pf/22-vs2-dht-functionality) has been made & accepted by the board.
 
-The connection with the DTH22 is the same as the DHT11 but has one extra pin that is not used. See the image for wich pins are used, the left one is ground, middle right is data and right is VCC(3.3V).
-![](https://i.imgur.com/hkjHgOW.jpg)
+It is also decided that a DHT22 sensor will be used for environmental temperature reading, but we might have to keep the code flexible in the future to allow for other temperature sensors to be added as well.
 
-## Sprint 6, team 5
-This sprint the thresholding is implemented and a lot of documentation is written to finish this module. The module is tested and described in the [Evaluation](#evaluation) section. The class diagram and the connection scheme are not changed. 
 # Research Summary
 There were four sensor candidates.
 
