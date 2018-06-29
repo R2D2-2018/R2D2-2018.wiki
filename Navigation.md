@@ -173,7 +173,7 @@ For the static force of acceleration, we will demonstrate measuring gravity with
 
 With the module at rest in a position as level as I could possibly get it, it is clearly visible that a static force is measured at approximately -100m/s/100, or 1m/s on the Z-axis. When the module gets rotated, we can note that the static force exerted upon the module gets shifted to the other axes as well. 
 
-We would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s. This might be a slight error in calculation with a slight accuracy error, though.
+We would expect the initial value read to be around (-)9.8m/s, approximately the gravity on earth, but it is instead at about -1m/s. This might be a slight error in calculation with a slight accuracy error, though. Further development would be required to minimize errors and convert values correctly.
 
 #### Accelerometer test 2 - Dynamic force of acceleration
 
