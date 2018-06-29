@@ -12,23 +12,31 @@ This module was completely delivered. All core commands are implemented successf
 * Adjust speed
 * Rotate the platform for a certain degrees.
 
-`emergencyStop(): void`
+`emergencyStop(): void`<br>
 Call the motorcontroller submodule to stop everything it is doing to stop the platform as quick as possible.
-`getSmoothing(): int`
+
+`getSmoothing(): int`<br>
 Get the smoothing rate.
-`getSpeed(): int`
+
+`getSpeed(): int`<br>
 Get the current speed of the platform.
-`getWheelSize(): int`
+
+`getWheelSize(): int`<br>
 Get the wheel size in millimeter.
-`move(distance: int, direction: enum): void`
+
+`move(distance: int, direction: enum): void`<br>
 Call the submodule motorcontroller interface to move the motors in  _direction_  for  _distance_  amount of cm.
-`rotate(angle: int): void`
+
+`rotate(angle: int): void`<br>
 Call the submodule motorcontroller interface to turn the platform a certain angle. The range is between -360 and 360.
-`setSmoothing(newSmoothing: int): void`
+
+`setSmoothing(newSmoothing: int): void`<br>
 Set the smoothing rate.
-`setSpeed(newSpeed: int): void`
+
+`setSpeed(newSpeed: int): void`<br>
 This function sets the speed of the platform. The range is between 0 and 255.
-`setWheelsize(newWheelsize: int): void`
+
+`setWheelsize(newWheelsize: int): void`<br>
 Set the wheel size in millimeter.
 
 ## Required Hardware
@@ -57,8 +65,8 @@ To initialize the motor controller in your code, you first have to define UARTLi
 | Element | Description |
 | :-------------: | ------------ |
 | Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
-| 12v battery | Provides 12v to to the motors. |
-| Motor & Hall sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
+| Motor with Hall Sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
+| Qik 2S12V10 | UART DC motor controller. This hardware block turns serial commands into DC voltages being ran over the motors. |
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
