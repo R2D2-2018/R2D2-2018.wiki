@@ -83,6 +83,15 @@ Complete Class Diagram:
 
 Download link: [drive folder](https://drive.google.com/open?id=1FHsst7wN4EBR5vUG4AsSunOXeoOZVOpN)
 
+| Element       | Description   |
+| :-----------: |---------------|
+| Graph | This class is used as a mock class to represent a graph with nodes. The user can insert a list of nodes with their belonging edges. This class requires the Node class to function.|
+| Nodes | This class is used as an `ADT` to represent a node. Each node consists of an id with a pointer to its adjacent nodes |
+| Map2D | This is the highest level control class which uses a template instance to specify the size of the grid. It is dependent on the `Graph class` and `Round library`. It also uses the The `Angle` and `Vector2D` ADT classes; these are used for computational purposes. |
+| Angle | This class is used as an ADT to represent an angle. It can either be represented in radial or degree units, determined by the `AngleType` enumerator value. Support for negative and closed loop values is also implemented | 
+| Vector2D | This class is used as an ADT to represent a two dimensional vector. It contains all basic arithmetic operators (+, -, ==, *, and all corresponding assignment operators) as well as a length function. It also uses the math library for computational purposes |
+
+
 # 7: Tests
 As of the time of writing this, three individual tests have been made for this module. Namely a test for the Vector2D class, a test for the Map2D class and a test for the Angle class. The Vector2D unit test showcases the Vector2D class' capabilities (specifically the '+'-operator and the length() function). The Map2D unit test emulates a robot moving through the physical world and checks the error handling of the Map2D class. The Angle unit test verifies the Angle class' capabilities in converting between radian and degrees, handling negative angles and handling addition. All tests pass correctly as is proven by the following screenshot:
 ![test_mpping](https://user-images.githubusercontent.com/31725766/41976351-377c2bf4-7a1d-11e8-997b-a578fbc8cca0.jpg)

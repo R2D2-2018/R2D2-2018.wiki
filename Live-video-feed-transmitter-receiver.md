@@ -139,7 +139,10 @@ The PC version of the standard build environment should be enough to run this mo
 ![class-diagram](https://i.imgur.com/n8cTTtb.png)
 
 ## Tests
+On travis all tests pass as can be seen on [Travis](https://travis-ci.org/R2D2-2018/LIVE_VIDEO_FEED).
+![](https://screenshotscdn.firefoxusercontent.com/images/1ec418ce-77c8-4bf9-b35d-c8b465528b54.png)
 
+There are a few unit tests that are run. They test the UDP server and client implementation. They check if the port and ip adress are correctly set. Also a string is send from a client to a server and checked if received correctly.  
 
 ## Development Log
 ### Sprint 6

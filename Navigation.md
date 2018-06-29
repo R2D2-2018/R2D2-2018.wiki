@@ -12,8 +12,6 @@ This module requests a general map of the environment and it's own current posit
 
 ### Target functionality
 
-_This part describes what the module should be capable of when completely finished. This should contain all function calls as described in the 'Should do' of the Vertical Slices._
-
 `arrayToCoordinate3D(coordinates: int[3])`<br>
 Converting an array to a coordinate3D.
 
@@ -51,8 +49,6 @@ Prints result of calculateNextPoint.
 Checks whether the robot moves in a lineair direction and prints if forward or backwards movement is made.
 
 ### Current functionality
-
-_This part describes what the module should currently be capable of. This should logically contain all function calls from the 'Will do' and 'Does' as described in the latest finished Vertical Slice, as well as everything that was finished and delivered from the current Vertical Slice._
 
 `IOInterface(&listener : IOInterfaceListener)`<br>
 The interface for the IO listener.
@@ -131,6 +127,19 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 
 [[img/Navigation_Class_Diagram.png]]
 
+| Element       | Description   |
+| :-----------: |---------------|
+|IOInterfaceListener| Unused|
+|IOInterface| Unused|
+|Command| Unused|
+|NavigationEngine| Unused|
+|Vector2f| Abstract datatype for a 2d float coordinate|
+|PositionModule| Unused|
+|NavigationPath| Unused |
+|Coordinate3D| Abstract datatype consisting of 3 int16_t variables ( x, y, and z ) used to store positions represented in a 3D space |
+|MPU9250Interface| Interface for the MPU-9250, consisting of all methods necessary to read values from the gyroscope and accelerometer. |
+|Path| No code avaiable|
+
 ## Tests
 
 Before progressing with reading, it should be noted that the Magnetometer is not functional. As such, none of the values actually represented by the sensor can be properly calibrated for drift. As such, these tests are only indications of how the sensor should work.
@@ -145,39 +154,11 @@ Gyroscopes, or gyros, are devices that measure or maintain rotational motion. [.
 
 [Source](https://learn.sparkfun.com/tutorials/gyroscope/all)
 
-#### Gyroscope test 1 - Rotation in degrees/second
+#### Rotation in degrees/second
 
 A basic gyroscope measures rotation in degrees/second. This functionality is supported by this module, as can be seen [in this video.](https://youtu.be/WlcUlHvNQD4) 
 
 It is clearly visible that rotating the module in a certain direction immediately increases the values measured either positively or negatively. Bringing the module to a stop after rotating, puts these values back to rest at 0 degrees/second.
-
-#### Gyroscope test 2 - Static rotation
-
-[[img/Navigation_Gyroscope.png]]
-
-With the gyroscope set up in a clamp, as can be seen in the image above, in order to prevent it from moving and test static rotation, the following code was run in order to read out the results of static rotation in comparison to the calibrated values:
-
-```
-MPU9250Interface sensor(scl, sda, address);
-
-sensor.calibrate();
-
-Coordinate3D temp(sensor.getGyroscopeCalibrateValues());
-
-char someInput;
-
-    while (true) {
-        hwlib::cin >> someInput;
-
-        hwlib::cout << "Gyroscope: \n";
-        hwlib::cout << " X: " << (temp.getX() - sensor.getGyroscopeValues().getX()) << "/degrees\n";
-        hwlib::cout << " Y: " << (temp.getY() - sensor.getGyroscopeValues().getY()) << "/degrees\n";
-        hwlib::cout << " Z: " << (temp.getZ() - sensor.getGyroscopeValues().getZ()) << "/degrees" << hwlib::endl;
-    }
-```
-
-The output, however, was not as expected. With the sensor completely still, the output varied greatly. [This video shows more,](https://youtu.be/iQa-_OEz_hg) but it only shows the X-axis. However, since the X-axis already did not provide accurate results, it was unnecessary to test the other axes.<br>
-From this footage can be concluded that currently this module will not accurately read static rotation from the gyroscope.
 
 ### Accelerometer tests
 
@@ -185,7 +166,7 @@ Accelerometers are electromechanical devices that sense either static or dynamic
 
 [Source](https://learn.sparkfun.com/tutorials/accelerometer-basics)
 
-#### Accelerometer test 1 - Static force of acceleration
+#### Static force of acceleration
 
 For the static force of acceleration, we will demonstrate measuring gravity with the Accelerometer in a still position, using the `MPU9250Interface::printAccelerationGravity();` function call
 [The results of this test can be seen here.](https://youtu.be/VikZ36bt3QY)
