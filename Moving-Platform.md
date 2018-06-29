@@ -54,6 +54,7 @@ To initialize the motor controller in your code, you first have to define UARTLi
 ### Pin Layout Diagram
 ![Moving Platform Hardware Schematic](img/moving-platform-hardware-schematic.png)
 <sup>Pin Layout Schematic Explaining the Hardware of the Moving Platform</sup>
+
 | Element | Description |
 | :-------------: | ------------ |
 | Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
