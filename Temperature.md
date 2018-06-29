@@ -69,6 +69,9 @@ The following hardware is required/used for this module:
 - An Arduino DUE, used as microcontroller.
 - A DHT22 and/or DHT11 Temperature(and Humidity) Sensor, for environmental temperature sensing.
 
+## Pin layout diagram
+![](http://vandersluisonline.com/1/DHT11&DHT22.png)
+
 ## Examples
 ### DHT11
 Print the current temperature to the serial output of an Arduino Due once.
@@ -111,6 +114,13 @@ auto pin_dht22 = hwlib::target::pin_in_out(hwlib::target::pins::a4);
 DHT22 dht22 = DHT22(pin_dht22);
 hwlib::cout << "DHT22: " << dht22.getTemperature() << '\r' << '\n';
 ``` 
+
+# Software dependancies
+This software only needs hwlib wich comes with the development environment.
+
+# Class diagram
+The class structure is made so that different types of temperature sensor can have the same interface that will also handle the treshold check That part is the same for every type of temperature sensor so placing it in a supperclass makes it possible to implement this code once. Aslo for the DHT sensors (DHT11 and DHT22) the code is verry similar, therfore a supperclass for all dht sensors is made. The individual classes are for the specific code for each sensor, this is only the sampleEnvironment function.
+![](https://i.imgur.com/avRxlKm.jpg)
 
 # Evaluation
 Proof that the module is working correctly and does measure a real temeperature. 
