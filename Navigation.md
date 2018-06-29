@@ -10,6 +10,8 @@ In order to generate the proper commands, it makes use of a navigation sensor, t
 
 ### Target functionality
 
+Note: this is the functionality as described in the latest Vertical Slice. The current functionality, however, is more expansive than this list. As such, it is unsure what extra functionality needs to be described here as the target functionality.
+
 `arrayToCoordinate3D(coordinates: int[3])`<br>
 Converting an array to a coordinate3D.
 
