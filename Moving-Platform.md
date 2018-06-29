@@ -57,8 +57,8 @@ To initialize the motor controller in your code, you first have to define UARTLi
 | Element | Description |
 | :-------------: | ------------ |
 | Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
-| 12v battery | Provides 12v to to the motors. |
-| Motor & Hall sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
+| Motor with Hall Sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
+| Qik 2S12V10 | UART DC motor controller. This hardware block turns serial commands into DC voltages being ran over the motors. |
 
 ## Software Dependencies
 **R2D2-2018 Arduino Build Environment**<br>
