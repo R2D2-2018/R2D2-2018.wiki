@@ -135,7 +135,7 @@ _This paragraph shows the class diagram, up to date with the functionality descr
 |NavigationEngine| Unused|
 |Vector2f| Abstract datatype for a 2d float coordinate|
 |PositionModule| Unused|
-|NavigationPath| A container that keeps track of locations during navigation |
+|NavigationPath| Unused |
 |Coordinate3D| Abstract datatype consisting of 3 int16_t variables ( x, y, and z ) used to store positions represented in a 3D space |
 |MPU9250Interface| Interface for the MPU-9250, consisting of all methods necessary to read values from the gyroscope and accelerometer. |
 |Path| No code avaiable|
