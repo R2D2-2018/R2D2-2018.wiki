@@ -162,7 +162,7 @@ Note: Some of the classes in this diagram aren't fully functional yet.
 
 ## Tests
 
-Before progressing with reading, it should be noted that the Magnetometer is not functional. As such, none of the values actually represented by the sensor can be properly calibrated for drift. As such, these tests are only indications of how the sensor should work.
+Before progressing with reading, it should be noted that the Magnetometer is not functional. As such, none of the values actually represented by the sensor can be properly calibrated for drift. As a result, these tests are only indications of how the sensor should work.
 
 ### Magnetometer tests
 
