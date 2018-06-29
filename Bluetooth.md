@@ -5,6 +5,8 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
     - [Description](#description)
     - [Functionality](#functionality)
         - [Current functionality](#current-functionality)
+        - [Target functionality](#target-functionality)
+        - [Codebase](#codebase)
     - [Required Hardware](#required-hardware)
     - [Pin Layout Diagram](#pin-layout-diagram)
         - [HC-05](#hc-05)
@@ -58,6 +60,11 @@ Currently, it is possible to:
 - Send/receive data and forward it
 - Scan for available devices
 
+### Target functionality
+
+### Codebase
+- Bring HC-05 and HC-06 under one super class, so developers may use the same interface for both devices with the use of polymorphism.
+
 ## Required Hardware
 - HC-06 (Owned by Laurens, currently in possession of team 4)
 - HC-05 (Owned by Max)
@@ -88,8 +95,7 @@ Then, follow these instructions:
 ### User Guide
 
 #### Example Code
-
-In the following example, the HC-06 will act as a master listening for a slave. When a slave is connected using the correct pincode, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
+In the following example, the HC-06 will act as a master listening for a slave. When a slave is connected using the correct pin code, it will print ```Connected``` onto the terminal display if the slave device has properly been configured.
 
 While a slave device is connected, and there is data available (```connection.available()```) we will print out all available data packets. In our case, the size of a single data packet is **60 bytes**.
 
@@ -138,6 +144,8 @@ int main() {
 ```
 
 ## Class Diagram
+The HC-05 and HC-06 are build up as separate libraries, even they share a similar interface. Nick B stated that these classes cannot share a super class, as they are both build up using C++ templating. The differences between these templates are two big to bring them together. Further research has to be done in a next sprint to support his claim. It would be favorable to bring them together under one interface. Using polymorphism one may use the HC-05 and HC-06 with the same interface.
+
 ### HC-05
 ![](img/class-diagram-hc05.png)
 
