@@ -89,7 +89,7 @@ If this all works correctly you should be able to include the motor controller l
 ![](img/ClassDiagram_MovingPlatform.png) 
 
 ## Tests
-TODO
+https://www.youtube.com/watch?v=lp2mUKt5lBY
 
 ## Development Log
 ### Sprint 6 (scrum team 4)
