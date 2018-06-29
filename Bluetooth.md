@@ -7,6 +7,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
         - [Current functionality](#current-functionality)
         - [Target functionality](#target-functionality)
         - [Codebase](#codebase)
+        - [Hardware related](#hardware-related)
     - [Required Hardware](#required-hardware)
     - [Pin Layout Diagram](#pin-layout-diagram)
         - [HC-05](#hc-05)
@@ -21,6 +22,7 @@ Trello link: https://trello.com/c/AjkcD01d/90-bluetooth
         - [HC-06](#hc-06)
     - [Tests](#tests)
     - [Development Log](#development-log)
+        - [Delivery sprint](#delivery-sprint)
         - [Sprint 6 (team 4):](#sprint-6-team-4)
         - [Sprint 5 (team 4):](#sprint-5-team-4)
         - [Sprint 4:](#sprint-4)
@@ -56,7 +58,7 @@ Output:
 ### Current functionality
 Currently, it is possible to:
 - Connect to/disconnect from another device
-- Change settings (name, baudrate, pincode, paritycheck mode)
+- Change settings (name, baudrate, pincode, parity check mode)
 - Send/receive data and forward it
 - Scan for available devices
 
@@ -65,9 +67,12 @@ Currently, it is possible to:
 ### Codebase
 - Bring HC-05 and HC-06 under one super class, so developers may use the same interface for both devices with the use of polymorphism.
 
+### Hardware related
+- Users can use the HC-05 in slave/master mode, but the HC-06 only in slave mode. The HC-06 supports master mode as well, so it should be implemented within a next sprint.
+
 ## Required Hardware
-- HC-06 (Owned by Laurens, currently in possession of team 4)
-- HC-05 (Owned by Max)
+- HC-06
+- HC-05
 - Arduino Due
 
 ## Pin Layout Diagram
@@ -146,6 +151,8 @@ int main() {
 ## Class Diagram
 The HC-05 and HC-06 are build up as separate libraries, even they share a similar interface. Nick B stated that these classes cannot share a super class, as they are both build up using C++ templating. The differences between these templates are two big to bring them together. Further research has to be done in a next sprint to support his claim. It would be favorable to bring them together under one interface. Using polymorphism one may use the HC-05 and HC-06 with the same interface.
 
+Note that the HC-05 can be used in master/slave mode, and the HC-06 only in slave mode.
+
 ### HC-05
 ![](img/class-diagram-hc05.png)
 
@@ -153,11 +160,15 @@ The HC-05 and HC-06 are build up as separate libraries, even they share a simila
 ![](img/class-diagram-hc06.png)
 
 ## Tests
-TODO
+TODO, Willem
 
 ## Development Log
+### Delivery sprint
+In this period, the module must be made ready for the final release. This includes improving the documentation. When Willem and Wiebe started with this process, it stood clear that the HC-05 part of the end product was not up to standards. There wasn't any wiki software documentation available for the software communication to the HC-05 module. In the relatively short period of three days, we tried to bring it up to (code) documentation standards as much as possible.
+Willem has written unit tests, and discovered more underlying problems within the library. Unfortunately, we couldn't bring up the code implementation up to standards to fix these tests, as the risk of breaking changes is too significant. However, we did place the desired changed under the [ [functionality](#target-functionality) section.
+
 ### Sprint 6 (team 4):
-This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disect the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC-05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
+This sprint we introduced some new hardware to the project. We decided to start developing for the HC-05 as well because the HC06 is only capable of being in a slave-loop, so we couldn't connect to other clients. Because of time constraints we have decided to copy most of the basic functions used by the HC-06, but the responses of the HC-06 are different as well as the commands. We've added all the functions needed to connect to another slave but only partly implemented the ability to search. The reason for this is that we had disected the string and by returning the string and looking at it via the console has the same effect with less work involved. We also had to use a transistor to switch the voltage to the HC-05 on and off, because the switching to and from the AT-command mode requires the chip to reset its power. We implemented the transistor after the chip to let it function as a switch with the 5V output of the arduino. See the picture below to see the current wiring.
 Besides the new hardware all the backlog items of last sprint and the newly added where finished thus the module also finished all the functionality in the should do on the Trello board (the new class diagram has been added to the current state).
 Because there was some extra time we (team 4) made a demo program for connection the Bluetooth module with an other module via UART. In the [demo code](https://github.com/R2D2-2018/BLUETOOTH/tree/demo-movingplatform) found on its own branch (this should not be merged) the Bluetooth module is used to control the moving platform via (for example) a mobile phone.
 
@@ -166,7 +177,7 @@ HC-05
 
 
 ### Sprint 5 (team 4):
-This sprint the connection with the HC-06 Bluetooth device was worked on. Because the cstyle string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
+This sprint the connection with the HC-06 Bluetooth device was worked on. Because the c-style string where replaced with hwlib::strings we had to use templates for string size and can no longer use virtual functions overrides. Without these overrides there is no longer a need for the Bluetooth super class, thus it is removed.
 The HC-06 class now has an implementation for setting the pin, baudrate and name. A testCommunication method for the class was also implemented.
 [[img/ClassDiagramBluetooth.png]]
 
