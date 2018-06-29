@@ -13,10 +13,10 @@ A robot running this module will map its surroundings by moving about and rotati
 ## 2: Functionalities
 
 ## 2.1: Target Functionality
-* The robot can move around in order to map, and it knows its exact location (moving platform).
+* The robot can move around in order to map and maintain its exact location (pref. using moving platform).
 * The robot can rotate around its sensor in order to take measurements over 360 degrees.
-* The robot reads out the sensor data, and creates a 2D map of it.
-* The map can be converted into a graph format used by path finding.
+* The robot reads out the sensor data and creates a two-dimensional map from it.
+* The map can be converted into the graph format used by path finding.
 
 ## 2.2: Current Functionalities
 At its current state, this module is able to maintain a map in memory and fill in detected obstacles, provided that the (relative) position and the angle of the sensor are known.
