@@ -52,7 +52,13 @@ The communication of the chip goes via a serial connection, for which you have t
 To initialize the motor controller in your code, you first have to define UARTLib::UARTConnection and two pins for the hall sensor. Then you can use these to initialize the motor controller itself. e.g. `MovingPlatform::Platform platform(uartConnection, hallSensorPinA, hallSensorPinB);
 
 ### Pin Layout Diagram
-![](https://trello-attachments.s3.amazonaws.com/5af15ad1c2321085d8c1cad9/5b266f998ea9b6a6341c1a95/03d6e0f367a11c31383387beabc18776/moving_platform_schematics.PNG)
+![Moving Platform Hardware Schematic](img/moving-platform-hardware-schematic.png)
+<sup>Pin Layout Schematic Explaining the Hardware of the Moving Platform</sup>
+| Element | Description |
+| :-------------: | ------------ |
+| Arduino | MCU of the moving platform. The Arduino in this project is an Arduino Due, all software is flashed onto this block. |
+| 12v battery | Provides 12v to to the motors. |
+| Motor & Hall sensor | DC motor with a hall sensor mounted on its axis. The hall sensor is triggered multiple times during a full rotation of the motor. |
 
 ## Software Dependencies
 TODO
