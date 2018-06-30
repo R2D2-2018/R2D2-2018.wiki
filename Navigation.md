@@ -197,6 +197,8 @@ We would expect the initial value read to be around (-)9.8m/s, approximately the
 
 #### Dynamic force of acceleration
 
+Functionality for dynamic force of acceleration has not been implemented yet.
+
 ## Development Log
 
 ## Sprint 6
