@@ -47,7 +47,13 @@ Since the UARTLib is included in the default R2D2 build environment, the [develo
 
 ## Tests
 
-This paragraph showcases all tests that prove that the current functionality works. For hardware tests, this could mean photos and/or videos, as can be seen on [the Temperature wiki page.](https://github.com/R2D2-2018/R2D2-2018/wiki/Temperature#evaluation). For logic tests, code snippets and links to Travis logs should be enough.
+### Software tests
+
+Unit tests are included and can be viewed [here](https://github.com/R2D2-2018/DISTANCE/tree/master/test). The tests on the master branch have succeeded.
+
+### Hardware tests
+
+We have done a few small tests with the HC-SR04 Distance sensor. View the images below for the results.
 
 ## Development Log
 
