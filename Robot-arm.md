@@ -49,6 +49,8 @@ The following hardware is required/used for this module:
 - 2 Buttons
 
 ## Pin layout diagram
+![3d space](https://i.imgur.com/oAptmrg.png)
+```
 - Arduino TX1(18) -> uArm RX2(D17)
 - Arduino RX1(19) -> uArm TX2(D16)
 - Arduino GND -> uArm GND
@@ -56,12 +58,15 @@ The following hardware is required/used for this module:
 - Arduino D50 -> enable emergency button Positive
 - Arduino GND -> disable emergency button GND
 - Arduino D12 -> disable emergency button Positive
+```
 
 ## Software dependancies
-None
+The only library currently in use by this module is the HWLIB library.
 
 ### Install and user Guide
-[Video of arm in action](https://youtu.be/qajW7Y1WAdE)
+For general claw assembly I will reffer you to the quick start guide along with the data sheet over [here](https://cdn.sparkfun.com/assets/3/d/3/a/8/uArm-Swift-Pro-Quick-Start-Guide.pdf).
+
+Once assembled and the pins are connected as stated previously and the code has been pulled, make sure the following code is in the main.cpp main() function:
 
 ```cpp
     target::pin_in emergencyButton = target::pin_in(target::pins::d50);
@@ -94,6 +99,13 @@ None
         uarmSwiftPro.loop();
     }
 ```
+This should move the arm up and down.
+```RobotArm::Coordinate3D(x, y, z), rate)```
+This command should move the arm in the following 3d space:
+
+![3d space](https://i.imgur.com/iIBc2fw.jpg)
+
+A demo video of how this could look like with slight tweaks to the coordinates can be found in the [Tests](#tests) section.
 
 ## Class diagram
 ![Class diagram](https://i.imgur.com/gr597es.png)
