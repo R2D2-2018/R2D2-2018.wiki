@@ -12,7 +12,7 @@ Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm
    * [install and user guide](#install-and-user-guide)
 * [Class diagram](#class-diagram)
    * [Tests](#tests)
-      * [Sample code](#sample-code)
+      * [Test](#test)
    * [Development Log](#development-log)
       * [Sprint 7, team 2](#sprint-7-team-2)
       * [Sprint 6, team 6](#sprint-6-team-6)
@@ -46,7 +46,7 @@ The following hardware is required/used for this module:
 - uArm Swift Pro
 - Arduino due
 - Some connector cables male to female
-- Button
+- 2 Buttons
 
 ## Pin layout diagram
 - Arduino TX1(18) -> uArm RX2(D17)
@@ -58,15 +58,11 @@ The following hardware is required/used for this module:
 - Arduino D12 -> disable emergency button Positive
 
 ## Software dependancies
-todo
+None
+
 ### Install and user Guide
-todo
+[Video of arm in action](https://youtu.be/qajW7Y1WAdE)
 
-## Class diagram
-![Class diagram](https://i.imgur.com/gr597es.png)
-
-## Tests
-### Sample code
 ```cpp
     target::pin_in emergencyButton = target::pin_in(target::pins::d50);
     target::pin_in cancelEmergencyButton = target::pin_in(target::pins::d12);
@@ -99,8 +95,15 @@ todo
     }
 ```
 
+## Class diagram
+![Class diagram](https://i.imgur.com/gr597es.png)
+
+## Tests
+### Test
+
 # Development Log
 ## Sprint 7, team 2
+fixes for PR, updated wiki, shot video
 
 ## Sprint 6, team 6
 In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement and disable the emergency when the emergency is over. The input validation function is added. This function checks if the XYZ coordinates are within the boundaries. Wiebe implemented the updated UART lib.
