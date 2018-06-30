@@ -1,6 +1,4 @@
 ## Description
-> Describe the goal of the module, briefly describing what it should be capable of. Mention what hardware and software is necessary for implementing the module`
-
 This module can be used for the control of different types of motors.
 Each motor has its own interface, the wanted interface is selected at run time and cannot be changed (unless the system is restarted). If the motor type does not support an action the module prints out an error message.
 
