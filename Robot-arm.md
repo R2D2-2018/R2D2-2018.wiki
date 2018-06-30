@@ -1,7 +1,5 @@
 Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm 
 
-Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
-
 # Table of Contents
 * [Module](#module)
    * [Description](#description)
@@ -11,7 +9,7 @@ Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
    * [Required Hardware](#required-hardware)
    * [Pin layout diagram](#pin-layout-diagram)
 * [Software dependancies](#software-dependancies)
-   * [install guide](#Install-and-user-Guide)
+   * [install and user guide](#install-and-user-guide)
 * [Class diagram](#class-diagram)
    * [Tests](#tests)
       * [Sample code](#sample-code)
@@ -102,7 +100,9 @@ todo
 ```
 
 # Development Log
-## Sprint 6
+## Sprint 7, team 2
+
+## Sprint 6, team 6
 In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement and disable the emergency when the emergency is over. The input validation function is added. This function checks if the XYZ coordinates are within the boundaries. Wiebe implemented the updated UART lib.
 Also, we made the arm movement concurrent. In the previous implementation, the arm was moved to the target coordinate immediately. However, we could not immediately stop the arm in case of an emergency. As it turned out the arm do not respond to serial commands while moving.
 We've fixed this issue by incrementing the position for each axis by one step every move command. In this way, we are still be able to communicate with the arm, as there are really small delays (< 3 ms) between the move commands. Unfortunately, there were two drawbacks:
@@ -113,13 +113,13 @@ We've fixed this issue by incrementing the position for each axis by one step ev
 ![Range UArm](https://i.imgur.com/7DsBem6.png)
 As seen in the image above the arm has a certain range. This is not unfortunately a simple rectangle. To calculate the max range we missed the needed information. Therefore we restricted the range to a rectangle written the range of the arm. With this rectangle it is now possible to check the user input.
 
-## Sprint 5 (module switch):
+## Sprint 5, team 6
 In the fifth sprint, Wiebe worked on clean up the existing uArm codebase and better integration with the UART library ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/0438f38e8d607d27ab2c689ca8cde5222757648d)).
 Also, we are able to receive the position of the arm expressed in coordinates. To be able to do this, we did parse the GCode responses send from the uArm ([commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9)).
 
 For example, the Gcode response ```$n ok X100 Y100 Z100\n``` is split into the integers ```x = 100``` ```y = 100``` ```z = 100``` and put into a ```Coordinate3D``` abstract data type (ADT). This involves casting a string type into an integer, [commit](https://github.com/R2D2-2018/ROBOT_ARM/commit/86ac142aa84625d21a05c9683ff0b04f0a08b8b9).
 
-## Sprint 4:
+## Sprint 4, team 5
 This sprint we worked on creating a char array containing variables for sending to the robot arm. We are now able to send coordinates to the move function and let the move function make the correct g-code. Also is it possible to send actions to the robot arm, like resetting the position.
 
 The following user stories were planned for this sprint:
@@ -129,7 +129,7 @@ The following user stories were planned for this sprint:
 
 Finally, a lot of refactoring was done of the existing codebase.
 
-## Sprint 3:
+## Sprint 3, team 5
 We created additional interface functions for determining the right G-Code for a desired action. The desired action will be saved to a variable. The same goes for a location instead of an action. We also managed to send G-Codes to the uArm over the UART protocol. Sending variable locations to the uArm are planned for the next sprint.
 
 The following user stories were planned for this sprint:
@@ -140,7 +140,7 @@ The following user stories were planned for this sprint:
 
 We succesfully implemented all 4 of these features.
 
-## Sprint 1 + 2:
+## Sprint 1 + 2, team 5
 We made a setup for the code. Created a RobotArm class, a Settings class and a Functions class. We wrote some code for the user stories and to ensure that HWLIB is working in the Development Environment. Aside from that, we also made a class diagram of the current code.
 
 The following user stories were planned for this sprint:
