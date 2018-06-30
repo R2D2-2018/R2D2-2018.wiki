@@ -1,6 +1,30 @@
 Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm 
-
 Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
+
+# Table of Contents
+* [Module](#module)
+   * [Description](#description)
+   * [Functionality](#functionality)
+     * [Target functionality](#target-functionality)
+     * [Current functionality](#current-functionality)
+   * [Required Hardware](#required-hardware)
+   * [Pin layout diagram](#pin-layout-diagram)
+   * [Examples](#examples)
+     * [Example](#example)
+* [Software dependancies](#software-dependancies)
+* [Class diagram](#class-diagram)
+   * [Tests](#tests)
+      * [test](#test)
+   * [Development Log](#development-log)
+      * [Sprint 7, team 2](#sprint-7-team-2)
+      * [Sprint 6, team 6](#sprint-6-team-6)
+      * [Sprint 5, team 6](#sprint-5-team-6)
+      * [Sprint 4, Team 5](#sprint-4-team-5)
+      * [Sprint 3, Team 5](#sprint-3-team-5)
+      * [Sprint 1/2, Team 5](#sprint-12-team-5)
+   * [Research Summary](#research-summary)
+
+
 
 # Module
 ## Description
