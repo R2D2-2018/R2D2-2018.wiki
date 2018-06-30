@@ -101,9 +101,6 @@ Returns the Vector2f at the front of the current path.
 `int getPathLength()`<br>
 Returns the length of the path container
 
-`arrayToCoordinate3D(coordinates: int[3])`<br>
-Converting an array to a coordinate3D.
-
 ## Required Hardware
 
 For this module, the MPU9250 is used and interfaced. The MPU9250 is a so-called "System in Package", combining two chips: 
