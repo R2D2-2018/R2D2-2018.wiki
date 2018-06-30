@@ -63,10 +63,10 @@ It's easy to note that the actual readings come in pretty late. This is due to t
 [[img/distance-ultrasonic-20cm.jpg]]
 
 **Testing close-range on variable distance:**
-[[distance-ultrasonic-close-range.gif]]
+[[img/distance-ultrasonic-close-range.gif]]
 
 **Testing on a 200cm distance:**
-[[distance-ultrasonic-200cm.gif]]
+[[img/distance-ultrasonic-200cm.gif]]
 
 ## Development Log
 
