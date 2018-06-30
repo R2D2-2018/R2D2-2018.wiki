@@ -12,7 +12,8 @@ Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm
    * [install and user guide](#install-and-user-guide)
 * [Class diagram](#class-diagram)
    * [Tests](#tests)
-      * [Test](#test)
+      * [Video demonstration](#video-demonstration)
+      * [Unit tests](#unit-tests)
    * [Development Log](#development-log)
       * [Sprint 7, team 2](#sprint-7-team-2)
       * [Sprint 6, team 6](#sprint-6-team-6)
@@ -111,7 +112,19 @@ A demo video of how this could look like with slight tweaks to the coordinates c
 ![Class diagram](https://i.imgur.com/gr597es.png)
 
 ## Tests
-### Test
+Proof that the arm functions and can move to arbitrary locations.
+
+### Video demonstration
+Here is a video demonstrating the uArm functionality:
+
+[![uArm demonstration](https://img.youtube.com/vi/qajW7Y1WAdE/0.jpg)](https://www.youtube.com/watch?v=qajW7Y1WAdE "uArm demonstration")
+
+### Unit tests                                                                                                              
+There are several unit tests availible to demonstrate correct code.
+All tests have been written using the Catch2 framework and demonstrate expected behavior of the code.
+The result from these tests is availible on Travis. _(Click the tag for the full Travis logs)_
+
+[![Build Status](https://travis-ci.org/R2D2-2018/ROBOT_ARM.svg?branch=master)](https://travis-ci.org/R2D2-2018/ROBOT_ARM)
 
 # Development Log
 ## Sprint 7, team 2
