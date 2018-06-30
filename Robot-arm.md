@@ -1,4 +1,5 @@
 Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm 
+
 Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
 
 # Table of Contents
@@ -9,12 +10,11 @@ Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
      * [Current functionality](#current-functionality)
    * [Required Hardware](#required-hardware)
    * [Pin layout diagram](#pin-layout-diagram)
-   * [Examples](#examples)
-     * [Example](#example)
 * [Software dependancies](#software-dependancies)
+   * [install guide](#Install-and-user-Guide)
 * [Class diagram](#class-diagram)
    * [Tests](#tests)
-      * [test](#test)
+      * [Sample code](#sample-code)
    * [Development Log](#development-log)
       * [Sprint 7, team 2](#sprint-7-team-2)
       * [Sprint 6, team 6](#sprint-6-team-6)
@@ -24,26 +24,51 @@ Drive link:  https://drive.google.com/open?id=1ifFgcByF4UAv-BzKJ7CVxOKji3xBRFqF
       * [Sprint 1/2, Team 5](#sprint-12-team-5)
    * [Research Summary](#research-summary)
 
-
-
 # Module
 ## Description
 This module is a robot arm which is able to move in 3 dimensions.  
 It should be able to move the arm to a certain 3D coordinate location with a 3D coordinate rotation at a custom speed. This settings are written in a G-Code. G-Code is the language for giving coordinates and a speed to a machine, so it able to move there.
 It also needs an emergency stop for safety reasons.
 
-
-## Functionalities
+## Functionality
 - Move in three dimensions
 - Move to a 3D coordinate location
 - Move at a custom speed
 - Check current position (expressed in coordinates) of the arm.
 - Emergency stop
 
+### Target functionality
+- todo
+
+### Current functionality
+- todo
+
+## Required Hardware
+The following hardware is required/used for this module:
+- uArm Swift Pro
+- Arduino due
+- Some connector cables male to female
+- Button
+
+## Pin layout diagram
+- Arduino TX1(18) -> uArm RX2(D17)
+- Arduino RX1(19) -> uArm TX2(D16)
+- Arduino GND -> uArm GND
+- Arduino GND -> enable emergency button GND
+- Arduino D50 -> enable emergency button Positive
+- Arduino GND -> disable emergency button GND
+- Arduino D12 -> disable emergency button Positive
+
+## Software dependancies
+todo
+### Install and user Guide
+todo
+
 ## Class diagram
 ![Class diagram](https://i.imgur.com/gr597es.png)
 
-## Sample code
+## Tests
+### Sample code
 ```cpp
     target::pin_in emergencyButton = target::pin_in(target::pins::d50);
     target::pin_in cancelEmergencyButton = target::pin_in(target::pins::d12);
@@ -75,21 +100,6 @@ It also needs an emergency stop for safety reasons.
         uarmSwiftPro.loop();
     }
 ```
-
-## Required Hardware
-- uArm Swift Pro
-- Arduino due
-- Some connector cables male to female
-- Button
-
-## Connections
-- Arduino TX1(18) -> uArm RX2(D17)
-- Arduino RX1(19) -> uArm TX2(D16)
-- Arduino GND -> uArm GND
-- Arduino GND -> enable emergency button GND
-- Arduino D50 -> enable emergency button Positive
-- Arduino GND -> disable emergency button GND
-- Arduino D12 -> disable emergency button Positive
 
 # Development Log
 ## Sprint 6
