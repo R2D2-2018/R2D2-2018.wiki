@@ -80,11 +80,8 @@ Saves acceleration values to internal variable
 `void saveGyroscopeValues()`<br>
 Saves gyroscope values to internal variable
 
-`void printValuesX_Y_Z(temp[3] : int16_t)`<br>
-Prints the values of the given int16_t array in the format "X:% Y:% Z:%"
-
-`void printValuesX_Y_Z(temp[3] : int32_t)`<br>
-Prints the values of the given int32_t array in the format "X:% Y:% Z:%"
+`void printValuesX_Y_Z(Coordinate3D values)`<br>
+Prints the values of the Coordinate3D object
 
 `void calibrate()`<br>
 Read data from start-up position of the MPU-9250 and calibrate values. These values are saved and printed.
@@ -95,14 +92,14 @@ Prints values of the accelerationValues Coordinate3D object in gravity(meter/sec
 `void printGyroscopeDegreeSec()`<br>
 Prints values of the gyroscopeValues Coordinate3D object in Degrees/sec the format "X:% Y:% Z:%
 
-`calculateNextPoint(path : pathId)`<br>
-Checks what direction the next point is if the map is a Manhattan Grid according to changes in x and y value.
+`void addPathLocation(Vector2f location)`<br>
+Adds a Vector2f to the tail of the current path
 
-`sendCommand(command : commandId)`<br>
-Prints result of calculateNextPoint.
+`Vector2f getNextLocation()`<br>
+Returns the Vector2f at the front of the current path.
 
-`checkMovement(start : nodeId, destination : nodeId)`<br>
-Checks whether the robot moves in a lineair direction and prints if forward or backwards movement is made.
+`int getPathLength()`<br>
+Returns the length of the path container
 
 `arrayToCoordinate3D(coordinates: int[3])`<br>
 Converting an array to a coordinate3D.
