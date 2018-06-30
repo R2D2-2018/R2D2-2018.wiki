@@ -1,7 +1,5 @@
 Trello link: https://trello.com/c/yQT8ARSN/64-data-communications
-
 Drive link: https://drive.google.com/drive/u/0/folders/1pzCBwN_h3DW226BdS8IEgRoNCh5zDlb1?ths=true
-
 UML Class Diagram: https://drive.google.com/file/d/1o1BQQRucO1uXNlToAE3YVkknAxLFNfE5/view?usp=sharing
 
 # Module
@@ -13,13 +11,6 @@ The communication of data between one hardware component and another hardware co
 - The frame is decapsulated and the data is verified via the checksum.
 
 Source: Trello
-
-## Installing the ESP32 toolchain
-To compile, flash and monitor data on the ESP-WROOM-32 you need to have the ESP32 toolchain installed. A Link to the install guide can be found here: `http://esp-idf.readthedocs.io/en/latest/get-started/index.html#get-started-setup-toolchain`.
-
-NOTE: When using widows the commands need to be executed in the mingw32.exe window.
-
-TIP: The documentation of this code is very bad and most error messages are hard to look up. It's a good idea to use the documentation in the code it's still not perfect but it's workable.
 
 ## Functionalities
 **I2C on the Arduino Due:** 
@@ -84,11 +75,49 @@ Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
 * Connect GPIO 19 with GPIO 26
 * no need to add external pull-up resistors, driver will enable internal pull-up resistors.
 
+## Current functionality
+	Can blink a led on the device.
+	
 ## Required Hardware
 
 - ESP-WROOM-32 microcontroller (intergrates both Wi-Fi and Bluetooth
 
+## Pin layout
+There are no pins used. Only the usb connector is used at this moment
+
+## Dependecy
 Memory addresses are mapped out specifically for this particular module in the form of enumeration lists. Using these with something else besides the ESP-WROOM-32 may result in undefined behavior, or something that doesn't work at all.
+## Installing the ESP32 toolchain
+To compile, flash and monitor data on the ESP-WROOM-32 you need to have the ESP32 toolchain installed.
+NOTE: When using widows the commands need to be executed in the mingw32.exe window.
+TIP: The documentation of this code is very bad and most error messages are hard to look up.
+
+For this module the ESP toolchain has to be installed.
+
+1. Download https://dl.espressif.com/dl/esp32_win32_msys2_environment_and_toolchain-20180110.zip (550MB)
+2. Unzip `to C:\`
+3. Start `C:\msys32\mingw32.exe`
+Note this is a linux shell. use forward slashes
+4. Run the following commands in mingw32
+`mkdir -p ~/esp`
+`cd ~/es`
+`git clone --recursive https://github.com/espressif/esp-idf.git`
+`cd ~/esp/esp-idf`
+`git submodule update --init`
+5. goto `C:/msys32/etc/profile.d/`
+6. make a file called `export_idf_path.sh`
+7. look for path with you user name. it should look like `export IDF_PATH="C:/msys32/home/user-name/esp/esp-idf"`
+where user-name is your name.
+8. open the `export_idf_path.sh` and add this line 
+`export IDF_PATH="C:/msys32/home/user-name/esp/esp-idf"`
+remember forward slashes.
+9. Restart `C:\msys32\mingw32.exe`
+10. Navigate to the esp folder from the module
+it should look something like `C:/ti-software/R2D2/Build-environment/modules/DATA_COMMUNICATIONS/ESP`
+Everything should work. 
+
+## Class diagram
+![](https://i.imgur.com/9QRiDgN.png)
 
 # Development Log
 ## Sprint 6:
