@@ -57,16 +57,16 @@ We have done a few small tests with the HC-SR04 Distance sensor. View the images
 It's easy to note that the actual readings come in pretty late. This is due to the used average filter. For the 200cm distance a deviation up to 10cm can be read.
 
 **Testing on a 10cm distance:**
-![](img/distance-ultrasonic-10cm.png)
+[[img/distance-ultrasonic-10cm.png]]
 
 **Testing on a 20cm distance:**
-![](img/distance-ultrasonic-20cm.jpg)
+[[img/distance-ultrasonic-20cm.jpg]]
 
 **Testing close-range on variable distance:**
-![](distance-ultrasonic-close-range.gif)
+[[distance-ultrasonic-close-range.gif]]
 
 **Testing on a 200cm distance:**
-![](distance-ultrasonic-200cm.gif)
+[[distance-ultrasonic-200cm.gif]]
 
 ## Development Log
 
