@@ -30,17 +30,59 @@ It should be able to move the arm to a certain 3D coordinate location with a 3D 
 It also needs an emergency stop for safety reasons.
 
 ## Functionality
-- Move in three dimensions
-- Move to a 3D coordinate location
-- Move at a custom speed
-- Check current position (expressed in coordinates) of the arm.
-- Emergency stop
 
 ### Target functionality
-- todo
+A robot arm module which is able to move in 3 dimensions.
+
+Moving the arm to a certain 3D coordinate location (if the position is not out of bounds) with a 3D coordinate rotation at a custom speed. Also, the current 3D location of the arm can be received at runtime.
+
+```move(pos: Coordinate3D)```
+Move the arm to a new desired position.
+
+```getSpeed(): int```
+Get the current speed of the robot arm while moving.
+
+```getPosition(): Coordinate3D```
+Return the current position of the robotic arm (while moving) in the form of a Coordinate3D object.
+
+```executeAction(action: Action)```
+Execute a predefined action. Available actions: reset arm position.
+
+```determineGCode(const Coordinate3D coordinates, int speed)```
+Determine the GCode command to send based on the move action.
+
+```isConnected(): bool```
+Check if the arm is connected.
+
+```isValidCoordinate(Coordinate3D: pos)```
+Check if the arm is able to reach the desired position.
 
 ### Current functionality
-- todo
+The arm can be set on a 3 dimensional coordinate using the object Coordinate3D. The user can send there own defined GCode commands. The commands are send using the UART library. Also, The user can receive the current speed of the motors using the getSpeed() method available in the RobotArm class. We can receive the current position of the arm and display in to a 3 dimensional coordinate object. (class Coordinate3D).
+
+```move(pos: Coordinate3D)```
+Move the arm to a new desired position.
+
+```getSpeed(): int```
+Get the current speed of the robot arm while moving.
+
+```executeAction(action: Action)```
+Execute a predefined action. Available actions: reset arm position.
+
+```determineGCode(const Coordinate3D coordinates, int speed)```
+Determine the GCode command to send based on the move action.
+
+```getPosition(): Coordinate3D```
+Return the current position of the robotic arm (while moving) in the form of a Coordinate3D object.
+
+```isConnected(): bool```
+Check if the arm is connected.
+
+```executeAction(stop)```
+We are able to perform a emergency stop at any time.
+
+```isValidCoordinate(Coordinate3D: pos)```                                                                                  
+Check if the arm is able to reach the desired position.
 
 ## Required Hardware
 The following hardware is required/used for this module:
