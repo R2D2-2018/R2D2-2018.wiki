@@ -97,6 +97,7 @@ If this all works correctly you should be able to include the motor controller l
 ![](img/ClassDiagram_MovingPlatform.png) 
 
 ## Tests
+No unit tests were written for this module. But all functions in this module are expected to work as documented, this is verified during the development of this module. The following link is a small demonstration of the moving platform using the Qik 2S12V10 motor controller:
 https://www.youtube.com/watch?v=lp2mUKt5lBY
 
 ## Development Log
