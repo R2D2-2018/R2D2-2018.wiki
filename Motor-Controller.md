@@ -76,13 +76,13 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | Element       | Description   |
 | :-----------: |---------------|
 | MotorController namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
-| Controller Class |  |
-| Graph Class | This is the internal component that holds a list of nodes and a list of edges. Nodes referred to via pointers and are not physically part of instances of this class. |
-| Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. |
-| PathfindingAlgorithm Interface | This is an interface with only a function declaration `findPath(begin: Node&, end: Node&, path: Node**, len: uint, travelled: uint*): SuccessState` Implementations of this interface must implement the findPath function in order to function correctly. |
-| AStar Class | Unimplemented |
-| BestFirstSearch Class | Unimplemented |
-| BreadthFirstSearch Class | Implemented and tested |
+| Controller Class |  This class is used to control a motor using the motor_Interface superclass. The Interface can be set to DC, Stepper and servo. by the selected Interface to set speed, direction or angle of a motor. This controller controls where the input needs to go.  |
+| Pwmpin Enum | This enum contains all the available pwm pins for the arduino due |
+| DcInterface Interface | This interface class contains functionality to control a DC motor and is used in the motor controller to do so |
+| MotorInterface Interface | This is the super interface class for all the supported motor types. It contains all the decelerations for all the motor functions, with error handling for when the other motor interfaces don't contain the requested function|
+| PWMcontroller Class | This class contains the functions used for being able to send a pwm signal|
+| ServoInterface Interface | This interface class contains functions to control a servo motor and is used in the motor controller to do so|
+| StepperInterface Interface | This class contains functionality to control a stepper motor and is used in the motor controller to do so. The stepper interface uses PWM for future Microstepping (Not implemented yet) |
 | Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
 ## Tests
