@@ -147,12 +147,12 @@ This should move the arm up and down.
 ```RobotArm::Coordinate3D(x, y, z), rate)```
 This command should move the arm in the following 3d space:
 
-![3d space](https://i.imgur.com/iIBc2fw.jpg)
+![3d space](img/arm_3dspace.jpg)
 
 A demo video of how this could look like with slight tweaks to the coordinates can be found in the [Tests](#tests) section.
 
 ## Class diagram
-![Class diagram](https://i.imgur.com/gr597es.png)
+![Class diagram](img/arm_classdiagram.png)
 
 ### Class description
  Element       | Description   |
