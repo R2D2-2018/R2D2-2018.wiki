@@ -193,6 +193,37 @@ We would expect the initial value read to be around (-)9.8m/s, approximately the
 
 Functionality for dynamic force of acceleration has not been implemented yet.
 
+### Unit tests
+
+Several unit tests are run for this module, mostly concerning the Coordinate3D class. These include tests for conversions between coordinates and seperate integer values, operators and getters and setters. Examples containing, but not limited to:
+
+```
+TEST_CASE("Coordinates 3D *= operator with integer", "[Coordinate3D]") {
+    Coordinate3D coordinates(100, 100, 100);
+    int x = 10;
+
+    coordinates *= x;
+
+    REQUIRE(coordinates.getX() == 1000);
+    REQUIRE(coordinates.getY() == 1000);
+    REQUIRE(coordinates.getZ() == 1000);
+}
+```
+where:
+```
+Coordinate3D &Coordinate3D::operator*=(const int multiplier) {
+    x *= multiplier;
+    y *= multiplier;
+    z *= multiplier;
+    return *this;
+}
+```
+All of these tests pass the Travis CI test, as can be seen in the logs when the following tag is clicked:
+
+[![Build Status](https://travis-ci.org/R2D2-2018/NAVIGATION.svg?branch=master)](https://travis-ci.org/R2D2-2018/ROBOT_ARM)
+
+More tests can be found in the `test_main.cpp` on the repository.
+
 ## Development Log
 
 ## Sprint 6
