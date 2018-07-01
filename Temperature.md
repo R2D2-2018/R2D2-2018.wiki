@@ -153,6 +153,21 @@ To test the thresholding functionality a test class is made. In that test class 
 
 # Development Log
 
+## Sprint 7, team 3 
+This sprint has been held in order to finalise the modules.
+
+To finalise this module, some documentation edits were required.
+In code:
+- Documented undocumented functions
+- Updated documentation where necessary (incomplete documentation)
+- Updated variable names that did not abide by the guidelines
+
+On wiki:
+- Formatting
+- Added functions to functionality list
+- Updated description of Class Diagram
+- Reordering of certain segments
+
 ## Sprint 6, team 5
 This sprint the thresholding is implemented and a lot of documentation is written to finish this module. The module is tested and described in the [Tests](#tests) section. The class diagram and the connection scheme are not changed. 
 
