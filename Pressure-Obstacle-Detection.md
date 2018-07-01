@@ -75,8 +75,38 @@ There is no additional software required for this module to work other than the 
 
 # Tests
 
+## Unit tests
+***
+
 There are a fairly limited amount of units test available for this module, mostly because of being hardware heavy. For the existing unit tests the hardware data needed to be mocked in order to simulate real results. [Link](https://travis-ci.org/R2D2-2018/OBSTACLE_DETECTION/builds/394455806?utm_source=github_status&utm_medium=notification) to the travis build.
 ![](https://image.ibb.co/czBqwd/Capture.png)
+
+## Flex sensor tests
+***
+
+### Raw value
+In this test we look at the values provided by the flex sensor. As seen in the video the sensor sometimes provides a very high value and is not very accurate.
+[Flex sensor raw value](https://youtu.be/zhoBoLeiy6s)
+
+### Threshold test
+In this test we look at the thresholds you can provide the flex sensor and test its ability to detect obstacles.
+
+Flex sensor test with a threshold of 15. This threshold value is too low, resulting in many obstacles not being detected.
+[Flex sensor threshold 15](https://youtu.be/6dHEMMEQC_8)
+
+Flex sensor test with a threshold of 20. This threshold value seems about right, missing a few obstacles but being very accurate in general.
+[Flex sensor threshold 20](https://youtu.be/Cu4rp7UcLXw)
+
+Flex sensor test with a threshold of 45. This threshold value is too high, resulting in many false positives. It detects obstacles in almost any state the flex sensor is in.
+[Flex sensor threshold 45](https://youtu.be/uQuVHHsCIkg)
+
+
+## Distance sensor 
+***
+
+### Raw value
+In this test we look at the values provided by the distance sensor.
+[Distance sensor raw data](https://youtu.be/PsHOc6iZGiI)
 
 # Development Log
 
