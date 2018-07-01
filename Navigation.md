@@ -226,6 +226,23 @@ More tests, including tests for the NavigationPath class, can be found in the `t
 
 ## Development Log
 
+## Sprint 7, team 3 
+This sprint has been held in order to finalise the modules.
+
+To finalise this module, some documentation edits were required.
+In code:
+- Doxygen edits (formatting)
+- Removing unnecessary and unused code
+- Updating enum to an enum class, added identifiers where necessary
+
+On wiki:
+- Updated description
+- Formatting
+- Added functions to functionality list
+- Updated Class Diagram and its description
+- Added and conducted tests as documented on wiki
+- Reordering of certain segments
+
 ## Sprint 6
 
 ### Slice 5
