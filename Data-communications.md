@@ -121,7 +121,7 @@ Everything should work as this is as much information I gathered.
 unfortunatly mine did not work with this guide. 
 
 ## Class diagram
-![](https://i.imgur.com/0OABhs4.png)
+![image](https://user-images.githubusercontent.com/22635990/42139536-d4517752-7d8f-11e8-8a02-52a61091ce3d.png)
 
 ## Tests
 Tests could not be completed as the esp-toolchain could not connect to our build envoirment.
