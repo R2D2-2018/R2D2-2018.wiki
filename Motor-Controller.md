@@ -93,6 +93,9 @@ The unit test works both locally and on Travis:
 Travis:
 https://travis-ci.org/R2D2-2018/MOTOR_CONTROLLER/builds/398245902?utm_source=github_status&utm_medium=notification
 
+Locally:
+![image](https://i.gyazo.com/dd3984dfd6cca2b604342f237e6a8518.png)
+
 ## Development Log
 ### Sprint 7
 ...
