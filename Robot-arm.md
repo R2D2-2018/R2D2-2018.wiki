@@ -93,7 +93,7 @@ The following hardware is required/used for this module:
 - 2 Buttons
 
 ## Pin layout diagram
-![3d space](https://i.imgur.com/oAptmrg.png)
+![arm pinlayout](img/arm_pinlayout.png)
 ```
 - Arduino TX1(18) -> uArm RX2(D17)
 - Arduino RX1(19) -> uArm TX2(D16)
