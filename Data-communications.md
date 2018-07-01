@@ -113,11 +113,20 @@ where user-name is your name.
 remember forward slashes.
 9. Restart `C:\msys32\mingw32.exe`
 10. Navigate to the esp folder from the module
-it should look something like `C:/ti-software/R2D2/Build-environment/modules/DATA_COMMUNICATIONS/ESP`
-Everything should work. 
+`it should look something like `C:/ti-software/R2D2/Build-environment/modules/DATA_COMMUNICATIONS/ESP`
+11. run `make menuconfig`
+12. make the toolchain connect to the code
+
+Everything should work as this is as much information I gathered.
+unfortunatly mine did not work with this guide. 
 
 ## Class diagram
-![](https://i.imgur.com/9QRiDgN.png)
+![](https://i.imgur.com/0OABhs4.png)
+
+## Tests
+Tests could not be completed as the esp-toolchain could not connect to our build envoirment.
+This is known to work on linux but there is no documentation on the envoirment.
+Only documentation on the toolchain form the ESP32 website.
 
 # Development Log
 ## Sprint 7, team 3 
