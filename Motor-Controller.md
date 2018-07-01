@@ -85,8 +85,6 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | StepperInterface Interface | This interface class contains functionality to control a stepper motor and is used in the motor controller to do so. The stepper interface uses PWM for future Microstepping (Not implemented yet) |
 
 ## Tests
-> (@Jeffrey: Run the code through travis and locally to see if tests fail/pass and make a video/pictures of the module in action, look at https://github.com/R2D2-2018/R2D2-2018/wiki/Strain-gauge#tests for reference)
-
 ### Unit test
 The unit test works both locally and on Travis:
 
@@ -112,8 +110,6 @@ The 180 degree location seems to be perfectly 180 degrees, even after multiple r
 ![](https://i.gyazo.com/e1ea9aefdcbe12f9bb87345026ce5236.jpg)
 
 ## Development Log
-### Sprint 7
-...
 ### Sprint 6 (team 3)
 This sprint the interfaces got opimalized and stepper and servo were implemented with PWM. The DC got support for speed by PWM. By using the PWM registers the processes of speed and angle does not stop the rest of the system from working. with exception from when stepper is moving. 
 
