@@ -118,6 +118,17 @@ In this test we look at the values provided by the distance sensor. The sensor s
 
 # Development Log
 
+## Sprint 7, team 3 
+This sprint has been held in order to finalise the modules.
+
+To finalise this module, some documentation edits were required.
+On wiki:
+- Formatting
+- Added functions to functionality list
+- Updated description of Class Diagram
+- Added and conducted tests as documented on wiki
+- Reordering of certain segments
+
 ## Sprint 5
 * Vertical slice (https://trello.com/c/UpB1QBFo/28-vs3-flexsensor-4)
 
