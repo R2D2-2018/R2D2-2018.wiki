@@ -149,6 +149,8 @@ The measured temperature measured with the DHT sensors is within sensor margin (
 ## Unit tests
 To test the thresholding functionality a test class is made. In that test class a value that will be returned by the temperature sensor can be set. Using the catch framework unit test a written to test if the thresholding works correctly on postive,negative and near 0 temperature values. 
 
+[![Build Status](https://travis-ci.org/R2D2-2018/TEMPERATURE.svg?branch=master)](https://travis-ci.org/R2D2-2018/TEMPERATURE)
+
 # Development Log
 
 ## Sprint 6, team 5
