@@ -220,7 +220,7 @@ Coordinate3D &Coordinate3D::operator*=(const int multiplier) {
 ```
 All of these tests pass the Travis CI test, as can be seen in the logs when the following tag is clicked:
 
-[![Build Status](https://travis-ci.org/R2D2-2018/NAVIGATION.svg?branch=master)](https://travis-ci.org/R2D2-2018/ROBOT_ARM)
+[![Build Status](https://travis-ci.org/R2D2-2018/NAVIGATION.svg?branch=master)](https://travis-ci.org/R2D2-2018/NAVIGATION)
 
 More tests, including tests for the NavigationPath class, can be found in the `test_main.cpp` on the repository.
 
