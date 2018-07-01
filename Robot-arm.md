@@ -11,6 +11,7 @@ Trello link: https://trello.com/c/Y8u6YrSI/62-robot-arm
 * [Software dependancies](#software-dependancies)
    * [install and user guide](#install-and-user-guide)
 * [Class diagram](#class-diagram)
+   * [Class description](#class-description)
    * [Tests](#tests)
       * [Video demonstration](#video-demonstration)
       * [Unit tests](#unit-tests)
@@ -152,6 +153,15 @@ A demo video of how this could look like with slight tweaks to the coordinates c
 
 ## Class diagram
 ![Class diagram](https://i.imgur.com/gr597es.png)
+
+### Class description
+ Element       | Description   |
+| :-----------: |---------------|
+| Robot Arm | This is the highest-level class in our module. This class contains an instance of the Type Manipulation and Queue classes. It uses an instances of the UART class for communication with the uArm. |
+| Type Manipulation | This class is used for converting types. This class has more versatility than normal static casting. |
+| Actions | High level class contains interface for resetting and calibrating the Arm. |
+| Coordinate3D | Abstraction for selecting a location in 3D space. Instances are used for directing the Arm to that specific location. |
+| Queue | Class implements a queue system. This is a replacement for the normal C++ queue, which uses the heap. |
 
 ## Tests
 Proof that the arm functions and can move to arbitrary locations.
