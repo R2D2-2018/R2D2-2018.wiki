@@ -60,7 +60,7 @@ Get the angle of the motor.
 * Arduino Due
 * [SG90 Micro Servo](http://akizukidenshi.com/download/ds/towerpro/SG90.pdf)
 * [28BYJ-48 Stepper motor](http://robocraft.ru/files/datasheet/28BYJ-48.pdf)
-* [ULN2003 Driver](http://robocraft.ru/files/datasheet/28BYJ-48.pdf)
+* [ULN2003 Driver](http://www.elecrow.com/wiki/images/3/34/ULN2003.pdf)
 
 ### Pin layout for the hardware
 > Pin layout
