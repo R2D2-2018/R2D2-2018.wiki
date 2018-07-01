@@ -77,7 +77,9 @@ There is no additional software required for this module to work other than the 
 
 ## Unit tests
 
-There are a fairly limited amount of units test available for this module, mostly because of being hardware heavy. For the existing unit tests the hardware data needed to be mocked in order to simulate real results. [Link](https://travis-ci.org/R2D2-2018/OBSTACLE_DETECTION/builds/394455806?utm_source=github_status&utm_medium=notification) to the travis build.
+There are a fairly limited amount of units test available for this module, mostly because of being hardware heavy. For the existing unit tests the hardware data needed to be mocked in order to simulate real results.
+[!Build Status](https://travis-ci.org/R2D2-2018/OBSTACLE_DETECTION.svg?branch=master)](https://travis-ci.org/R2D2-2018/OBSTACLE_DETECTION)
+
 ![](https://image.ibb.co/czBqwd/Capture.png)
 
 ## Flex sensor tests
