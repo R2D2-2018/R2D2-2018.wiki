@@ -73,7 +73,6 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 ## Class Diagram
 ![image](https://i.gyazo.com/2d91992cd39aff1e8038d150632bfa45.png)
 ### Uitleg
-> (@Jeffrey:  Uitleg over class diagram (kijk naar de pathfinding module voor reference)
 | Element       | Description   |
 | :-----------: |---------------|
 | Pathfinding Namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
