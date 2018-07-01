@@ -120,6 +120,20 @@ Everything should work.
 ![](https://i.imgur.com/9QRiDgN.png)
 
 # Development Log
+## Sprint 7, team 3 
+This sprint has been held in order to finalise the modules.
+
+To finalise this module, some documentation edits were required.
+In code:
+[To be added when approved]
+
+On wiki:
+- Updated description
+- Formatting
+- Added functions to functionality list
+- Updated install guide
+- Reordering of certain segments
+
 ## Sprint 6:
 In this sprint we started with testing Wifi on an ESP with the example code, and converting this code to object oriented cpp code. This caused lots of errors because the example code was using malloc and this had to be converted to the new keyword, sadly this causes memory leaks and we have yet to figure out where this is caused and how to fix this issue. The code (https://github.com/R2D2-2018/DATA_COMMUNICATIONS/tree/feature-vs4-wifi) compiles but when it is started it quickly enters some sort of bootloop.
 
