@@ -18,6 +18,7 @@ Trello link: https://trello.com/c/sS2CtCCr/76-temperature
       * [Real temperature comparison](#real-temperature-comparison)
       * [Unit tests](#unit-tests)
    * [Development Log](#development-log)
+      * [Sprint 7, team 3](#sprint-7-team-3)
       * [Sprint 6, team 5](#sprint-6-team-5)
       * [Sprint 5, team 5](#sprint-5-team-5)
       * [Sprint 4, Team 2](#sprint-4-team-2)
