@@ -73,6 +73,14 @@ There is no additional software required for this module to work other than the 
 # Class Diagram
 ![cd](https://trello-attachments.s3.amazonaws.com/5a76de4b47c358d40b3b1370/5a81a7594bfdb02544e44fb2/a29fc7c09d3b732b53cf4935870663b4/Classdiagram2.png)
 
+| Element       | Description   |
+| :-----------: |---------------|
+|DataCommunication| Unimplemented|
+|FlexSensor| FlexSensor class which, containing functions to control the FlexSensor pressure sensor|
+|DistanceSensor|DistanceSensor class which, containing functions to control the HC-SR04 distance sensor|
+|ObstacleDetection|Class that acts as an interface for the FlexSensor and DistanceSensor for the sake of obstacle detection|
+|SensorInterface|Interface that acts as the location to request the state of the different sensors|
+
 # Tests
 
 ## Unit tests
