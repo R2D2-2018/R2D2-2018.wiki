@@ -180,7 +180,9 @@ The result from these tests is availible on Travis. _(Click the tag for the full
 
 # Development Log
 ## Sprint 7, team 2
-fixes for PR, updated wiki, shot video
+In this last sprint, most of the time has been spend getting the module ready to be delivered. This has succeeded in some ways. The wiki has been revamped to comply with the new template. This means that a video has been added demonstrating a functional arm.
+
+For the last PR there were some changes requested. Upon trying to fix these changes, it was discovered that Travis hadn't been functioning for some time. This led to the discovery that there were quite a few issues, one of which were segfault'ing tests. These issues would require to big of a rewrite of some parts that they couldn't be delivered in time. Some of the fixes are available on the hotfixes branch. These fixes can be build upon in a later vertical slice.
 
 ## Sprint 6, team 6
 In this sprint Sam made the emergencyStop function. With this function the user can stop the arm with the movement and disable the emergency when the emergency is over. The input validation function is added. This function checks if the XYZ coordinates are within the boundaries. Wiebe implemented the updated UART lib.
