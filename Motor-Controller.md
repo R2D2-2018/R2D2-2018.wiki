@@ -96,11 +96,20 @@ https://travis-ci.org/R2D2-2018/MOTOR_CONTROLLER/builds/398245902?utm_source=git
 Locally:
 ![image](https://i.gyazo.com/dd3984dfd6cca2b604342f237e6a8518.png)
 
-###Monkey test
+### Monkey test
 Because when we where testing only the SG90 servo was available, we couldn't test the DC motor or the Stepper motor. But for the menu part this shouldn't make any differences, because there is no feedback from the motors anyway.
 
 The code starts without any errors, but when choosing the type of motor it gives back the errors corresponding with the functions these motors are missing. This seems to be working just fine.
 ![](https://media.giphy.com/media/16NhXBlWLnzvUBqHtl/giphy.gif)
+
+The zero degree location seems to be perfectly 0 degrees, even after multiple rotations
+![](https://i.gyazo.com/7fac7f2000ff675a01794cf6caa84d22.jpg)
+
+The 90 degree location seems a to be a few degrees of, but the location after multiple rotations seems to be the same
+![](https://i.gyazo.com/4d2f0efb264df29451b3fcd31a98c110.jpg)
+
+The 180 degree location seems to be perfectly 180 degrees, even after multiple rotations
+![](https://i.gyazo.com/e1ea9aefdcbe12f9bb87345026ce5236.jpg)
 
 ## Development Log
 ### Sprint 7
