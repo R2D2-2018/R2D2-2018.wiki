@@ -63,16 +63,7 @@ Get the angle of the motor.
 * [ULN2003 Driver](http://robocraft.ru/files/datasheet/28BYJ-48.pdf)
 
 ### Pin layout for the hardware
-This module makes use of four pins. Pin 6, 7, 8 and 9.<br>
-Two DC motors, one stepper motor or two servos can be hooked up. 
-
-Taken from inline documentation: <br>
-`///< Pin 6. used as DC motor #1 forward,  Stepper #1 wire 1, Servo #1`<br>
-`///< Pin 7. used as DC motor #1 backward, Stepper #1 wire 2, Servo #2`<br>
-`///< Pin 8. used as DC motor #2 forward,  Stepper #1 wire 3, Servo #3`<br>
-`///< Pin 9. used as DC motor #2 backward, Stepper #1 wire 4, Servo #4`<br>
-
-Note: I did not make a diagram as this module allows for different types of motors to be hooked up.
+> Pin layout
 
 ## Software dependencies
 * BMPTK++ Arduino build environment
@@ -95,6 +86,12 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 
 ## Tests
 > (@Jeffrey: Run the code through travis and locally to see if tests fail/pass and make a video/pictures of the module in action, look at https://github.com/R2D2-2018/R2D2-2018/wiki/Strain-gauge#tests for reference)
+
+### Unit test
+The unit test works both locally and on Travis:
+
+Travis:
+https://travis-ci.org/R2D2-2018/MOTOR_CONTROLLER/builds/398245902?utm_source=github_status&utm_medium=notification
 
 ## Development Log
 ### Sprint 7
