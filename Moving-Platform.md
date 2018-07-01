@@ -43,9 +43,9 @@ Set the wheel size in millimeter.
 ## Required Hardware
 
 * Mounting platform
-* LiPo batterij 11,1V 3300 mAh met Dean connector
-* Wheel kit 125 mm with DC motor and mounting bracket. Set of 2
-* swivel skate wheels. Set of 2
+* LiPo battery 11,1V 3300 mAh with Dean connector
+* Wheel kit 125 mm with DC motor and mounting bracket, set of 2
+* swivel skate wheels, set of 2
 * Powerbank for the extern modules
 * Arduino due for the motor controller
 * Various jumper cable to connect everything  
