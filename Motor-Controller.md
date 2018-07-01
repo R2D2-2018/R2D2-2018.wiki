@@ -81,8 +81,8 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | DcInterface Interface | This interface class contains functionality to control a DC motor and is used in the motor controller to do so |
 | MotorInterface Interface | This is the super interface class for all the supported motor types. It contains all the decelerations for all the motor functions, with error handling for when the other motor interfaces don't contain the requested function|
 | PWMcontroller Class | This class contains the functions used for being able to send a pwm signal|
-| ServoInterface Interface | This interface class contains functions to control a servo motor and is used in the motor controller to do so|
-| StepperInterface Interface | This class contains functionality to control a stepper motor and is used in the motor controller to do so. The stepper interface uses PWM for future Microstepping (Not implemented yet) |
+| ServoInterface Interface | This interface class contains functionality to control a servo motor and is used in the motor controller to do so|
+| StepperInterface Interface | This interface class contains functionality to control a stepper motor and is used in the motor controller to do so. The stepper interface uses PWM for future Microstepping (Not implemented yet) |
 
 ## Tests
 > (@Jeffrey: Run the code through travis and locally to see if tests fail/pass and make a video/pictures of the module in action, look at https://github.com/R2D2-2018/R2D2-2018/wiki/Strain-gauge#tests for reference)
