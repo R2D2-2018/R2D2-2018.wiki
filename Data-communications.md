@@ -76,7 +76,7 @@ Example tasks can be found in `ESP/I2C_ESP/main/main.cpp`:
 * no need to add external pull-up resistors, driver will enable internal pull-up resistors.
 
 ## Current functionality
-	Can blink a led on the device.
+the ESP32 can connect to another device over I2C and set and get memory data.
 	
 ## Required Hardware
 
