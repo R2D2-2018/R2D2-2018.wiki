@@ -76,13 +76,11 @@ There is no additional software required for this module to work other than the 
 # Tests
 
 ## Unit tests
-***
 
 There are a fairly limited amount of units test available for this module, mostly because of being hardware heavy. For the existing unit tests the hardware data needed to be mocked in order to simulate real results. [Link](https://travis-ci.org/R2D2-2018/OBSTACLE_DETECTION/builds/394455806?utm_source=github_status&utm_medium=notification) to the travis build.
 ![](https://image.ibb.co/czBqwd/Capture.png)
 
 ## Flex sensor tests
-***
 
 ### Raw value
 In this test we look at the values provided by the flex sensor. As seen in the video the sensor sometimes provides a very high value and is not very accurate.
@@ -102,7 +100,6 @@ Flex sensor test with a threshold of 45. This threshold value is too high, resul
 
 
 ## Distance sensor 
-***
 
 ### Raw value
 In this test we look at the values provided by the distance sensor.
