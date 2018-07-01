@@ -50,22 +50,19 @@ This module uses only a PC and an USB webcam, therefore there is no pin layout r
 - PC with minimum requirements OpenCV (see [required hardware for OpenCV](http://opencv-users.1802565.n2.nabble.com/Minimum-Hardware-For-OpenCV-td5434841.html))
 - Camera (simple USB webcam)
 
-
-
-
 ## Software dependencies
-The required build environment version to use this module is PC. OpenCV will have to be included to use this module.
+This modules requires the PC build environment, OpenCV and OpenCV Contrib.
 
 ### Install and user Guide
-This module requires OpenCV to be installed. There are two ways to install OpenCV.
-* Custom shell script included in this module.
-* Installing OpenCV by hand.
+This module requires OpenCV and OpenCV Contrib to be installed. There are two ways to install the libraries.
+* Shell script included in this module.
+* Installation by hand.
 
 #### Shell script
 We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module. By including `open_cv.hpp` it's possible to use the openCV library. Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
 
 #### By hand (Linux)
-To properly install OpenCV the following steps have to be followed.
+To properly install OpenCV and OpenCV Contrib the following steps have to be followed.
 
 **Prepare for OpenCV clone and installation:**
 
