@@ -41,11 +41,12 @@ and its output should be as followed:
 * Raspberry pi Noir camera [link](https://www.conrad.nl/p/raspberry-pi-camera-module-raspberry-pi-622959?WT.mc_id=gshop&gclid=Cj0KCQjwpcLZBRCnARIsAMPBgF1JqfrjKHnO4d5PaCi86CPEat-KYuAwlzrjKQ1bdZ8gumylLrMz1XEaAqZfEALw_wcB&tid=958584211_49293497018_pla-374549779363_pla-622959&WT.srch=1&vat=true&insert_kz=8J)
 * Raspberry pi 3b
 * sd card with at least 8gb of storage
+* The build environment that needs to be used is the version for Raspberry pi.
 
 ### Pin Layout Diagram
 
 The camera is connected to the Raspberri Pi via a single connection wire:
-![connetion](https://user-images.githubusercontent.com/22615455/41874047-07eb1848-78c7-11e8-9311-a2ad73d63c48.jpg)
+![connection](https://user-images.githubusercontent.com/22615455/41874047-07eb1848-78c7-11e8-9311-a2ad73d63c48.jpg)
 
 ## Software dependencies
 
@@ -81,10 +82,10 @@ Check if MP4Box is installed correctly
 ## Class Diagram
 
 Initial Class Diagram:
-![initial class diagram](https://user-images.githubusercontent.com/22615455/41874146-4c6f7c48-78c7-11e8-8e01-d31da13e9ae0.png)
+![Initial class diagram](https://user-images.githubusercontent.com/22615455/41874146-4c6f7c48-78c7-11e8-8e01-d31da13e9ae0.png)
 
 Complete Class Diagram:
-![class diagram](https://user-images.githubusercontent.com/22615455/41909923-84d4d7be-7948-11e8-88bb-9fd1cf1a05ce.png)
+![Class diagram](https://user-images.githubusercontent.com/22615455/41909923-84d4d7be-7948-11e8-88bb-9fd1cf1a05ce.png)
 
 Download link: 
 [drive folder](https://drive.google.com/open?id=17PsNjcpsa9KgfKAkutmYzL_XAc7A8wkN)
