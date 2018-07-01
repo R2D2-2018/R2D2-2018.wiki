@@ -71,12 +71,12 @@ Get the angle of the motor.
 This module uses the default BMPTK++ build environment for Arduino, see the [Development Workflow](https://github.com/R2D2-2018/R2D2-2018/wiki/Development-Workflow) page for more info.
 
 ## Class Diagram
-![image](https://i.gyazo.com/2d91992cd39aff1e8038d150632bfa45.png)
+![image](https://i.gyazo.com/34a66f4f0a947a012e35f3efe6979693.png)
 ### Uitleg
 | Element       | Description   |
 | :-----------: |---------------|
-| Pathfinding Namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
-| Path Class | Currently this class is unimplemented. The purpose of this class will be to contain a list of nodes. The challenge of this class is that the length of the path found is variable. Which is why it is currently unimplemented. |
+| MotorController namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
+| Controller Class |  |
 | Graph Class | This is the internal component that holds a list of nodes and a list of edges. Nodes referred to via pointers and are not physically part of instances of this class. |
 | Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. |
 | PathfindingAlgorithm Interface | This is an interface with only a function declaration `findPath(begin: Node&, end: Node&, path: Node**, len: uint, travelled: uint*): SuccessState` Implementations of this interface must implement the findPath function in order to function correctly. |
