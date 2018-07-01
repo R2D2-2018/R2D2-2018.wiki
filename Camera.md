@@ -1,19 +1,17 @@
-# i: OV5650 / OV7670 arduino camera is not being used anymore, please ignore: 
-* Development log items Sprint 1 to 5
-* Research Summary
+# Module
 
-# 1: Module Raspberry Pi Camera
+## Description
 
-## 1.1: Description
 The module needs to be able to return an image of its view according to the different settings. The settings of the camera will be: folder path, size and the amount of pictures taken per second. The camera has to also be able to convert a recording to a mp4 file using the MP4Box library. At last the camera needs to able to record in a live video feed and translate frame data to base64 code
 
-### 1.1.1: Reading data
 the camera has a build in library called `raspistill` and `raspivid`. These library can be called inside a terminal in the form of a commando. Data can either be read in the form of a pipeline output or a image file can be made directly 
 
-## 1.2: Trello link: https://trello.com/c/oz1JZAKU/68-camera
+Trello link: https://trello.com/c/oz1JZAKU/68-camera
 
-# 2: Functionalities
-## 2.1: Basic description:
+## Functionality
+
+### Target functionality
+
 The module should be able to control the following things:
 - Frame size
 - Folder location
@@ -27,7 +25,7 @@ and its output should be as followed:
 - Frame data
 - Encoded base64 frama data
 
-## 2.2: Functions:
+### Current functionality
 
 `takeImage(name: const char*, fileType: const char*)`
 * creates a image with a user specified name and filetype
@@ -38,27 +36,32 @@ and its output should be as followed:
 `startVideoFrame(processingTask: std::function<bool(std::string&)&> )`
 * is used as a link function enable the user to retrieve encoded frame data and perform a processingtask inside the main thread
 
-# 3: Required Hardware
+## Required Hardware
+
 * Raspberry pi Noir camera [link](https://www.conrad.nl/p/raspberry-pi-camera-module-raspberry-pi-622959?WT.mc_id=gshop&gclid=Cj0KCQjwpcLZBRCnARIsAMPBgF1JqfrjKHnO4d5PaCi86CPEat-KYuAwlzrjKQ1bdZ8gumylLrMz1XEaAqZfEALw_wcB&tid=958584211_49293497018_pla-374549779363_pla-622959&WT.srch=1&vat=true&insert_kz=8J)
 * Raspberry pi 3b
 * sd card with at least 8gb of storage
 
-# 4: Pinout diagram
+### Pin Layout Diagram
+
+The camera is connected to the Raspberri Pi via a single connection wire:
 ![connetion](https://user-images.githubusercontent.com/22615455/41874047-07eb1848-78c7-11e8-9311-a2ad73d63c48.jpg)
 
-# 5: Software dependencies:
+## Software dependencies
+
 * Python3+ 
 * MP4Box
 * Raspbian OS
 
-## 5.1 Install guide:
-**Installing Raspbian:**
+### Install and user Guide
+
+Installing Raspbian: 
 [click here](https://www.raspberrypi.org/documentation/setup/)
 
-**Setting up Noir camera**
+Setting up Noir camera: 
 [click here](https://thepihut.com/blogs/raspberry-pi-tutorials/16021420-how-to-install-use-the-raspberry-pi-camera)
 
-**Installing MP4Box:**
+Installing MP4Box:
 
 Install gpac:
 * `cd /home/pi/{direction of R2D2 folder}`
@@ -75,7 +78,8 @@ Configure MP4Box
 Check if MP4Box is installed correctly
 * `MP4Box -version`
 
-# 6: Class diagrams
+## Class Diagram
+
 Initial Class Diagram:
 ![initial class diagram](https://user-images.githubusercontent.com/22615455/41874146-4c6f7c48-78c7-11e8-8e01-d31da13e9ae0.png)
 
@@ -85,12 +89,14 @@ Complete Class Diagram:
 Download link: 
 [drive folder](https://drive.google.com/open?id=17PsNjcpsa9KgfKAkutmYzL_XAc7A8wkN)
 
-# 7: Tests
+## Tests
+
 - To ensure the camera works we took an image and looked if it could be found in the specified image path
 - To ensure the base64 encoder works we translated a raw image to a base64 string: 
 ![test](https://user-images.githubusercontent.com/22615455/41909280-eccd0f82-7946-11e8-9fb0-57e4f846badc.jpeg) 
 
-# 8: Development Log
+## Development Log
+
 ## 8.1: Sprint 1
 We have chosen for the ov5670 camera to use in this project because it was recommended in the research paper and it was available. there is also a class diagram made. the class diagram give is still really basic.
 The camera class is an interface class. for testing there has been made a mock class.
@@ -147,4 +153,3 @@ To answer these questions we researched a variety of camera sensors to find out 
 The biggest difference would be CSI and CPI, but there were no CPI modules within our selection of camera sensors. What did stand out was the flexibility of the cameras. Flexibility turned out to be quite important for certain applications and uses of said camera, thus the advice is based around this.
 
 All of the camera modules researched in our scope returned bit arrays back and all of them were capable of RGB or YUV(an older PAL format, which can be converted to RGB) color modes.
-
