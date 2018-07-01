@@ -103,6 +103,14 @@ The final step is to set the OpenCV location in the sources.cmake file, this is 
 ![](img/object-recognition-class-diagram.png)
 
 ## Tests
+During testing, multiple problems have been detected.
+* The path of the default image links to the 'src' folder in the 'build' folder. Thus, the image cannot be found.
+* Large number of warnings due to dynamic linking not being supported on the target platform. The error explicitly states that this may lead to problems.
+* Clangformat_test fails with the error: no such file or directory.
+
+A simple fix for the default image path problems is to add `../` in front of the path string and change the loop 'end' variable to `sizeof(_path) / sizeof(_path[0])`.
+
+The build_test, unit_test and the complexity_test do pass for a total of 75% of the tests passing.
 
 ## Development Log
 
