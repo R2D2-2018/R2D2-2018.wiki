@@ -102,7 +102,7 @@ Flex sensor test with a threshold of 45. This threshold value is too high, resul
 ## Distance sensor 
 
 ### Raw value
-In this test we look at the values provided by the distance sensor.
+In this test we look at the values provided by the distance sensor. The sensor seems very responsive and accurate. It detects obstacles very well at a distance.
 [Distance sensor raw data](https://youtu.be/PsHOc6iZGiI)
 
 # Development Log
