@@ -222,7 +222,7 @@ All of these tests pass the Travis CI test, as can be seen in the logs when the 
 
 [![Build Status](https://travis-ci.org/R2D2-2018/NAVIGATION.svg?branch=master)](https://travis-ci.org/R2D2-2018/ROBOT_ARM)
 
-More tests can be found in the `test_main.cpp` on the repository.
+More tests, including tests for the NavigationPath class, can be found in the `test_main.cpp` on the repository.
 
 ## Development Log
 
