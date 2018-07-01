@@ -74,6 +74,17 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 ![image](https://i.gyazo.com/2d91992cd39aff1e8038d150632bfa45.png)
 ### Uitleg
 > (@Jeffrey:  Uitleg over class diagram (kijk naar de pathfinding module voor reference)
+| Element       | Description   |
+| :-----------: |---------------|
+| Pathfinding Namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
+| Path Class | Currently this class is unimplemented. The purpose of this class will be to contain a list of nodes. The challenge of this class is that the length of the path found is variable. Which is why it is currently unimplemented. |
+| Graph Class | This is the internal component that holds a list of nodes and a list of edges. Nodes referred to via pointers and are not physically part of instances of this class. |
+| Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. |
+| PathfindingAlgorithm Interface | This is an interface with only a function declaration `findPath(begin: Node&, end: Node&, path: Node**, len: uint, travelled: uint*): SuccessState` Implementations of this interface must implement the findPath function in order to function correctly. |
+| AStar Class | Unimplemented |
+| BestFirstSearch Class | Unimplemented |
+| BreadthFirstSearch Class | Implemented and tested |
+| Queue Class | Header only class due to its simplicity. The queue is a embedded-friendly implementation of a queue datatype. |
 
 ## Tests
 > (@Jeffrey: Run the code through travis and locally to see if tests fail/pass and make a video/pictures of the module in action, look at https://github.com/R2D2-2018/R2D2-2018/wiki/Strain-gauge#tests for reference)
