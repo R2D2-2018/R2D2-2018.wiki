@@ -54,13 +54,50 @@ This module uses only a PC and an USB webcam, therefore there is no pin layout r
 
 
 ## Software dependencies
-The required Build Environment version to use this module is PC. OpenCV will have to be included to use this module.
+The required build environment version to use this module is PC. OpenCV will have to be included to use this module.
 
 ### Install and user Guide
-This module requires OpenCV to be installed in the build environment. We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module.
-By including `open_cv.hpp` it's possible to use the openCV library.
-Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
+This module requires OpenCV to be installed. There are two ways to install OpenCV.
+* Custom shell script included in this module.
+* Installing OpenCV by hand.
 
+#### Shell script
+We wrote a shell script for Linux users (on Debian or Ubuntu based distributions) which can be found in the root folder of the module. By including `open_cv.hpp` it's possible to use the openCV library. Use`sh opencv_install.sh` to install OpenCV in the build environment (Debian based Linux only).
+
+#### By hand (Linux)
+To properly install OpenCV the following steps have to be followed.
+
+**Prepare for OpenCV clone and installation:**
+
+| | Commands |
+| --- | --- |
+| [compiler] | `sudo apt-get install build-essential` |
+| [required] | `sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev` |
+| [optional] | `sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev` |
+
+**Clone opencv & opencv_contrib:**
+
+_HTTPS_
+
+`https://github.com/opencv/opencv.git`<br>
+`https://github.com/opencv/opencv_contrib.git`<br>
+
+_SSH_
+
+`git@github.com:opencv/opencv.git`<br>
+`git@github.com:opencv/opencv_contrib.git`<br>
+
+**Installation:**
+
+`cd <opencv_dir>`<br>
+`mkdir build && cd build`<br>
+`cmake -DOPENCV_EXTRA_MODULES_PATH=<opencv_contrib>/modules <opencv_source_dir>`<br>
+`make -j5 // Number of threads used by the compiler.`<br>
+`sudo make install`<br>
+
+The final step is to set the OpenCV location in the sources.cmake file, this is done on line 9.
+
+`set (opencv <opencv path>) // Example: set (opencv ~/Documents/opencv/)`<br>
 
 ## Class Diagram
 ![](img/object-recognition-class-diagram.png)
