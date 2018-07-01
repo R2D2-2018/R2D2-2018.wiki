@@ -145,6 +145,11 @@ On travis all tests pass as can be seen on [Travis](https://travis-ci.org/R2D2-2
 There are a few unit tests that are run. They test the UDP server and client implementation. They check if the port and ip adress are correctly set. Also a string is send from a client to a server and checked if received correctly.  
 
 ## Development Log
+### Sprint 7
+This sprint was used to made all documentation according to the standards. This meant a lot of work on the wiki and some smaller changes to the code to fix issues in the pull request to the master branch. In the code some doxygen needed updates or was missing. Also casts were c-style which are now updated to c++ casts. 
+
+The wiki needed a lot of work. Fist reordering and also some things were missing or not up-to-date. The class diagram was remade to be in accordance with the code. The required hardware and software were added, tests were described and the current and desired functions were described. 
+
 ### Sprint 6
 A lot has happened this sprint. The entire UDP implementation has been added. The code runs on both, Linux and Windows systems. First things first. The class diagram has been updated. The UDPServer and UDPClient had a lot of things in common so they now inherit most of their functions form the UDP superclass. As mentioned in sprint five the module has been split into two parts. As such the class diagram also has been split into two packages which can be seen below.
 ![](http://vandersluisonline.com/1/Networking.png)
