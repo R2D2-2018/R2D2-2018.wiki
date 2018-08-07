@@ -35,7 +35,7 @@ Creates a Path object with the size of maxSize.
 ### Current functionality
 
 `calculatePath(source: NodeId, dest: NodeId, algorithm: AlgorithmId)`<br>
-Calculates a path from source to dest using the BFS algorithm.
+Calculates a path from source to dest using the BFS or A* algorithm.
 
 `addNode(id: NodeId)`<br>
 Adds a node to the graph with id
@@ -81,7 +81,7 @@ This module uses the default BMPTK++ build environment for Arduino, see the [Dev
 | Pathfinding Namespace | This is the top level layer of this module. All external communications are received through the functions defined in this namespaces. All other classes are internal and not meant for direct invocations from external modules. |
 | Path Class | Currently this class is unimplemented. The purpose of this class will be to contain a list of nodes. The challenge of this class is that the length of the path found is variable. Which is why it is currently unimplemented. |
 | Graph Class | This is the internal component that holds a list of nodes and a list of edges. Nodes referred to via pointers and are not physically part of instances of this class. |
-| Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. |
+| Node Class | The node class is a node inside a bigger graph. A node can refer to different edges which are basically pointers to other nodes. A node has a state and a parent, along with a G score and an H score. The parent of a node is used for tracing back the found path calculated by algorithms like Breadth First Search. The G and H scores are used by the A* algorithm|
 | PathfindingAlgorithm Interface | This is an interface with only a function declaration `findPath(begin: Node&, end: Node&, path: Node**, len: uint, travelled: uint*): SuccessState` Implementations of this interface must implement the findPath function in order to function correctly. |
 | AStar Class | Unimplemented |
 | BestFirstSearch Class | Unimplemented |
@@ -95,6 +95,9 @@ The module is a bit inconsistent when it comes to successfully running it. It ca
 This is because it won't run on gcc version 6, 7 and 8. It will run on version 5 on Linux. Other versions haven't been tested.
 
 ## Development Log
+
+### Extra Sprint
+In this extra sprint the A* algorithm has been implemented into the earlier working code. The aforementioned rework did not need to take place. Nodes have been updated to include a G and H score. Currently the maximum path length that the A* algorithm can handle is 64 nodes. Any more than that and the algorithm will cancel and return an error.
 
 ### Sprint 6
 This sprint has been mostly about figuring out how to progress the algorithms. We found that the current node & edge system might not be the best solution in terms of the algorithms (primarily focused on a* right now) and it would make it way more complicated then it should be. This is why we recommend a small rework of the nodes system where the distances to each node and the bordering nodes are saved in the nodes themselves, not in the edges. This however would not be smart to pull through in the final days of the project, as it would also cause a disruption for the other modules using the same code. We would also have no time to discuss this in depth with the other teams as we came to this realization at too late a time.
