@@ -62,6 +62,11 @@ Nodes are the backbone of pathfinding. In this module it is decided to use nodes
 The object pool is a data structure that, in a way, tries to allow dynamic memory allocation within really limited parts of the memory. Since it is discouraged to use dynamic memory in embedded environments because it is inherently unstable and when a device runs for years, it may cause crashes sooner or later. This datatype is a much more managed way of allocating dynamic memory and is deemed to be much more reliable. The data that is hosted in this pool is meant to be information-only, which means no technical data, like return addresses or branch-influencing variables.<br>
 The true purpose of the object pool inside the pathfinding module is to hold arrays of edges of nodes. Since a node has references to other nodes in the form of edges. Edges are required to be dynamically allocated since it is not known at compile time how many edges a node may have, or even how many nodes there are. 
 
+### AStar Algorithm
+The A* algorithm is a best-first search algorithm. It is used with weighted graphs to determine the path with the least cost from a given starting node to a given end node. The algorithm slowly extends the path from the starting node, picking the "next best" node based on the cost between the current node and the potential next one, and a heuristic function that estimates the cost of the path from the potential next node as a whole. Ideally, the heuristic function used is admissible to the specific problem that is being solved, meaning that it does not overestimate the actual cost. For this algorithm each node has 2 scores, a G score and an H score. The G score is set by the user, the H score is determined by the used heuristic function.
+
+The implementation used in this module is one consisting of a closed set and an open set of Node *'s. As long as the open set still contains nodes we check all the open nodes, and pick the one with the lowest total score. If, at this point, the node with the lowest score is the end node, the algorithm stops. Otherwise, we add the current node to the closed set and remove it from the open set. We then loop through all the current Node*'s neighbours and check if they're in the open set. If one is, we set its parent to the current node, and update it's G score to the total cost of the path so far, plus 10. If a neighbour is not in the open set we add it after setting it's parent to the current node and updating the G score and H Score. When the open set is empty we have either found a path, or there is no path available, or the heuristic function was not admissible.
+
 ## Required Hardware
 
 This module only requires an Arduino that is capable of running the code. It has been tested to work on a Arduino Due.
@@ -93,6 +98,8 @@ The module is a bit inconsistent when it comes to successfully running it. It ca
 [[img/pathfinding_unit_tests.png]]
 
 This is because it won't run on gcc version 6, 7 and 8. It will run on version 5 on Linux. Other versions haven't been tested.
+
+The tests run for the A* algorithm have been done with basic weighted graphs. In all cases strong edges were used. 
 
 ## Development Log
 
