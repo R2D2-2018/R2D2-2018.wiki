@@ -99,7 +99,8 @@ The module is a bit inconsistent when it comes to successfully running it. It ca
 
 This is because it won't run on gcc version 6, 7 and 8. It will run on version 5 on Linux. Other versions haven't been tested.
 
-The tests run for the A* algorithm have been done with basic weighted graphs. In all cases strong edges were used. 
+### AStar
+The tests run for the A* algorithm have been done with basic weighted graphs. In all cases strong edges were used. The tests showed that the lack of a heuristic function at this moment is very noticeable. Often the algorithm breaks early, because the path it has taken is not the correct one. The addition of an admissible Heuristic Function will change this drastically. In the cases where the algorithm did complete, the path taken was the right one.
 
 ## Development Log
 
